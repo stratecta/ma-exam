@@ -1,5 +1,5 @@
 // Offline cache for the study app. Bump VERSION when files change.
-const VERSION = 'ma-exam-v10';
+const VERSION = 'ma-exam-v11';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   // cache:'reload' skips the browser's HTTP cache, so a new version never installs stale files.
