@@ -234,6 +234,13 @@ mark{background:var(--green-soft);color:inherit;border-bottom:1.5px solid var(--
 .doc .star{color:var(--green);font-family:var(--f-ui);font-weight:700}
 .doc .note-tag{font-family:var(--f-ui);font-size:11px;font-weight:700;border:1px solid var(--muted);border-radius:4px;padding:0 5px;margin-right:4px;color:var(--muted)}
 .doc .hl{animation:hl 2.2s ease-out}
+.doc .speaking{background:var(--green-soft);box-shadow:0 0 0 4px var(--green-soft);border-radius:2px}
+.reader.has-np .reader-body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.np{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--paper);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
+.np-in{max-width:640px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.np .btn{min-height:44px;padding:0 12px}
+.np .np-main{flex:1}
+.np-pos{font-size:12px;color:var(--muted);min-width:4.5em;text-align:right}
 @keyframes hl{0%{background:var(--green-soft)}100%{background:transparent}}
 @media (prefers-reduced-motion: reduce){.doc .hl{animation:none}}
 
@@ -793,7 +800,7 @@ let OXS=null;
 /* Read-aloud for ○×: uses the device's built-in Japanese voice (no audio files, works offline).
    'read' speaks each question and its answer as you tap; 'auto' plays questions and answers hands-free. */
 const TTS={ok:'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window,tok:0,cur:null};
-function ttsText(t){return String(t).replace(/（[^（）]*p\.\s*\d[^（）]*）/g,'').replace(/M&A/g,'エムアンドエー').replace(/○/g,'マル').replace(/×/g,'バツ').replace(/\bFA\b/g,'エフエー').replace(/\bDD\b/g,'デューデリジェンス').replace(/\bGL\b/g,'ガイドライン').replace(/\bSM\b/g,'スキルマップ').replace(/→/g,'、')}
+function ttsText(t){return String(t).replace(/（[^（）]*p\.\s*\d[^（）]*）/g,'').replace(/M&A/g,'エムアンドエー').replace(/○/g,'マル').replace(/×/g,'バツ').replace(/\bFA\b/g,'エフエー').replace(/\bDD\b/g,'デューデリジェンス').replace(/\bGL\b/g,'ガイドライン').replace(/\bSM\b/g,'スキルマップ').replace(/\bPMI\b/g,'ピーエムアイ').replace(/\bNDA\b/g,'エヌディーエー').replace(/\bIM\b/g,'アイエム').replace(/\bDCF\b/g,'ディーシーエフ').replace(/\bEBITDA\b/g,'イービットダー').replace(/\bEV\b/g,'イーブイ').replace(/\bPL\b/g,'ピーエル').replace(/\bBS\b/g,'ビーエス').replace(/[〜～]/g,'から').replace(/→/g,'、')}
 /* Recorded voice (optional): the user imports a zip of clips, which is kept only on this device (IndexedDB) and never uploaded.
    Clip names: q<n>/a<n> = ○× question/answer, g<n> = glossary term, ok/ng = verdict. A missing clip falls back to the device voice. */
 const VO={n:0,keys:new Set(),credit:'',db:null,audio:null,url:null,unlocked:false};
@@ -973,7 +980,14 @@ function openReader(hid,tab){
   reader.innerHTML=`<header class="top"><button class="iconbtn" id="rclose"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>戻る</button><h1>${esc(n.title)}</h1></header>
   <div class="reader-body">
     <details class="toc" ${hid&&!WIDE.matches?'':'open'}><summary>目次</summary><ol>${n.toc.map(t=>`<li><a href="#${t.id}" class="l${t.level}" data-id="${t.id}">${esc(t.text)}</a></li>`).join('')}</ol></details>
-    <article class="doc">${n.html}</article></div>`;
+    <article class="doc">${n.html}</article></div>${TTS.ok?`<div class="np" id="np"><div class="np-in">
+      <button class="btn" id="npPrev" aria-label="前の段落">◀</button>
+      <button class="btn primary np-main" id="npPlay">▶ 読み上げ</button>
+      <button class="btn" id="npNext" aria-label="次の段落">▶▶</button>
+      <button class="btn" id="npRate">${NP_RATES.find(r=>r[0]===String(UI.oxr||'1'))?.[1]||'標準'}</button>
+    </div></div>`:''}`;
+  reader.classList.toggle('has-np',TTS.ok);
+  if(TTS.ok)npSetup();
   reader.hidden=false; document.body.style.overflow='hidden';
   $('#rclose').onclick=closeReader;
   reader.querySelectorAll('.toc a').forEach(a=>a.onclick=e=>{e.preventDefault();jump(a.dataset.id)});
@@ -982,7 +996,40 @@ function openReader(hid,tab){
   if(hid)requestAnimationFrame(()=>jump(hid));
 }
 function jump(id){const el=reader.querySelector('#'+CSS.escape(id));if(!el)return;reader.scrollTop=el.offsetTop-60;el.classList.remove('hl');void el.offsetWidth;el.classList.add('hl')}
-function closeReader(){reader.hidden=true;reader.innerHTML='';document.body.style.overflow=''}
+/* Read-aloud for notes: device voice, paragraph by paragraph from where you are reading. Tap a paragraph while playing to jump there. */
+const NP_RATES=[['1','標準'],['1.25','やや速い'],['1.5','速い']];
+const NP={blocks:[],i:0,on:false};
+function npText(el){
+  if(el.tagName==='TR')return [...el.cells].map(c=>c.textContent.trim()).filter(Boolean).join('、');
+  if(el.tagName==='LI'){const c=el.cloneNode(true);c.querySelectorAll('ul,ol').forEach(x=>x.remove());return c.textContent.trim()}
+  return el.textContent.trim();
+}
+function npCollect(){
+  const art=reader.querySelector('.doc');
+  return [...art.querySelectorAll('h2,h3,h4,p,li,tr,.viz-t,.viz-cap')].filter(el=>{
+    if(el.closest('.viz')&&!el.matches('.viz-t,.viz-cap'))return false;
+    if(el.matches('p:not(.viz-cap)')&&el.parentElement.closest('li,td,th,.viz'))return false;
+    return ttsText(npText(el)).trim().length>0});
+}
+function npSplit(t){t=t.replace(/\s+/g,' ');const out=[];t.split(/(?<=[。！？])/).forEach(x=>{x=x.trim();if(!x)return;while(x.length>180){out.push(x.slice(0,180));x=x.slice(180)}if(x)out.push(x)});return out}
+function npMark(){reader.querySelectorAll('.speaking').forEach(e=>e.classList.remove('speaking'));const el=NP.blocks[NP.i];if(el&&NP.on){el.classList.add('speaking');const r=el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-110)el.scrollIntoView({block:'center',behavior:'smooth'})}}
+function npUI(){const b=$('#npPlay');if(b)b.textContent=NP.on?'■ 停止':'▶ 読み上げ'}
+function npSpeak(){
+  if(!NP.on)return; const el=NP.blocks[NP.i]; if(!el){npHalt();toast('最後まで読み終えました');return}
+  npMark(); const head=/^H[2-4]$/.test(el.tagName);
+  ttsSay([...npSplit(npText(el)).filter(x=>ttsText(x).trim()),head?500:250],()=>{if(!NP.on)return;NP.i++;npSpeak()});
+}
+function npHalt(){NP.on=false;ttsStop();npMark();npUI()}
+function npStartIndex(){const top=(reader.querySelector('.top')?.getBoundingClientRect().bottom||56)+4;const k=NP.blocks.findIndex(el=>el.getBoundingClientRect().bottom>top);return k<0?0:k}
+function npSetup(){
+  NP.on=false; NP.blocks=npCollect(); NP.i=0;
+  $('#npPlay').onclick=()=>{if(NP.on){npHalt();return}NP.i=npStartIndex();NP.on=true;npUI();npSpeak()};
+  const step=d=>{NP.i=Math.max(0,Math.min(NP.blocks.length-1,(NP.on?NP.i:npStartIndex())+d));if(NP.on){ttsStop();npSpeak()}else{const el=NP.blocks[NP.i];if(el)el.scrollIntoView({block:'center',behavior:'smooth'})}};
+  $('#npPrev').onclick=()=>step(-1); $('#npNext').onclick=()=>step(1);
+  $('#npRate').onclick=e=>{const k=NP_RATES.findIndex(r=>r[0]===String(UI.oxr||'1'));const n=NP_RATES[(k+1)%NP_RATES.length];UI.oxr=n[0];saveUI();e.currentTarget.textContent=n[1];if(NP.on){ttsStop();npSpeak()}};
+  reader.querySelector('.doc').addEventListener('click',e=>{if(!NP.on||e.target.closest('a,summary,button'))return;const k=NP.blocks.findIndex(el=>el.contains(e.target));if(k>=0){NP.i=k;ttsStop();npSpeak()}});
+}
+function closeReader(){NP.on=false;ttsStop();reader.classList.remove('has-np');reader.hidden=true;reader.innerHTML='';document.body.style.overflow=''}
 
 /* ---------- STATS ---------- */
 function renderStats(){
