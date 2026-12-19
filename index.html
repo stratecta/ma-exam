@@ -654,7 +654,7 @@ function renderQuiz(){
   } else {
     if(!shown){
       qbarIn.innerHTML=`<button class="btn primary" id="answer" ${chosen===undefined?'disabled':''}>解答する</button>`;
-      $('#answer').onclick=()=>{S.shown[S.i]=true;const ok=chosen===q.a;recQ(q.id,ok);save();renderQuiz()};
+      $('#answer').onclick=()=>{S.shown[S.i]=true;const ok=chosen===q.a;recQ(q.id,ok);sfx(ok);save();renderQuiz()};
     } else {
       const last=S.i>=S.ids.length-1;
       qbarIn.innerHTML=`<button class="btn primary" id="next">${last?'結果を見る':'次の問題へ'}</button>`;
@@ -799,6 +799,17 @@ const WIDE=matchMedia('(min-width:760px)');
 let OXS=null;
 /* Read-aloud for ○×: uses the device's built-in Japanese voice (no audio files, works offline).
    'read' speaks each question and its answer as you tap; 'auto' plays questions and answers hands-free. */
+/* 正解・不正解の効果音（ピンポン／ブー）。音声ファイルは使わず、その場で合成する */
+let SFXC=null;
+function sfx(ok){try{
+  const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return; SFXC=SFXC||new AC(); if(SFXC.state==='suspended')SFXC.resume();
+  const t=SFXC.currentTime+0.01;
+  const tone=(f,st,d,type,vol)=>{const o=SFXC.createOscillator(),g=SFXC.createGain();o.type=type;o.frequency.value=f;
+    g.gain.setValueAtTime(0.0001,t+st);g.gain.exponentialRampToValueAtTime(vol,t+st+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+st+d);
+    o.connect(g).connect(SFXC.destination);o.start(t+st);o.stop(t+st+d+0.03)};
+  if(ok){tone(1318.5,0,0.22,'sine',0.28);tone(1046.5,0.16,0.42,'sine',0.28)}
+  else{tone(155,0,0.42,'sawtooth',0.16);tone(110,0,0.42,'square',0.10)}
+}catch(_){}}
 const TTS={ok:'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window,tok:0,cur:null};
 function ttsText(t){return String(t).replace(/（[^（）]*p\.\s*\d[^（）]*）/g,'').replace(/M&A/g,'エムアンドエー').replace(/○/g,'マル').replace(/×/g,'バツ').replace(/\bFA\b/g,'エフエー').replace(/\bDD\b/g,'デューデリジェンス').replace(/\bGL\b/g,'ガイドライン').replace(/\bSM\b/g,'スキルマップ').replace(/\bPMI\b/g,'ピーエムアイ').replace(/\bNDA\b/g,'エヌディーエー').replace(/\bIM\b/g,'アイエム').replace(/\bDCF\b/g,'ディーシーエフ').replace(/\bEBITDA\b/g,'イービットダー').replace(/\bEV\b/g,'イーブイ').replace(/\bPL\b/g,'ピーエル').replace(/\bBS\b/g,'ビーエス').replace(/[〜～]/g,'から').replace(/→/g,'、')}
 /* Recorded voice (optional): the user imports a zip of clips, which is kept only on this device (IndexedDB) and never uploaded.
@@ -923,7 +934,7 @@ function renderOX(){
     else ttsSay(answered?[{c:ok?'ok':'ng',t:ok?'正解。':'不正解。'},A]:[Q]);
   };
   if(OXS.voice){const key=OXS.i+':'+(answered?1:0); if(OXS.sk!==key){OXS.sk=key;sayNow()} const sb=$('#oxsay'); if(sb)sb.onclick=sayNow}
-  view.querySelectorAll('.ox-btn').forEach(b=>b.onclick=()=>{OXS.pick=b.dataset.v==='1';const g=OXS.pick===o.a;if(g)OXS.c++;recOX(o.i,g);save();renderOX()});
+  view.querySelectorAll('.ox-btn').forEach(b=>b.onclick=()=>{OXS.pick=b.dataset.v==='1';const g=OXS.pick===o.a;if(g)OXS.c++;sfx(g);recOX(o.i,g);save();renderOX()});
   if(auto){
     setNav(false);
     qbarIn.innerHTML=`<button class="btn" id="oxstop">終了</button><button class="btn primary" id="oxnext">次の問題へ</button>`;
