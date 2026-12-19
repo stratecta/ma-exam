@@ -783,13 +783,21 @@ function glossBind(root){ root.querySelectorAll('.gloss').forEach(box=>{ const d
     const g=GLOSS[+b.dataset.g]; b.setAttribute('aria-pressed','true'); def.hidden=false; def.innerHTML=`<b>${esc(g.t)}</b>　${esc(g.d)}`;
     if(typeof OXS!=='undefined'&&OXS&&OXS.voice&&!OXS.auto)ttsSay([{c:'g'+b.dataset.g,t:g.t+'。'+g.d}]) }) }) }
 function renderGloss(){
-  setTop('用語集',{back:()=>go('notes')});setNav(true,'notes');
+  setTop('用語集',{back:()=>{ttsStop();go('notes')}});setNav(true,'notes');
+  const can=voiceOK(); let cur=[], playing=-1;
   view.innerHTML=`<div class="field" style="margin-top:14px"><label for="gq">用語を探す</label><input type="search" id="gq" placeholder="例：テール、DD、表明保証" autocomplete="off"></div>
-  <p class="count num" id="gcount"></p><dl class="glist" id="glist"></dl>`;
-  const draw=w=>{const r=GLOSS.filter(g=>!w||g.t.includes(w)||g.a.some(a=>a.includes(w))||g.d.includes(w));
-    $('#gcount').textContent=r.length+'語';
-    $('#glist').innerHTML=r.map(g=>`<dt>${esc(g.t)}${g.a.length?`<small>${esc(g.a.join('、'))}</small>`:''}</dt><dd>${esc(g.d)}</dd>`).join('')||'<p class="empty">見つかりませんでした。</p>'};
-  draw(''); const inp=$('#gq'); inp.oninput=()=>draw(inp.value.trim());
+  <div class="row" style="align-items:center;gap:10px;margin-top:8px"><p class="count num" id="gcount" style="margin:0"></p>${can?'<button class="btn small" id="gall">順に聞く</button><button class="linkbtn" id="gstop" hidden>止める</button>':''}</div>
+  ${can?'<p class="lead" style="margin-top:6px">用語をタップすると、その用語と説明を読み上げます。「順に聞く」は表示中の用語を上から続けて読みます。</p>':''}
+  <dl class="glist" id="glist"></dl>`;
+  const mark=k=>{playing=k; view.querySelectorAll('#glist dt').forEach(d=>{const on=+d.dataset.g===k; d.style.background=on?'var(--accent-weak,rgba(31,107,71,.12))':''; if(on)d.scrollIntoView({block:'nearest',behavior:'smooth'})}); const st=$('#gstop'); if(st)st.hidden=k<0};
+  const say=(k,chain)=>{const g=GLOSS[k]; mark(k);
+    ttsSay([{c:'g'+k,t:g.t+'。'+g.d},chain?700:0],()=>{ if(!chain){mark(-1);return} const p=cur.indexOf(k); if(p>=0&&p+1<cur.length)say(cur[p+1],true); else mark(-1) })};
+  const draw=w=>{const r=GLOSS.map((g,k)=>({g,k})).filter(({g})=>!w||g.t.includes(w)||g.a.some(a=>a.includes(w))||g.d.includes(w));
+    cur=r.map(x=>x.k); $('#gcount').textContent=r.length+'語';
+    $('#glist').innerHTML=r.map(({g,k})=>`<dt data-g="${k}" ${can?'role="button" tabindex="0" style="cursor:pointer"':''}>${can?'<span aria-hidden="true" style="opacity:.55;margin-right:6px">▶</span>':''}${esc(g.t)}${g.a.length?`<small>${esc(g.a.join('、'))}</small>`:''}</dt><dd>${esc(g.d)}</dd>`).join('')||'<p class="empty">見つかりませんでした。</p>';
+    if(can)view.querySelectorAll('#glist dt').forEach(d=>{const go1=()=>{const k=+d.dataset.g; if(playing===k){ttsStop();mark(-1)}else say(k,false)}; d.onclick=go1; d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go1()}}})};
+  draw(''); const inp=$('#gq'); inp.oninput=()=>{ttsStop();mark(-1);draw(inp.value.trim())};
+  if(can){$('#gall').onclick=()=>{if(cur.length)say(cur[0],true)}; $('#gstop').onclick=()=>{ttsStop();mark(-1)}}
 }
 
 /* Wide screens (an unfolded phone, a tablet): two columns side by side. */
