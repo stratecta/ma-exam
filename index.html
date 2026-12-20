@@ -846,8 +846,8 @@ async function voImport(file){ // reads the zip's central directory; stored and 
   }
   if(!items.length)throw new Error('zipの中に音声（mp3フォルダ）が見つかりませんでした。');
   const db=await voDB();
-  await new Promise((res,rej)=>{const t=db.transaction(['clips','meta'],'readwrite'), st=t.objectStore('clips'); st.clear(); items.forEach(([k,b])=>st.put(b,k));
-    t.objectStore('meta').put({credit:(info&&info.credit)||'',count:items.length,at:Date.now()},'info'); t.oncomplete=res; t.onerror=()=>rej(t.error); t.onabort=()=>rej(t.error||new Error('保存できませんでした。端末の空き容量を確認してください。'))});
+  await new Promise((res,rej)=>{const t=db.transaction(['clips','meta'],'readwrite'), st=t.objectStore('clips'); items.forEach(([k,b])=>st.put(b,k));
+    t.objectStore('meta').put({credit:(info&&info.credit)||VO.credit||'',count:items.length,at:Date.now()},'info'); t.oncomplete=res; t.onerror=()=>rej(t.error); t.onabort=()=>rej(t.error||new Error('保存できませんでした。端末の空き容量を確認してください。'))});
   await voInit(); return items.length;
 }
 async function voClear(){const db=await voDB();await new Promise((res,rej)=>{const t=db.transaction(['clips','meta'],'readwrite');t.objectStore('clips').clear();t.objectStore('meta').clear();t.oncomplete=res;t.onerror=()=>rej(t.error)});await voInit()}
@@ -912,7 +912,7 @@ function renderOX(){
     view.querySelectorAll('#oxr .chip').forEach(b=>b.onclick=()=>{UI.oxr=b.dataset.r;saveUI();renderOX()});
     const vf=$('#voFile'), vm=$('#voMsg'); $('#voPick').onclick=()=>vf.click();
     vf.onchange=async()=>{const f=vf.files[0]; if(!f)return; vm.textContent='取り込んでいます…'; $('#voPick').disabled=true;
-      try{const n=await voImport(f); toast(`音声を${n}個取り込みました`); if(route==='ox'&&!OXS)renderOX()}
+      try{const n=await voImport(f); toast(`音声を${n}個取り込みました（合計${VO.n}個）`); if(route==='ox'&&!OXS)renderOX()}
       catch(err){vm.textContent='取り込めませんでした。'+(err&&err.message||''); $('#voPick').disabled=false; vf.value=''}};
     const vd=$('#voDel'); if(vd)vd.onclick=async()=>{vd.disabled=true; try{await voClear(); toast('録音音声を削除しました')}catch(_){} if(route==='ox'&&!OXS)renderOX()};
     const start=n=>{let p=pool.slice();if(UI.oxo==='rand')p=shuffle(p);else if(UI.oxo==='weak'){const sc=o=>{const r=P.ox[o.i];return !r?0:(r.l===0?1:2)};p=shuffle(p).sort((a,b)=>sc(a)-sc(b))}
