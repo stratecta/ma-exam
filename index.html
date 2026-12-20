@@ -999,14 +999,14 @@ function openReader(hid,tab){
   reader.innerHTML=`<header class="top"><button class="iconbtn" id="rclose"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>戻る</button><h1>${esc(n.title)}</h1></header>
   <div class="reader-body">
     <details class="toc" ${hid&&!WIDE.matches?'':'open'}><summary>目次</summary><ol>${n.toc.map(t=>`<li><a href="#${t.id}" class="l${t.level}" data-id="${t.id}">${esc(t.text)}</a></li>`).join('')}</ol></details>
-    <article class="doc">${n.html}</article></div>${TTS.ok?`<div class="np" id="np"><div class="np-in">
+    <article class="doc">${n.html}</article></div>${voiceOK()?`<div class="np" id="np"><div class="np-in">
       <button class="btn" id="npPrev" aria-label="前の段落">◀</button>
       <button class="btn primary np-main" id="npPlay">▶ 読み上げ</button>
       <button class="btn" id="npNext" aria-label="次の段落">▶▶</button>
       <button class="btn" id="npRate">${NP_RATES.find(r=>r[0]===String(UI.oxr||'1'))?.[1]||'標準'}</button>
     </div></div>`:''}`;
-  reader.classList.toggle('has-np',TTS.ok);
-  if(TTS.ok)npSetup();
+  NP.tab=n.tab; reader.classList.toggle('has-np',voiceOK());
+  if(voiceOK())npSetup();
   reader.hidden=false; document.body.style.overflow='hidden';
   $('#rclose').onclick=closeReader;
   reader.querySelectorAll('.toc a').forEach(a=>a.onclick=e=>{e.preventDefault();jump(a.dataset.id)});
@@ -1017,7 +1017,7 @@ function openReader(hid,tab){
 function jump(id){const el=reader.querySelector('#'+CSS.escape(id));if(!el)return;reader.scrollTop=el.offsetTop-60;el.classList.remove('hl');void el.offsetWidth;el.classList.add('hl')}
 /* Read-aloud for notes: device voice, paragraph by paragraph from where you are reading. Tap a paragraph while playing to jump there. */
 const NP_RATES=[['1','標準'],['1.25','やや速い'],['1.5','速い']];
-const NP={blocks:[],i:0,on:false};
+const NP={blocks:[],i:0,on:false,tab:0};
 function npText(el){
   if(el.tagName==='TR')return [...el.cells].map(c=>c.textContent.trim()).filter(Boolean).join('、');
   if(el.tagName==='LI'){const c=el.cloneNode(true);c.querySelectorAll('ul,ol').forEach(x=>x.remove());return c.textContent.trim()}
@@ -1035,9 +1035,11 @@ function npMark(){reader.querySelectorAll('.speaking').forEach(e=>e.classList.re
 function npUI(){const b=$('#npPlay');if(b)b.textContent=NP.on?'■ 停止':'▶ 読み上げ'}
 function npSpeak(){
   if(!NP.on)return; const el=NP.blocks[NP.i]; if(!el){npHalt();toast('最後まで読み終えました');return}
-  npMark(); const head=/^H[2-4]$/.test(el.tagName);
-  ttsSay([...npSplit(npText(el)).filter(x=>ttsText(x).trim()),head?500:250],()=>{if(!NP.on)return;NP.i++;npSpeak()});
+  npMark(); const head=/^H[2-4]$/.test(el.tagName), clip=npClip(NP.i), gap=head?500:250, after=()=>{if(!NP.on)return;NP.i++;npSpeak()};
+  if(VO.keys.has(clip))ttsSay([{c:clip,t:npText(el)},gap],after);
+  else ttsSay([...npSplit(npText(el)).filter(x=>ttsText(x).trim()),gap],after);
 }
+function npClip(i){return 'n'+NP.tab+String(i).padStart(4,'0')} // recorded clip for block i of the open note
 function npHalt(){NP.on=false;ttsStop();npMark();npUI()}
 function npStartIndex(){const top=(reader.querySelector('.top')?.getBoundingClientRect().bottom||56)+4;const k=NP.blocks.findIndex(el=>el.getBoundingClientRect().bottom>top);return k<0?0:k}
 function npSetup(){
