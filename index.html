@@ -809,27 +809,27 @@ let OXS=null;
    'read' speaks each question and its answer as you tap; 'auto' plays questions and answers hands-free. */
 /* 正解・不正解の効果音（ピンポン／ブー）。音声ファイルは使わず、その場で合成する */
 let SFXC=null;
-/* correct = bright two-tone bell twice, wrong = buzzer; built with WebAudio, no files */
-function sfxBuild(C,ok,t){
-  const out=C.createDynamicsCompressor(); out.threshold.value=-10; out.ratio.value=4; out.attack.value=0.002; out.release.value=0.15;
-  const master=C.createGain(); master.gain.value=1.0; out.connect(master).connect(C.destination);
-  const env=(g,st,a,peak,d)=>{g.gain.setValueAtTime(0.0001,t+st);g.gain.exponentialRampToValueAtTime(peak,t+st+a);g.gain.exponentialRampToValueAtTime(0.0001,t+st+d)};
-  if(ok){ // bright two-tone bell, played twice: "ピンポン ピンポーン"
-    const bell=(f,st,d,v)=>{[[1,1],[2,0.45],[3,0.22],[4.2,0.12],[5.4,0.06]].forEach(([r,a],k)=>{const o=C.createOscillator(),g=C.createGain();o.type='sine';o.frequency.value=f*r;env(g,st,0.004,v*a,d/(1+k*0.6));o.connect(g).connect(out);o.start(t+st);o.stop(t+st+d+0.05)})};
-    bell(1318.5,0,0.30,0.55); bell(1046.5,0.15,0.35,0.55); bell(1318.5,0.34,0.30,0.55); bell(1046.5,0.49,0.9,0.6);
-    return 1.5;
-  } else { // harsh buzzer: "ブッ ブー"
-    const lp=C.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=2400; lp.connect(out);
-    const buzz=(st,d)=>{[[196,'square',0.32],[203,'sawtooth',0.28],[98,'square',0.22]].forEach(([f,ty,v])=>{const o=C.createOscillator(),g=C.createGain();o.type=ty;o.frequency.value=f;
-      g.gain.setValueAtTime(0.0001,t+st);g.gain.exponentialRampToValueAtTime(v,t+st+0.01);g.gain.setValueAtTime(v,t+st+d-0.04);g.gain.exponentialRampToValueAtTime(0.0001,t+st+d);
-      o.connect(g).connect(lp);o.start(t+st);o.stop(t+st+d+0.02)})};
-    buzz(0,0.14); buzz(0.22,0.62);
-    return 1.0;
-  }
+/* correct = quiz-show chime, wrong = quiz buzzer (style 1); built with WebAudio, kept a little below the voice level */
+function sfxBuild(C,ok,t,style){
+  const out=C.createDynamicsCompressor(); out.threshold.value=-8; out.ratio.value=4; out.attack.value=0.002; out.release.value=0.12; const mg=C.createGain(); mg.gain.value=0.3; out.connect(mg).connect(C.destination);
+  const lp=hz=>{const l=C.createBiquadFilter();l.type='lowpass';l.frequency.value=hz;l.connect(out);return l};
+  // electric quiz chime: strong attack, bright overtones, ring-out
+  const chime=(f,st,d,v,dest)=>[[1,'sine',1],[2,'sine',0.35],[1,'triangle',0.5],[3,'sine',0.12]].forEach(([r,ty,a])=>{const o=C.createOscillator(),g=C.createGain();o.type=ty;o.frequency.value=f*r;
+      g.gain.setValueAtTime(0.0001,t+st);g.gain.exponentialRampToValueAtTime(v*a,t+st+0.003);g.gain.exponentialRampToValueAtTime(v*a*0.5,t+st+0.08);g.gain.exponentialRampToValueAtTime(0.0001,t+st+d);o.connect(g).connect(dest);o.start(t+st);o.stop(t+st+d+0.05)});
+  // quiz buzzer: square+saw with fast wobble, flat sustain
+  const buzz=(f,st,d,v,dest)=>{const lfo=C.createOscillator(),lg=C.createGain();lfo.frequency.value=32;lg.gain.value=f*0.015;lfo.connect(lg);lfo.start(t+st);lfo.stop(t+st+d+0.05);
+    [[f,'square',v],[f*1.01,'sawtooth',v*0.8],[f/2,'square',v*0.6]].forEach(([ff,ty,vv])=>{const o=C.createOscillator(),g=C.createGain();o.type=ty;o.frequency.value=ff;lg.connect(o.frequency);
+      g.gain.setValueAtTime(0.0001,t+st);g.gain.exponentialRampToValueAtTime(vv,t+st+0.008);g.gain.setValueAtTime(vv,t+st+d-0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+st+d);o.connect(g).connect(dest);o.start(t+st);o.stop(t+st+d+0.05)})};
+  const S=[null,
+    {hi:1568,lo:1244.5,gap:0.17,ring:1.1, bz:233, b1:0.14,b2:0.55},   // A
+    {hi:1318.5,lo:1046.5,gap:0.2,ring:1.3, bz:196, b1:0.13,b2:0.85},  // B（低め・長め）
+    {hi:1760,lo:1396.9,gap:0.14,ring:0.9, bz:277, b1:0.12,b2:0.6}][style]; // C（高め・短め）
+  if(ok){const d=out; chime(S.hi,0,S.gap+0.25,0.45,d); chime(S.lo,S.gap,S.ring,0.5,d)}
+  else{const l=lp(3500); buzz(S.bz,0,S.b1,0.3,l); buzz(S.bz,S.b1+0.08,S.b2,0.3,l)}
 }
 function sfx(ok){try{
   const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return; SFXC=SFXC||new AC(); if(SFXC.state==='suspended')SFXC.resume();
-  sfxBuild(SFXC,ok,SFXC.currentTime+0.01);
+  sfxBuild(SFXC,ok,SFXC.currentTime+0.01,1);
 }catch(_){}}
 const TTS={ok:'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window,tok:0,cur:null};
 function ttsText(t){return String(t).replace(/（[^（）]*p\.\s*\d[^（）]*）/g,'').replace(/M&A/g,'エムアンドエー').replace(/○/g,'マル').replace(/×/g,'バツ').replace(/\bFA\b/g,'エフエー').replace(/\bDD\b/g,'デューデリジェンス').replace(/\bGL\b/g,'ガイドライン').replace(/\bSM\b/g,'スキルマップ').replace(/\bPMI\b/g,'ピーエムアイ').replace(/\bNDA\b/g,'エヌディーエー').replace(/\bIM\b/g,'アイエム').replace(/\bDCF\b/g,'ディーシーエフ').replace(/\bEBITDA\b/g,'イービットダー').replace(/\bEV\b/g,'イーブイ').replace(/\bPL\b/g,'ピーエル').replace(/\bBS\b/g,'ビーエス').replace(/[〜～]/g,'から').replace(/→/g,'、')}
