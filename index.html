@@ -27,16 +27,16 @@
   --on-accent:#ffffff; --shadow:0 1px 2px rgba(21,25,28,.06);
   --f-ui:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
   --f-read:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
-  --r:10px;
+  --r:10px; --mark:#ffe45c; --soft:#454d48;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --paper:#111513; --ink:#e7ece9; --muted:#9aa49e; --line:#26302b; --wash:#171d1a;
   --green:#5fb38a; --green-soft:#17281f; --navy:#93a9d9; --navy-soft:#1a2233;
-  --on-accent:#0d1210; --shadow:none; color-scheme:dark}}
+  --on-accent:#0d1210; --mark:#6b5a00; --soft:#b9c2bc; --shadow:none; color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#111513; --ink:#e7ece9; --muted:#9aa49e; --line:#26302b; --wash:#171d1a;
   --green:#5fb38a; --green-soft:#17281f; --navy:#93a9d9; --navy-soft:#1a2233;
-  --on-accent:#0d1210; --shadow:none; color-scheme:dark}
+  --on-accent:#0d1210; --mark:#6b5a00; --soft:#b9c2bc; --shadow:none; color-scheme:dark}
 
 html,body{height:100%}
 body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.6;-webkit-text-size-adjust:100%}
@@ -222,7 +222,20 @@ mark{background:var(--green-soft);color:inherit;border-bottom:1.5px solid var(--
 .doc p{margin:8px 0}
 .doc ul,.doc ol{padding-left:1.3em;margin:8px 0}
 .doc li{margin:3px 0}
-.doc strong{font-weight:600;background:linear-gradient(transparent 62%,var(--green-soft) 62%)}
+.doc strong{font-family:var(--f-ui);font-weight:700;background:linear-gradient(transparent 45%,var(--mark) 45%,var(--mark) 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.doc .cite{font-family:var(--f-ui);font-size:11px;color:var(--muted)}
+.doc .cite{margin-left:2px}
+.doc h2{margin-top:44px}.doc h3{margin-top:34px}.doc h4{margin-top:24px}
+.doc li{margin:0;padding:10px 0;line-height:1.75}
+.doc>ul>li+li,.doc>ol>li+li{border-top:1px solid var(--line)}
+.doc li::marker{color:var(--green);font-weight:700}
+.doc p{line-height:1.8}
+.doc .sn{display:block}
+.doc .sn+.sn{margin-top:5px}
+.doc .sn.sup{font-size:14px;color:var(--soft)}
+.doc .en{display:block;padding-left:1.4em;text-indent:-1.4em;margin-top:3px}
+.doc td{line-height:1.65}
+.doc td .en{padding-left:1.2em;text-indent:-1.2em}
 .doc .tbl{overflow-x:auto;margin:10px 0;-webkit-overflow-scrolling:touch}
 .doc table{border-collapse:collapse;font-family:var(--f-ui);font-size:13px;line-height:1.6;min-width:100%}
 .doc th,.doc td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
@@ -234,7 +247,7 @@ mark{background:var(--green-soft);color:inherit;border-bottom:1.5px solid var(--
 .doc .star{color:var(--green);font-family:var(--f-ui);font-weight:700}
 .doc .note-tag{font-family:var(--f-ui);font-size:11px;font-weight:700;border:1px solid var(--muted);border-radius:4px;padding:0 5px;margin-right:4px;color:var(--muted)}
 .doc .hl{animation:hl 2.2s ease-out}
-.doc .np.na{padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:none;box-shadow:0 -6px 24px rgba(21,25,28,.10);border-radius:18px 18px 0 0}
+.np.na{padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:none;box-shadow:0 -6px 24px rgba(21,25,28,.10);border-radius:18px 18px 0 0}
 .na-in{max-width:640px;margin:0 auto;display:grid;gap:6px}
 .na-head{display:flex;align-items:center;gap:10px}
 .na-now{flex:1;min-width:0;display:grid}
@@ -247,7 +260,9 @@ mark{background:var(--green-soft);color:inherit;border-bottom:1.5px solid var(--
 .na-bar input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--green);margin-top:-6px;border:0}
 .na-bar input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--green) var(--p,0%),var(--line) var(--p,0%))}
 .na-bar input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--green);border:0}
-.na-time{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.na-time{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.na-time b{font-size:15px;color:var(--ink);font-weight:700;margin-left:4px}
+.na-time>:last-child{text-align:right}
 .na-ctl{display:flex;align-items:center;justify-content:space-between;gap:4px}
 .na-b{flex:1;display:grid;justify-items:center;gap:2px;border:0;background:none;color:var(--ink);padding:6px 0;min-height:52px;border-radius:12px;cursor:pointer}
 .na-b small{font-size:10.5px;color:var(--muted);white-space:nowrap}
@@ -257,7 +272,7 @@ mark{background:var(--green-soft);color:inherit;border-bottom:1.5px solid var(--
 .na-play.busy{opacity:.6}
 .na-play:focus-visible,.na-b:focus-visible,.na-rate:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 #reader.has-na .reader-body{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
-.speaking{background:var(--green-soft);box-shadow:0 0 0 4px var(--green-soft);border-radius:2px}
+.doc .speaking{background:var(--green-soft);box-shadow:0 0 0 4px var(--green-soft);border-radius:2px}
 .reader.has-np .reader-body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .np{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--paper);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
 .np-in{max-width:640px;margin:0 auto;display:flex;gap:8px;align-items:center}
@@ -1036,7 +1051,7 @@ function openReader(hid,tab){
   <div class="reader-body">
     <details class="toc" ${hid&&!WIDE.matches?'':'open'}><summary>目次</summary><ol>${n.toc.map(t=>`<li><a href="#${t.id}" class="l${t.level}" data-id="${t.id}">${esc(t.text)}</a></li>`).join('')}</ol></details>
     <article class="doc">${n.html}</article></div>${voiceOK()?`<div class="np" id="np"></div>`:''}`;
-  NP.tab=n.tab; NA.title=n.title; reader.classList.toggle('has-np',voiceOK());
+  vPrepare(); NP.tab=n.tab; NA.title=n.title; reader.classList.toggle('has-np',voiceOK());
   if(voiceOK()){NP.blocks=npCollect(); if(NP.blocks.some((_,i)=>VO.keys.has(npClip(i))))naSetup(); else npSetup()}
   reader.hidden=false; document.body.style.overflow='hidden';
   $('#rclose').onclick=closeReader;
@@ -1044,6 +1059,43 @@ function openReader(hid,tab){
   reader.querySelectorAll('.doc a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
   reader.scrollTop=0;
   if(hid)requestAnimationFrame(()=>jump(hid));
+}
+/* ---------- Notes: easier layout, nothing left out ----------
+   One sentence per line, ①②③ lists broken into lines, sources in small type, sentences without a marker a little quieter.
+   Only spans are added, so the text (and the recorded-clip numbering) stays the same. */
+const vCITE=/（(?:SM|GL|資料|参考資料|Q&A)[^（）]*(?:p\.|第|No\.|\d)[^（）]*）/g;
+function vCites(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), L=[]; while(w.nextNode())if(!w.currentNode.parentElement.closest('h2,h3,h4,strong'))L.push(w.currentNode);
+  L.forEach(t=>{const v=t.data; vCITE.lastIndex=0; if(!vCITE.test(v))return; vCITE.lastIndex=0; const f=document.createDocumentFragment(); let p=0;
+    for(const m of v.matchAll(vCITE)){f.append(v.slice(p,m.index)); const c=document.createElement('span'); c.className='cite'; c.textContent=m[0]; f.append(c); p=m.index+m[0].length}
+    f.append(v.slice(p)); t.replaceWith(f)});
+}
+function vSentences(el){ // wrap each sentence in a span; returns the spans
+  const segs=[[]]; let depth=0;
+  [...el.childNodes].forEach(nd=>{
+    if(nd.nodeType!==3){segs[segs.length-1].push(nd);return}
+    let cur=''; for(const ch of nd.data){cur+=ch; if('（「'.includes(ch))depth++; else if('）」'.includes(ch))depth=Math.max(0,depth-1);
+      if(ch==='。'&&!depth){segs[segs.length-1].push(document.createTextNode(cur));cur='';segs.push([])}}
+    if(cur)segs[segs.length-1].push(document.createTextNode(cur)) });
+  el.textContent=''; return segs.filter(a=>a.length).map(a=>{const sp=document.createElement('span');sp.append(...a);el.append(sp);return sp});
+}
+const vKey=e=>!!e.querySelector('strong,.star');
+function vEnum(el){ // ①…②…③…: each on its own line
+  const T='①②③④⑤⑥⑦⑧⑨⑩⑪⑫'; const s=el.textContent; if(!(s.includes('①')&&s.includes('②')&&s.includes('③'))||/[①-⑫]\s*[〜～、・と]\s*[①-⑫]/.test(s))return;
+  let want=0, box=null; const out=[];
+  [...el.childNodes].forEach(nd=>{
+    if(nd.nodeType!==3){(box?box:{append:x=>out.push(x)}).append(nd);return}
+    let cur=''; const flush=()=>{if(!cur)return;const x=document.createTextNode(cur);box?box.append(x):out.push(x);cur=''};
+    for(const ch of nd.data){if(ch===T[want]){flush();box=document.createElement('span');box.className='en';out.push(box);want++} cur+=ch} flush() });
+  if(want>=3)el.replaceChildren(...out); else el.replaceChildren(...out.flatMap(x=>x.className==='en'?[...x.childNodes]:[x]));
+}
+function vPrepare(){
+  const doc=reader.querySelector('.doc'); vCites(doc);
+  doc.querySelectorAll(':scope>p,:scope>ul>li,:scope>ol>li').forEach(el=>{
+    const sp=vSentences(el), any=sp.some(vKey);
+    sp.forEach((x,i)=>{ if(!x.textContent.replace(vCITE,'').trim()&&i){sp[i-1].append(...x.childNodes);x.remove();return} // a source goes with its sentence
+      x.classList.add('sn'); if(any&&!vKey(x))x.classList.add('sup'); vEnum(x) }) });
+  doc.querySelectorAll('.tbl td').forEach(vEnum);
 }
 function jump(id){const el=reader.querySelector('#'+CSS.escape(id));if(!el)return;reader.scrollTop=el.offsetTop-60;el.classList.remove('hl');void el.offsetWidth;el.classList.add('hl')}
 /* Read-aloud for notes: device voice, paragraph by paragraph from where you are reading. Tap a paragraph while playing to jump there. */
@@ -1113,7 +1165,7 @@ function naSetup(){
     <div class="na-head"><div class="na-now"><span class="na-kicker">青山龍星の読み上げ</span><b id="naChap">${esc(NA.title)}</b></div>
       <button class="na-rate" id="naRate" aria-label="再生速度">${NP_RATES.find(r=>r[0]===String(UI.oxr||'1'))?.[1]||'標準'}</button></div>
     <div class="na-bar"><input type="range" id="naSeek" min="0" max="1000" value="0" aria-label="再生位置" disabled>
-      <div class="na-time"><span id="naCur">0:00</span><span id="naDur">--:--</span></div></div>
+      <div class="na-time"><span>現在<b id="naCur">0:00</b></span><span>全体 <span id="naDur">--:--</span></span><span>残り<b id="naLeft">--:--</b></span></div></div>
     <div class="na-ctl">
       <button class="na-b" id="naPrevCh" aria-label="前の章へ">${naSvg('prevCh')}<small>前の章</small></button>
       <button class="na-b" id="naBack" aria-label="前の段落へ">${naSvg('back')}<small>前の段落</small></button>
@@ -1122,18 +1174,17 @@ function naSetup(){
       <button class="na-b" id="naNextCh" aria-label="次の章へ">${naSvg('nextCh')}<small>次の章</small></button>
     </div></div>`;
   reader.classList.add('has-na');
-  $('#naPlay').onclick=()=>{ if(!NA.audio){naStart(naFromView());return} NA.audio.paused?NA.audio.play().catch(()=>{}):NA.audio.pause() };
+  $('#naPlay').onclick=()=>{ if(!NA.audio){naStart(0,npStartIndex());return} NA.audio.paused?NA.audio.play().catch(()=>{}):NA.audio.pause() };
   $('#naBack').onclick=()=>naStep(-1); $('#naFwd').onclick=()=>naStep(1);
   $('#naPrevCh').onclick=()=>naChap(-1); $('#naNextCh').onclick=()=>naChap(1);
   $('#naRate').onclick=e=>{const k=NP_RATES.findIndex(r=>r[0]===String(UI.oxr||'1'));const n=NP_RATES[(k+1)%NP_RATES.length];UI.oxr=n[0];saveUI();e.currentTarget.textContent=n[1];if(NA.audio)NA.audio.playbackRate=+n[0]};
   const sk=$('#naSeek');
-  sk.oninput=()=>{NA.drag=true;sk.style.setProperty('--p',sk.value/10+'%');$('#naCur').textContent=naFmt(sk.value/1000*NA.total)};
+  sk.oninput=()=>{NA.drag=true;sk.style.setProperty('--p',sk.value/10+'%');naTime(sk.value/1000*NA.total)};
   sk.onchange=()=>{NA.drag=false;if(NA.audio)NA.audio.currentTime=sk.value/1000*NA.total};
   reader.querySelector('.doc').addEventListener('click',e=>{ if(e.target.closest('a,summary,button'))return; const b=NP.blocks.findIndex(el=>el.contains(e.target)); if(b<0)return;
-    const k=NA.idx.findIndex(i=>i>=b); if(k<0)return; if(!NA.audio){if(NA.armed)naStart(k);return} naSeekTo(k) });
+    if(!NA.audio){if(NA.armed&&NA.used)naStart(0,b);return} const k=NA.idx.findIndex(i=>i>=b); if(k>=0)naSeekTo(k) });
   NA.armed=true;
 }
-function naFromView(){const b=npStartIndex();const k=NA.idx.length?NA.idx.findIndex(i=>i>=b):0;return Math.max(0,k)}
 async function naBuild(){ // join this note's clips into one mp3 blob
   const lo='n'+NP.tab, db=await voDB(), st=db.transaction('clips').objectStore('clips'), range=IDBKeyRange.bound(lo+'0000',lo+'9999');
   const [keys,vals]=await Promise.all([idbReq(st.getAllKeys(range)),idbReq(st.getAll(range))]);
@@ -1147,34 +1198,38 @@ async function naBuild(){ // join this note's clips into one mp3 blob
   NA.times=times; NA.idx=idx; NA.chaps=chaps; NA.total=t;
   return URL.createObjectURL(new Blob(parts,{type:'audio/mpeg'}));
 }
-async function naStart(k){
-  const pb=$('#naPlay'); pb.disabled=true; pb.classList.add('busy');
+async function naStart(k,blk){ // blk: block index to start from (after the list is rebuilt)
+  NA.used=true; const pb=$('#naPlay'); pb.disabled=true; pb.classList.add('busy');
   try{
     ttsStop();
-    const a=NA.audio=new Audio(); a.preload='auto'; // created inside the tap so iOS lets it play
+    const a=NA.audio=NA.starting=new Audio(); a.preload='auto'; // created inside the tap so iOS lets it play
     const u0=URL.createObjectURL(new Blob([NA_GAP[0]],{type:'audio/mpeg'})); a.src=u0; const p0=a.play(); if(p0)p0.catch(()=>{}); // unlock: a short silent play inside the tap
     setTimeout(()=>URL.revokeObjectURL(u0),5000);
     NA.url=await naBuild(); if(!NA.idx.length)throw new Error('none');
+    if(blk!=null){k=NA.idx.findIndex(i=>i>=blk); if(k<0)k=0}
+    try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){} // keep playing with the screen locked / silent switch on
     a.src=NA.url; a.playbackRate=+UI.oxr||1; a.defaultPlaybackRate=+UI.oxr||1;
     a.ontimeupdate=naTick; a.onplay=a.onpause=naState; a.onended=()=>{naState();toast('最後まで読み終えました')};
     a.onloadedmetadata=()=>{ if(isFinite(a.duration)&&a.duration>0)NA.total=a.duration; $('#naDur').textContent=naFmt(NA.total) };
     $('#naDur').textContent=naFmt(NA.total); $('#naSeek').disabled=false;
-    a.currentTime=NA.times[k]||0; await a.play(); naMedia();
-  }catch(e){ naStop(); toast('録音音声を再生できませんでした') }
+    if(a.readyState<1)await new Promise((ok,ng)=>{a.addEventListener('loadedmetadata',ok,{once:true});a.addEventListener('error',ng,{once:true});setTimeout(ok,4000)});
+    if(NA.audio!==a)return; // closed or switched while loading
+    a.currentTime=NA.times[k]||0; await a.play(); naMedia(); naTick();
+  }catch(e){ if(NA.audio!==NA.starting)return; naStop(); toast('録音音声を再生できませんでした') }
   finally{ pb.disabled=false; pb.classList.remove('busy') }
 }
 function naStop(){ if(NA.audio){try{NA.audio.pause()}catch(_){} NA.audio.removeAttribute('src');NA.audio=null} if(NA.url){URL.revokeObjectURL(NA.url);NA.url=null}
-  NA.cur=-1;NA.chap=-1; reader.querySelectorAll('.speaking').forEach(e=>e.classList.remove('speaking')); naState(); try{if('mediaSession' in navigator){navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}}catch(_){} }
+  NA.cur=-1;NA.chap=-1; reader.querySelectorAll('.speaking').forEach(e=>e.classList.remove('speaking')); naState(); try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch(_){} try{if('mediaSession' in navigator){navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}}catch(_){} }
 function naAt(t){let lo=0,hi=NA.times.length-1,r=0;while(lo<=hi){const m=(lo+hi)>>1;if(NA.times[m]<=t+0.05){r=m;lo=m+1}else hi=m-1}return r}
 function naSeekTo(k){k=Math.max(0,Math.min(NA.idx.length-1,k)); if(!NA.audio)return; NA.audio.currentTime=NA.times[k]; if(NA.audio.paused)NA.audio.play().catch(()=>{}); naTick()}
-function naStep(d){ if(!NA.audio){naStart(Math.max(0,naFromView()+Math.max(d,0)));return} const k=naAt(NA.audio.currentTime);
+function naStep(d){ if(!NA.audio){naStart(0,npStartIndex());return} const k=naAt(NA.audio.currentTime);
   if(d<0&&NA.audio.currentTime-NA.times[k]>2)naSeekTo(k); else naSeekTo(k+d) }
-function naChap(d){ if(!NA.audio){const k=naFromView();const c=NA.chaps.filter(x=>x<=k).length-1;naStart(NA.chaps[Math.max(0,Math.min(NA.chaps.length-1,c+(d>0?1:0)))]||0);return}
+function naChap(d){ if(!NA.audio){const b=npStartIndex();const h=NP.blocks.map((e,i)=>e.tagName==='H2'?i:-1).filter(i=>i>=0);naStart(0,d>0?(h.find(i=>i>b)??b):(h.filter(i=>i<=b).pop()??0));return}
   const k=naAt(NA.audio.currentTime); let c=0; NA.chaps.forEach((x,j)=>{if(x<=k)c=j});
   if(d<0&&NA.audio.currentTime-NA.times[NA.chaps[c]]>3)naSeekTo(NA.chaps[c]); else{const n=c+d; if(n>=NA.chaps.length){toast('最後の章です');return} naSeekTo(NA.chaps[Math.max(0,n)])} }
 function naTick(){
   const a=NA.audio; if(!a)return; const t=a.currentTime, k=naAt(t);
-  if(!NA.drag){const sk=$('#naSeek'); sk.value=NA.total?Math.round(t/NA.total*1000):0; sk.style.setProperty('--p',sk.value/10+'%'); $('#naCur').textContent=naFmt(t)}
+  if(!NA.drag){const sk=$('#naSeek'); sk.value=NA.total?Math.round(t/NA.total*1000):0; sk.style.setProperty('--p',sk.value/10+'%'); naTime(t)}
   if(k!==NA.cur){ NA.cur=k; reader.querySelectorAll('.speaking').forEach(e=>e.classList.remove('speaking'));
     const el=NP.blocks[NA.idx[k]]; if(el){el.classList.add('speaking'); const r=el.getBoundingClientRect(); if(r.top<70||r.bottom>innerHeight-190)el.scrollIntoView({block:'center',behavior:'smooth'})}
     let c=0; NA.chaps.forEach((x,j)=>{if(x<=k)c=j}); if(c!==NA.chap){NA.chap=c; const h=NP.blocks[NA.idx[NA.chaps[c]]]; const name=h&&h.tagName==='H2'?h.textContent.trim():NA.title; $('#naChap').textContent=name; naMedia(name)} }
@@ -1182,12 +1237,13 @@ function naTick(){
 }
 function naState(){ const a=NA.audio, on=a&&!a.paused; const b=$('#naPlay'); if(b){b.innerHTML=naSvg(on?'pause':'play'); b.setAttribute('aria-label',on?'一時停止':'再生')}
   try{if('mediaSession' in navigator)navigator.mediaSession.playbackState=on?'playing':'paused'}catch(_){} }
+function naTime(t){$('#naCur').textContent=naFmt(t);$('#naLeft').textContent=naFmt(Math.max(0,Math.floor(NA.total)-Math.floor(t)))}
 function naMedia(name){ if(!('mediaSession' in navigator))return; try{
   navigator.mediaSession.metadata=new MediaMetadata({title:name||$('#naChap').textContent,artist:'VOICEVOX:青山龍星',album:NA.title,artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});
   const ms=navigator.mediaSession, h=(k,f)=>{try{ms.setActionHandler(k,f)}catch(_){}};
   h('play',()=>NA.audio&&NA.audio.play()); h('pause',()=>NA.audio&&NA.audio.pause());
   h('previoustrack',()=>naStep(-1)); h('nexttrack',()=>naStep(1));
-  h('seekbackward',()=>naStep(-1)); h('seekforward',()=>naStep(1));
+  h('seekbackward',null); h('seekforward',null); // so iOS shows previous/next instead
   h('seekto',e=>{if(NA.audio&&e.seekTime!=null)NA.audio.currentTime=e.seekTime});
 }catch(_){} }
 function closeReader(){NP.on=false;ttsStop();naStop();NA.armed=false;reader.classList.remove('has-na');reader.classList.remove('has-np');reader.hidden=true;reader.innerHTML='';document.body.style.overflow=''}
