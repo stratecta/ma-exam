@@ -126,6 +126,11 @@ body.hm{background:var(--wash)}body.hm .top{background:var(--wash);border-bottom
 .wh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .wb{display:grid;gap:10px;margin:12px 0 14px}.wb>div>div{display:flex;justify-content:space-between;font-size:13px}.wb div .num{color:var(--muted)}
 .wb i{display:block;height:9px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:3px}.wb u{display:block;height:100%;border-radius:5px;background:var(--green)}
+.wsy{flex-direction:row;align-items:center;gap:12px}.wsy>span:nth-child(2){flex:1;min-width:0}.wsy b{display:block;font-size:14.5px}
+.ghs{border:1px solid var(--line);border-radius:18px;padding:16px;font-size:14px;line-height:1.65}.ghs>b{font-size:16px}.ghs p{margin:4px 0 10px;color:var(--muted);font-size:13px}.ghs #syncMsg.bad{color:var(--rvt);font-weight:700}
+.ghs ol{list-style:none;counter-reset:g;margin:12px 0 4px;padding:0;display:grid;gap:18px}.ghs li{counter-increment:g;position:relative;padding-left:38px}.ghs li::before{content:counter(g);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--green);color:var(--on-accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+.ghs li>span{display:block;font-size:13px;color:var(--muted);margin:2px 0 8px}.ghs li>span b{color:var(--ink)}.ghs a.btn{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+.ghs input{display:block;width:100%;height:46px;margin:8px 0;padding:0 12px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
 .wm{margin-top:8px;text-align:center}
 .wi{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--green-soft);color:var(--green)}.wi.r{background:#fbe9e6;color:#c4574b}
 .wa{flex-direction:row;align-items:center;gap:12px}.wa>span:nth-child(2){flex:1;min-width:0}.wa>span>b{display:block;font-size:15px}.wa .wi{background:var(--navy-soft);color:var(--navy)}
@@ -134,7 +139,7 @@ body.hm{background:var(--wash)}body.hm .top{background:var(--wash);border-bottom
 .resume p{margin:4px 0 10px}.wg .bars{margin-top:12px}.wg .facts{margin-top:10px}.wg .sync{margin:2px 4px 0}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .wi.r{background:#3a201c;color:#ef9a8f}:root:not([data-theme="light"]) .wt{box-shadow:none;background:#1c2420}:root:not([data-theme="light"]) .wx{background:#22345c}:root:not([data-theme="light"]) body.hm,:root:not([data-theme="light"]) body.hm .top{background:var(--paper)}}
 :root[data-theme="dark"] .wi.r{background:#3a201c;color:#ef9a8f}:root[data-theme="dark"] .wt{box-shadow:none;background:#1c2420}:root[data-theme="dark"] .wx{background:#22345c}:root[data-theme="dark"] body.hm,:root[data-theme="dark"] body.hm .top{background:var(--paper)}
-@media (min-width:760px){#view>.wg{max-width:none;grid-template-columns:repeat(4,minmax(0,1fr))}.wg .w2{grid-column:span 2}.wg .sync{grid-column:1/-1}.wg .resume{grid-column:1/-1}.wtall{grid-row:span 3}.wtall .wb{flex:1;align-content:space-evenly}.wx{align-items:center}.wx>div{align-self:center}.wd{margin-top:14px}.wn{font-size:48px}}
+@media (min-width:760px){#view>.wg{max-width:none;grid-template-columns:repeat(4,minmax(0,1fr))}.wg .w2{grid-column:span 2}.wg .wsy{grid-column:1/-1}.wg .resume{grid-column:1/-1}.wtall{grid-row:span 3}.wtall .wb{flex:1;align-content:space-evenly}.wx{align-items:center}.wx>div{align-self:center}.wd{margin-top:14px}.wn{font-size:48px}}
 @media (prefers-reduced-motion: reduce){.wr .v{animation:none}}
 /* chips & forms */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -603,10 +608,11 @@ function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
 function blank(){return {v:1,u:0,q:{},ox:{},bm:{},ex:[]}}
 let P = Object.assign(blank(), lsGet(LKEY)||{});
 let dbRef=null, pushTimer=null, syncState='この端末に保存';
-function save(){P.u=Date.now();lsSet(LKEY,P);if(dbRef){clearTimeout(pushTimer);pushTimer=setTimeout(push,1200)}}
+function save(){P.u=Date.now();lsSet(LKEY,P);ghSoon();if(dbRef){clearTimeout(pushTimer);pushTimer=setTimeout(push,1200)}}
 async function push(){if(!dbRef)return;try{await dbRef.set(JSON.parse(JSON.stringify(P)));syncState='アカウントに同期済み';}catch(e){syncState='同期できませんでした（この端末には保存済み）'}updateSync()}
 function updateSync(){const el=$('#syncline');if(el)el.textContent='進捗：'+syncState}
 async function initSync(){
+  if(G){syncState='同期しています…';updateSync();ghSync();return}
   try{
     if(!window.claude||!window.claude.use)return;
     const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
@@ -621,8 +627,91 @@ async function initSync(){
     updateSync();
   }catch(e){dbRef=null}
 }
+/* ---------- sync between devices: one JSON file in the owner's PRIVATE GitHub repository ----------
+   Counters are merged three ways: remote + (this device now - what this device had at its last sync), so answers given on
+   two devices add up and nothing is overwritten. The file's sha makes a write fail if another device wrote first; then we merge again.
+   The access key stays in this browser's storage and is sent only to api.github.com. */
+const GKEY='ma_sync_v1', GREPO='stratecta/ma-exam-data', GFILE='progress.json';
+let G=lsGet(GKEY), ghTimer=null, ghBusy=null, ghAgain=false; // G = {k:key, dev, seq, base, pend, at}
+const cp=x=>JSON.parse(JSON.stringify(x));
+function merge3(R,L,B){ // R remote, L local now, B common base
+  const out=blank(); out.u=Math.max(R.u||0,L.u||0); out.d=R.d||{};
+  ['q','ox'].forEach(f=>new Set([...Object.keys(R[f]||{}),...Object.keys(L[f]||{})]).forEach(k=>{
+    const z={n:0,c:0}, r=(R[f]||{})[k]||z, l=(L[f]||{})[k]||z, b=(B[f]||{})[k]||z, n=r.n+l.n-b.n, c=r.c+l.c-b.c; if(n<=0)return;
+    const mine=l.n!==b.n||l.l!==b.l, src=!r.n||(mine&&l.n&&(l.t||0)>=(r.t||0))?l:r;
+    const o={n,c:Math.max(0,Math.min(n,c)),l:src.l}; if(src.t)o.t=src.t; out[f][k]=o }));
+  const bm={...(R.bm||{})}; Object.keys(L.bm||{}).forEach(k=>{if(!(B.bm||{})[k])bm[k]=1}); Object.keys(B.bm||{}).forEach(k=>{if(!(L.bm||{})[k])delete bm[k]}); out.bm=bm;
+  const has=(a,t)=>(a||[]).some(x=>x.t===t), ex=[...(R.ex||[])].filter(x=>!(has(B.ex,x.t)&&!has(L.ex,x.t))); (L.ex||[]).forEach(x=>{if(!has(ex,x.t)&&!has(B.ex,x.t))ex.push(x)});
+  out.ex=ex.sort((a,b)=>b.t-a.t).slice(0,30); return out;
+}
+const same=(a,b)=>JSON.stringify([a.q,a.ox,a.bm,a.ex])===JSON.stringify([b.q,b.ox,b.bm,b.ex]);
+const b64e=t=>{const u=new TextEncoder().encode(t);let r='';for(let i=0;i<u.length;i+=8192)r+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(r)};
+const b64d=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+async function gh(path,opt={},key=G&&G.k){
+  const ab=new AbortController(), to=setTimeout(()=>ab.abort(),20000);
+  try{ const r=await fetch('https://api.github.com/repos/'+GREPO+path,{cache:'no-store',signal:ab.signal,...opt,headers:{Authorization:'Bearer '+key,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}});
+    return {st:r.status,j:await r.json().catch(()=>({}))} } finally{clearTimeout(to)} }
+const ghErr=(m,stop)=>Object.assign(new Error(m),{stop});
+function ghCheck(st){ if(st===401)throw ghErr('鍵が無効か、期限が切れています。新しい鍵を設定してください',true); if(st===403||st===429)throw ghErr('GitHubに断られました。鍵の権限（Contents: Read and write）を確認してください'); if(st>=500)throw ghErr('GitHubが混み合っています。あとで自動でやり直します') }
+function ghState(m,bad){syncState=m;updateSync();const e=$('#syncMsg');if(e){e.textContent=m;e.classList.toggle('bad',!!bad)}}
+const ghTime=t=>{const d=new Date(t);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
+function ghSoon(ms=6000){ if(!G)return; clearTimeout(ghTimer); ghTimer=setTimeout(ghSync,ms) }
+function ghSync(){ if(!G)return Promise.resolve(); if(ghBusy){ghAgain=true;return ghBusy}
+  clearTimeout(ghTimer); ghBusy=ghRun().finally(()=>{ghBusy=null;if(ghAgain){ghAgain=false;ghSoon(1500)}}); return ghBusy }
+async function ghRun(){
+  try{
+    for(let k=0;k<5;k++){
+      const g=await gh('/contents/'+GFILE+'?t='+Date.now()); ghCheck(g.st);
+      if(g.st!==200&&g.st!==404)throw ghErr('記録を読めませんでした（'+g.st+'）');
+      if(g.st===404&&G.base)  { const r=await gh(''); ghCheck(r.st); if(r.st!==200)throw ghErr('置き場（'+GREPO+'）が見つかりません',true) }
+      const R=g.st===200?Object.assign(blank(),JSON.parse(b64d(g.j.content))):blank();
+      if(!G)return;
+      if(G.pend&&(R.d||{})[G.dev]>=G.pend.seq){G.base=G.pend.snap} G.pend=null; // last write did arrive although the answer was lost
+      const base=g.st===404?blank():Object.assign(blank(),G.base||{}), snap=cp(P), M=merge3(R,snap,base); let done=M;
+      if(!same(M,R)||g.st===404){
+        G.seq=(G.seq||0)+1; M.d={...(R.d||{}),[G.dev]:G.seq}; G.pend={seq:G.seq,snap}; lsSet(GKEY,G);
+        const w=await gh('/contents/'+GFILE,{method:'PUT',body:JSON.stringify({message:'progress',content:b64e(JSON.stringify(M)),...(g.st===200?{sha:g.j.sha}:{})})});
+        if(w.st===409||w.st===422){G.pend=null;await new Promise(r=>setTimeout(r,300+Math.random()*900));continue} // someone else wrote first
+        ghCheck(w.st); if(w.st===404)throw ghErr('書き込めません。鍵の権限（Contents: Read and write）と対象（ma-exam-data）を確認してください',true); if(w.st!==200&&w.st!==201)throw ghErr('保存できませんでした（'+w.st+'）');
+      }
+      if(!G)return;
+      const now=merge3(M,P,snap); delete now.d; const changed=!same(now,P); // answers given while we were waiting stay on top
+      P=now; lsSet(LKEY,P); const b=cp(done); delete b.d; G.base=b; G.pend=null; G.at=Date.now(); lsSet(GKEY,G);
+      if(!same(P,G.base))ghSoon(); ghState('ほかの端末と同期済み（'+ghTime(G.at)+'）');
+      if(changed&&(route==='home'||route==='stats'&&!$('#ghKey')&&!$('#rok')||route==='practice'||(route==='ox'&&!OXS)))rerender();
+      return;
+    }
+    throw ghErr('ほかの端末と保存が重なりました。あとで自動でやり直します');
+  }catch(e){ ghState(e.stop!==undefined?e.message:'つながりません。この端末に保存し、あとで自動で同期します',true); if(!e.stop)ghSoon(60000); }
+}
+async function ghConnect(key){ // check the key and that the repository is private, then merge this device's records in
+  const r=await gh('',{},key); if(r.st===401)throw ghErr('鍵が正しくありません。もう一度コピーして貼り付けてください');
+  if(r.st!==200)throw ghErr('置き場（'+GREPO+'）が見つかりません。手順1を済ませ、手順2で「ma-exam-data」を選んだか確認してください');
+  if(!r.j.private)throw ghErr('置き場が公開になっています。記録を守るため、非公開（Private）に変えてからつないでください');
+  const old=lsGet(GKEY+'_off'); G={k:key,dev:(old&&old.dev)||Math.random().toString(36).slice(2,10),seq:(old&&old.seq)||0,base:old?old.base:null,pend:old?old.pend:null,at:0}; lsSet(GKEY,G); lsDel(GKEY+'_off');
+  await ghSync(); if(!G.at)throw ghErr(syncState);
+}
+function ghOff(){ clearTimeout(ghTimer); const {k,...rest}=G; lsSet(GKEY+'_off',rest); lsDel(GKEY); G=null; syncState='この端末に保存' } // keeps the base so reconnecting never double counts
+function ghPanel(){
+  const el=$('#ghBox'); if(!el)return;
+  if(G){ el.innerHTML=`<div class="ghs"><b>同期：オン</b><p id="syncMsg" role="status">${esc(G.at?syncState:'同期しています…')}</p><div class="row"><button class="btn small" id="ghNow">今すぐ同期</button><button class="linkbtn" id="ghOff">この端末の同期をやめる</button></div></div>`;
+    $('#ghNow').onclick=()=>{ghState('同期しています…');ghSync()}; $('#ghOff').onclick=()=>{ghOff();toast('この端末の同期をやめました');renderStats()}; return }
+  const N='https://github.com/new?name=ma-exam-data&owner=stratecta&visibility=private&description='+encodeURIComponent('検定アプリの学習記録（非公開）');
+  const T='https://github.com/settings/personal-access-tokens/new?name=ma-exam-sync&target_name=stratecta&contents=write&expires_in=90&description='+encodeURIComponent('検定アプリの記録の同期');
+  el.innerHTML=`<div class="ghs"><b>同期：オフ</b><p>つなぐと、iPhoneでもPCでも同じ記録で続けられます。別々に解いた分は足し合わせます。</p>
+    <ol><li><b>置き場を作る（最初の1台だけ）</b><span>GitHubで「Private」になっていることを確かめて「Create repository」を押します。</span><a class="btn small" href="${N}" target="_blank" rel="noopener">GitHubで置き場を作る</a></li>
+    <li><b>鍵を作る（端末ごと）</b><span>「Only select repositories」で <b>ma-exam-data</b> だけを選び、「Generate token」を押して、出てきた鍵をコピーします。</span><a class="btn small" href="${T}" target="_blank" rel="noopener">GitHubで鍵を作る</a></li>
+    <li><b>鍵を貼り付ける</b><input id="ghKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" aria-label="GitHubの鍵" aria-describedby="syncMsg"><button class="btn primary block" id="ghGo">つなぐ</button></li></ol>
+    <p id="syncMsg" role="status"></p><p class="lead">鍵はこの端末の中だけに保存し、GitHub以外には送りません。録音音声は同期しないので、端末ごとに取り込んでください。</p></div>`;
+  $('#ghGo').onclick=async()=>{const b=$('#ghGo'),m=$('#syncMsg'),key=$('#ghKey').value.trim(); m.classList.remove('bad'); if(!key){m.textContent='鍵を貼り付けてください';m.classList.add('bad');return}
+    b.disabled=true;m.textContent='つないでいます…'; try{await ghConnect(key);toast('同期をオンにしました');if(route==='stats')renderStats()}catch(e){if(G&&!G.at)ghOff();const t=e.stop!==undefined||e.message&&e.name==='Error'?e.message:'つながりません。通信を確認してください';if(route==='stats'){m.textContent=t;m.classList.add('bad');b.disabled=false}}};
+}
+document.addEventListener('visibilitychange',()=>{if(!G)return;if(document.visibilityState==='visible'){if(Date.now()-(G.at||0)>15000)ghSync()}else if(!same(P,Object.assign(blank(),G.base||{})))ghSync()});
+window.addEventListener('online',()=>ghSoon(500));
+setInterval(()=>{if(G&&document.visibilityState==='visible'&&Date.now()-(G.at||0)>90000&&!ghBusy)ghSync()},30000);
+
 function recQ(id,ok){const r=P.q[id]||{n:0,c:0};r.n++;if(ok)r.c++;r.l=ok?1:0;r.t=Date.now();P.q[id]=r}
-function recOX(i,ok){const r=P.ox[i]||{n:0,c:0};r.n++;if(ok)r.c++;r.l=ok?1:0;P.ox[i]=r}
+function recOX(i,ok){const r=P.ox[i]||{n:0,c:0};r.n++;if(ok)r.c++;r.l=ok?1:0;r.t=Date.now();P.ox[i]=r}
 
 /* ---------- UI prefs (per device) ---------- */
 const UI = Object.assign({subs:SUBJ.slice(),order:'weak',cnt:20,topic:'',oxs:'',oxo:'weak'}, lsGet(UKEY)||{});
@@ -662,7 +751,7 @@ function lastWrong(){return BANK.filter(q=>P.q[q.id]&&P.q[q.id].l===0)}
 
 /* ---------- HOME ---------- */
 const wIco=d=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const WI={exam:wIco('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'),weak:wIco('<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>'),wrong:wIco('<path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/>'),pick:wIco('<path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="14" cy="18" r="2"/>'),bm:wIco('<path d="M6 3h12v18l-6-4-6 4z"/>')};
+const WI={sync:wIco('<path d="M4 11a8 8 0 0 1 14-4l2 2M20 4v5h-5M20 13a8 8 0 0 1-14 4l-2-2M4 20v-5h5"/>'),exam:wIco('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'),weak:wIco('<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>'),wrong:wIco('<path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/>'),pick:wIco('<path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="14" cy="18" r="2"/>'),bm:wIco('<path d="M6 3h12v18l-6-4-6 4z"/>')};
 function renderHome(){
   setTop('中小企業M&A実務能力・倫理検定試験 対策',{right:'<button class="iconbtn" id="toStats">記録</button>'});
   setNav(true,'home');
@@ -707,8 +796,8 @@ function renderHome(){
     <dt>基準日</dt><dd>法令等は令和8年3月末日時点</dd>
     <dt>合格発表</dt><dd>2027年3月中旬めど</dd>
   </dl></div>
-  <p class="sync w2" id="syncline">進捗：${esc(syncState)}</p></div>`;
-  $('#toStats').onclick=()=>go('stats');
+  <div class="wt w2 wsy"><span class="wi">${WI.sync}</span><span><b>端末間の同期</b><span class="ws" id="syncline">進捗：${esc(syncState)}</span></span><button class="btn small" id="toSync">${G?'確認':'設定する'}</button></div></div>`;
+  $('#toStats').onclick=()=>go('stats'); $('#toSync').onclick=()=>{go('stats');$('#ghTop').scrollIntoView();window.scrollBy(0,-64)};
   if(resumable) $('#resume').onclick=()=>resumeExam(cur);
   view.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
     const a=b.dataset.a;
@@ -1635,10 +1724,12 @@ function renderStats(){
   ${list.map(r=>`<tr><td>${esc(r.top)}<br><small class="lead">${esc(r.sub)}</small></td><td class="r num">${r.tried}/${r.total}</td><td class="r num">${r.n?pct(r.c,r.n)+'%':'—'}</td></tr>`).join('')}
   </tbody></table></div>
   <h2 class="sec">模擬試験の履歴</h2>${P.ex.length?examHistory(30):'<p class="empty">まだ受験していません。</p>'}
+  <h2 class="sec" id="ghTop">端末間の同期</h2><div id="ghBox"></div>
   <h2 class="sec">記録の管理</h2>
   <div id="resetBox"><button class="btn block" id="reset">学習記録をすべて消す</button></div>
   <p class="sync" id="syncline">進捗：${esc(syncState)}</p>`;
-  $('#reset').onclick=()=>{$('#resetBox').innerHTML=`<div class="confirm"><p style="margin:0 0 10px">解答履歴・模擬試験の結果・ブックマークを消します。元に戻せません。</p><div class="row"><button class="btn" id="rcancel">やめる</button><button class="btn navy" id="rok">消す</button></div></div>`;
+  ghPanel();
+  $('#reset').onclick=()=>{$('#resetBox').innerHTML=`<div class="confirm"><p style="margin:0 0 10px">解答履歴・模擬試験の結果・ブックマークを消します。${G?'<b>同期しているほかの端末の記録も消えます。</b>':''}元に戻せません。</p><div class="row"><button class="btn" id="rcancel">やめる</button><button class="btn navy" id="rok">消す</button></div></div>`;
     $('#rcancel').onclick=renderStats;$('#rok').onclick=()=>{P=blank();save();lsDel(EKEY);toast('学習記録を消しました');renderStats()}};
 }
 
