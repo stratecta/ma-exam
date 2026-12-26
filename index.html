@@ -303,6 +303,17 @@ mark{background:var(--green-soft);color:inherit;border-bottom:1.5px solid var(--
 .na-play.busy{opacity:.6}
 .na-play:focus-visible,.na-b:focus-visible,.na-rate:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 #reader.has-na .reader-body{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
+#reader.has-na.na-min .reader-body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.na-tg{width:44px;height:44px;margin:-6px -8px -6px 0;border:0;background:none;color:var(--muted);display:grid;place-items:center;border-radius:12px;cursor:pointer;flex:none}
+.na-tg:focus-visible{outline:2px solid var(--navy)}.na-tg svg{transition:transform .2s}
+.na-mt,.na-ln{display:none}
+.np.min{padding:5px 8px calc(5px + max(0px,env(safe-area-inset-bottom,0px) - 14px)) 12px;border-radius:14px 14px 0 0;overflow:hidden}
+.min .na-in{display:flex;align-items:center;gap:10px}.min .na-head{flex:1;min-width:0;order:2}.min .na-ctl{order:1}
+.min .na-bar,.min .na-b,.min .na-kicker,.min .na-rate{display:none}
+.min .na-play{width:42px;height:42px;flex-basis:42px;box-shadow:none}.min .na-play svg{width:20px;height:20px}
+.min .na-now{cursor:pointer}.min .na-now b{font-size:13.5px;line-height:1.35}.min .na-mt{display:block;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.35}
+.min .na-tg{margin:0}.min .na-tg svg{transform:rotate(180deg)}
+.min .na-ln{display:block;position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--green) var(--p,0%),var(--line) var(--p,0%))}
 /* moving figures (.mv): built at render time from FIGS; only div/span/button/svg, so read-aloud numbering is untouched */
 .mv{margin:16px 0 24px;border:1px solid var(--line);border-radius:16px;background:var(--wash);font-family:var(--f-ui);overflow:hidden}
 .mv *{box-sizing:border-box}
@@ -1514,16 +1525,16 @@ function naFrames(u){ // strip ID3 + Info/Xing frame; returns {data, sec}
 }
 const NA_GAPSEC=NA_GAP.map(g=>naFrames(g).sec);
 function naFmt(t){t=Math.max(0,Math.floor(t||0));const h=Math.floor(t/3600),m=Math.floor(t/60)%60,x=t%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')}
-const NA_ICON={
+const NA_ICON={ down:'<path d="M5 9l7 7 7-7"/>',
   prevCh:'<path d="M6 5v14M19 5L9 12l10 7V5z"/>', nextCh:'<path d="M18 5v14M5 5l10 7-10 7V5z"/>',
   back:'<path d="M11 6L5 12l6 6M19 6l-6 6 6 6"/>', fwd:'<path d="M13 6l6 6-6 6M5 6l6 6-6 6"/>',
   play:'<path d="M8 5l11 7-11 7V5z" fill="currentColor" stroke="none"/>', pause:'<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" stroke="none"/>'};
 const naSvg=k=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NA_ICON[k]}</svg>`;
 function naSetup(){
   $('#np').classList.add('na');
-  $('#np').innerHTML=`<div class="na-in">
-    <div class="na-head"><div class="na-now"><span class="na-kicker">青山龍星の読み上げ</span><b id="naChap">${esc(NA.title)}</b></div>
-      <button class="na-rate" id="naRate" aria-label="再生速度">${NP_RATES.find(r=>r[0]===String(UI.oxr||'1'))?.[1]||'標準'}</button></div>
+  $('#np').innerHTML=`<div class="na-ln" aria-hidden="true"></div><div class="na-in">
+    <div class="na-head"><div class="na-now" id="naNow"><span class="na-kicker">青山龍星の読み上げ</span><b id="naChap">${esc(NA.title)}</b><span class="na-mt" id="naMt">読み上げ</span></div>
+      <button class="na-rate" id="naRate" aria-label="再生速度">${NP_RATES.find(r=>r[0]===String(UI.oxr||'1'))?.[1]||'標準'}</button><button class="na-tg" id="naTg">${naSvg('down')}</button></div>
     <div class="na-bar"><input type="range" id="naSeek" min="0" max="1000" value="0" aria-label="再生位置" disabled>
       <div class="na-time"><span>現在<b id="naCur">0:00</b></span><span>全体 <span id="naDur">--:--</span></span><span>残り<b id="naLeft">--:--</b></span></div></div>
     <div class="na-ctl">
@@ -1534,6 +1545,11 @@ function naSetup(){
       <button class="na-b" id="naNextCh" aria-label="次の章へ">${naSvg('nextCh')}<small>次の章</small></button>
     </div></div>`;
   reader.classList.add('has-na');
+  const fold=m=>{UI.naMax=!m;saveUI();$('#np').classList.toggle('min',m);reader.classList.toggle('na-min',m);const b=$('#naTg');b.setAttribute('aria-expanded',!m);b.setAttribute('aria-label',m?'操作パネルを開く':'操作パネルを小さくする')};
+  fold(UI.naMax!==true); // small bar unless the person left it open
+  $('#naTg').onclick=()=>fold(!$('#np').classList.contains('min')); $('#naNow').onclick=()=>{if($('#np').classList.contains('min'))fold(false)};
+  let ty=null; $('#np').addEventListener('touchstart',e=>{ty=e.target.id==='naSeek'?null:e.touches[0].clientY},{passive:true});
+  $('#np').addEventListener('touchend',e=>{if(ty==null)return;const d=e.changedTouches[0].clientY-ty;ty=null;if(Math.abs(d)>36)fold(d>0)},{passive:true}); // swipe down = small, up = open
   $('#naPlay').onclick=()=>{ if(!NA.audio){naStart(0,npStartIndex());return} NA.audio.paused?NA.audio.play().catch(()=>{}):NA.audio.pause() };
   $('#naBack').onclick=()=>naStep(-1); $('#naFwd').onclick=()=>naStep(1);
   $('#naPrevCh').onclick=()=>naChap(-1); $('#naNextCh').onclick=()=>naChap(1);
@@ -1591,13 +1607,13 @@ function naTick(){
   const a=NA.audio; if(!a)return; const t=a.currentTime, k=naAt(t);
   if(!NA.drag){const sk=$('#naSeek'); sk.value=NA.total?Math.round(t/NA.total*1000):0; sk.style.setProperty('--p',sk.value/10+'%'); naTime(t)}
   if(k!==NA.cur){ NA.cur=k; reader.querySelectorAll('.speaking').forEach(e=>e.classList.remove('speaking'));
-    const el=NP.blocks[NA.idx[k]]; if(el){el.classList.add('speaking'); const r=el.getBoundingClientRect(); if(r.top<70||r.bottom>innerHeight-190)el.scrollIntoView({block:'center',behavior:'smooth'})}
+    const el=NP.blocks[NA.idx[k]]; if(el){el.classList.add('speaking'); const r=el.getBoundingClientRect(); if(r.top<70||r.bottom>innerHeight-$('#np').offsetHeight-16)el.scrollIntoView({block:'center',behavior:'smooth'})}
     let c=0; NA.chaps.forEach((x,j)=>{if(x<=k)c=j}); if(c!==NA.chap){NA.chap=c; const h=NP.blocks[NA.idx[NA.chaps[c]]]; const name=h&&h.tagName==='H2'?h.textContent.trim():NA.title; $('#naChap').textContent=name; naMedia(name)} }
   try{ if('mediaSession' in navigator&&navigator.mediaSession.setPositionState&&NA.total)navigator.mediaSession.setPositionState({duration:NA.total,position:Math.min(t,NA.total),playbackRate:a.playbackRate||1}) }catch(_){}
 }
 function naState(){ const a=NA.audio, on=a&&!a.paused; const b=$('#naPlay'); if(b){b.innerHTML=naSvg(on?'pause':'play'); b.setAttribute('aria-label',on?'一時停止':'再生')}
   try{if('mediaSession' in navigator)navigator.mediaSession.playbackState=on?'playing':'paused'}catch(_){} }
-function naTime(t){$('#naCur').textContent=naFmt(t);$('#naLeft').textContent=naFmt(Math.max(0,Math.floor(NA.total)-Math.floor(t)))}
+function naTime(t){$('#naMt').textContent='残り '+naFmt(Math.max(0,Math.floor(NA.total)-Math.floor(t)));$('#np').style.setProperty('--p',(NA.total?t/NA.total*100:0)+'%');$('#naCur').textContent=naFmt(t);$('#naLeft').textContent=naFmt(Math.max(0,Math.floor(NA.total)-Math.floor(t)))}
 function naMedia(name){ if(!('mediaSession' in navigator))return; try{
   navigator.mediaSession.metadata=new MediaMetadata({title:name||$('#naChap').textContent,artist:'VOICEVOX:青山龍星',album:NA.title,artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});
   const ms=navigator.mediaSession, h=(k,f)=>{try{ms.setActionHandler(k,f)}catch(_){}};
@@ -1606,7 +1622,7 @@ function naMedia(name){ if(!('mediaSession' in navigator))return; try{
   h('seekbackward',null); h('seekforward',null); // so iOS shows previous/next instead
   h('seekto',e=>{if(NA.audio&&e.seekTime!=null)NA.audio.currentTime=e.seekTime});
 }catch(_){} }
-function closeReader(){if(MV_NOW)MV_NOW.stop();NP.on=false;ttsStop();naStop();NA.armed=false;reader.classList.remove('has-na');reader.classList.remove('has-np');reader.hidden=true;reader.innerHTML='';document.body.style.overflow=''}
+function closeReader(){if(MV_NOW)MV_NOW.stop();NP.on=false;ttsStop();naStop();NA.armed=false;reader.classList.remove('has-na','na-min');reader.classList.remove('has-np');reader.hidden=true;reader.innerHTML='';document.body.style.overflow=''}
 
 /* ---------- STATS ---------- */
 function renderStats(){
