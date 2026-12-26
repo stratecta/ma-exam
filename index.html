@@ -27,16 +27,16 @@
   --on-accent:#ffffff; --shadow:0 1px 2px rgba(21,25,28,.06);
   --f-ui:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
   --f-read:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
-  --r:10px; --mark:#ffe45c; --soft:#454d48;
+  --r:10px; --mark:#ffe45c; --rv:#fbeeec; --rvt:#b0402f; --soft:#454d48;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --paper:#111513; --ink:#e7ece9; --muted:#9aa49e; --line:#26302b; --wash:#171d1a;
   --green:#5fb38a; --green-soft:#17281f; --navy:#93a9d9; --navy-soft:#1a2233;
-  --on-accent:#0d1210; --mark:#6b5a00; --soft:#b9c2bc; --shadow:none; color-scheme:dark}}
+  --on-accent:#0d1210; --mark:#6b5a00; --rv:#2a1b18; --rvt:#ef9a8f; --soft:#b9c2bc; --shadow:none; color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#111513; --ink:#e7ece9; --muted:#9aa49e; --line:#26302b; --wash:#171d1a;
   --green:#5fb38a; --green-soft:#17281f; --navy:#93a9d9; --navy-soft:#1a2233;
-  --on-accent:#0d1210; --mark:#6b5a00; --soft:#b9c2bc; --shadow:none; color-scheme:dark}
+  --on-accent:#0d1210; --mark:#6b5a00; --rv:#2a1b18; --rvt:#ef9a8f; --soft:#b9c2bc; --shadow:none; color-scheme:dark}
 
 html,body{height:100%}
 body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.6;-webkit-text-size-adjust:100%}
@@ -105,6 +105,10 @@ h2.sec{font-size:13px;letter-spacing:.08em;color:var(--muted);font-weight:500;ma
 .act.main span{color:inherit;opacity:.85}
 .sync{font-size:11px;color:var(--muted);margin-top:18px}
 
+.oxrv{margin-top:20px;padding:16px;border-radius:18px;background:var(--rv)}
+.oxrv>div{display:flex;justify-content:space-between;align-items:baseline}.oxrv b{font-size:16px}.oxrv .num{font-size:26px;font-weight:700;color:var(--rvt)}.oxrv small{font-size:13px;margin-left:2px}
+.oxrv p{margin:2px 0 12px;font-size:12.5px;color:var(--muted)}.oxrv .btn,.wrg{background:var(--paper);color:var(--rvt);border-color:var(--rvt)}
+.wr2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wr2 .btn{padding:0 8px;font-size:14px}
 /* home: widget tiles */
 body.hm{background:var(--wash)}body.hm .top{background:var(--wash);border-bottom-color:transparent}
 .wg{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:6px}
@@ -667,12 +671,12 @@ function renderHome(){
   ${resumable?`<div class="wt w2 resume"><span class="wk">模擬試験を中断中</span><p>${Object.keys(cur.ans).length} / ${cur.ids.length}問 解答済み・残り ${fmtTime(cur.deadline-Date.now())}</p><button class="btn navy block" id="resume">続きから再開する</button></div>`:''}
   <button class="wt wc" data-a="ox" aria-label="○×の進捗率 ${oxDone}/${OXA.length}問"><span class="wk">○×の進捗率</span>${ring(oxDone,OXA.length,'green')}<b class="num">${oxDone}<small> / ${OXA.length}問</small></b><span class="ws">正答率 ${oxN?pct(oxC,oxN)+'%':'—'}</span></button>
   <button class="wt wc" data-a="practice" aria-label="4択の進捗率 ${tried}/${BANK.length}問"><span class="wk">4択の進捗率</span>${ring(tried,BANK.length,'navy')}<b class="num">${tried}<small> / ${BANK.length}問</small></b><span class="ws">正答率 ${n?pct(c,n)+'%':'—'}</span></button>
-  <div class="wt w2 wtall"><div class="wh"><span class="wk">○×の科目別進捗</span><span class="ws num">直近で間違えた問題 ${oxW}</span></div>
+  <div class="wt w2 wtall"><div class="wh"><span class="wk">○×の科目別進捗</span><span class="ws num">${oxDone}/${OXA.length}問</span></div>
     <div class="wb">${oxS.map(x=>`<div><div><span>${esc(x.s)}</span><span class="num">${x.d}/${x.t}問</span></div><i><u style="width:${x.d/x.t*100}%"></u></i></div>`).join('')}</div>
-    <button class="btn primary block" data-a="oxgo">○×を20問解く</button><span class="ws wm">未解答と間違えた問題を優先。${pace(OXA.length-oxDone)}</span></div>
+    <div class="wr2"><button class="btn primary" data-a="oxgo">○×を20問解く</button><button class="btn wrg" data-a="oxrev" ${oxW?'':'disabled'}>間違えた${oxW}問を復習</button></div><span class="ws wm">未解答と間違えた問題を優先。${pace(OXA.length-oxDone)}</span></div>
   <button class="wt w2 wa" data-a="exam"><span class="wi">${WI.exam}</span><span><b>模擬試験（60問・120分）</b><span class="ws">本番の科目配分で出題し、合格基準で判定します</span></span><span class="wv"><b class="num">${last?last.total+'%':P.ex.length+'回'}</b><span class="ws">${last?`前回・受験${P.ex.length}回`:'受験回数'}</span></span></button>
   <button class="wt ws1" data-a="weak"><span class="wi">${WI.weak}</span><b>苦手を解く</b><span class="ws">未解答と間違えた問題から20問</span></button>
-  <button class="wt ws1" data-a="wrong" ${wrong?'':'disabled'}><span class="wi r">${WI.wrong}</span><b>間違えた問題</b><span class="ws"><em class="num">${wrong}</em>問をもう一度</span></button>
+  <button class="wt ws1" data-a="wrong" ${wrong?'':'disabled'}><span class="wi r">${WI.wrong}</span><b>4択の間違い</b><span class="ws"><em class="num">${wrong}</em>問をもう一度</span></button>
   <button class="wt ws1" data-a="practice"><span class="wi">${WI.pick}</span><b>科目を選んで演習</b><span class="ws">科目・中項目・問題数を選ぶ</span></button>
   <button class="wt ws1" data-a="bm" ${bm?'':'disabled'}><span class="wi">${WI.bm}</span><b>ブックマーク</b><span class="ws"><em class="num">${bm}</em>問</span></button>
   <div class="wt w2"><span class="wk">4択の科目別の正答率</span>
@@ -698,7 +702,8 @@ function renderHome(){
   view.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
     const a=b.dataset.a;
     if(a==='ox')return go('ox');
-    if(a==='oxgo'){const k=[UI.oxs,UI.oxo];UI.oxs='';UI.oxo='weak';go('ox');if(OXS){OXS=null;renderOX()}$('#oxgo').click();[UI.oxs,UI.oxo]=k;saveUI();return}
+    if(a==='oxgo')return oxBegin(oxWeak(OXA.slice()).slice(0,20),{solve:true});
+    if(a==='oxrev')return oxReview('');
     if(a==='exam')return go('exam');
     if(a==='practice')return go('practice');
     if(a==='weak')return startPractice(pickWeak(BANK,20),'苦手を解く');
@@ -1051,15 +1056,23 @@ function ttsSay(parts,done){ // parts: text to speak, {c:clip name,t:fallback te
 }
 function oxAdvance(){
   const last=OXS.i>=OXS.items.length-1;
-  if(last){const c=OXS.c,n=OXS.items.length,auto=OXS.auto;ttsStop();OXS=null;toast(auto?`${n}問を聞き終えました`:`${n}問中 ${c}問 正解（${pct(c,n)}%）`);renderOX()}
+  if(last){const c=OXS.c,n=OXS.items.length,auto=OXS.auto,rv=OXS.review;ttsStop();OXS=null;toast(auto?`${n}問を聞き終えました`:`${n}問中 ${c}問 正解（${pct(c,n)}%）${rv?`。間違いは残り${oxWrong().length}問`:''}`);renderOX()}
   else{OXS.i++;OXS.pick=null;OXS.rev=false;renderOX();window.scrollTo(0,0)}
 }
+const oxWrong=sec=>OX.filter(o=>!o.x&&(!sec||o.s===sec)&&P.ox[o.i]&&P.ox[o.i].l===0); // last answer was wrong; leaves the list once answered correctly
+function oxBegin(items,o={}){ // o.solve: always answer by tapping, even when hands-free listening is selected
+  if(!items.length){toast('対象の問題がありません');return}
+  OXS={items:items.map(x=>x.i),i:0,pick:null,c:0,rev:false,sk:'',auto:!o.solve&&voiceOK()&&UI.oxv==='auto',voice:voiceOK()&&!!UI.oxv,review:!!o.review};
+  if(UI.oxv)voUnlock(); if(route!=='ox')go('ox');else renderOX(); window.scrollTo(0,0) }
+const oxWeak=p=>{const sc=o=>{const r=P.ox[o.i];return !r?0:(r.l===0?1:2)};return shuffle(p).sort((a,b)=>sc(a)-sc(b))};
+const oxReview=sec=>oxBegin(shuffle(oxWrong(sec)),{solve:true,review:true});
 function renderOX(){
   setNav(true,'ox');
   if(!OXS){
     const secs=[...new Set(OX.map(o=>o.s))];
     setTop('○×一問一答');
     const pool=OX.filter(o=>!o.x&&(!UI.oxs||o.s===UI.oxs)); // o.x = retired item, kept only so numbering stays stable
+    const wr=oxWrong(UI.oxs);
     const done=pool.filter(o=>P.ox[o.i]).length, c=pool.reduce((a,o)=>a+(P.ox[o.i]?P.ox[o.i].c:0),0), n=pool.reduce((a,o)=>a+(P.ox[o.i]?P.ox[o.i].n:0),0);
     view.innerHTML=`
     <p class="lead">学習ノートの○×問題集（${OX.filter(o=>!o.x).length}問）です。論点の確認に使い、4択演習と組み合わせてください。</p>
@@ -1078,7 +1091,10 @@ function renderOX(){
       <p class="lead">取り込んだ音声はこの端末の中だけに保存され、外部には送信されません。</p></div></div>
     <p class="count num" style="margin-top:14px">解答済み ${done}/${pool.length}問 ・ 正答率 ${n?pct(c,n)+'%':'—'}</p>
     <button class="btn primary block" id="oxgo">20問 解く</button>
-    <button class="btn block" id="oxall" style="margin-top:10px">対象をすべて解く（${pool.length}問）</button>`;
+    <button class="btn block" id="oxall" style="margin-top:10px">対象をすべて解く（${pool.length}問）</button>
+    <div class="oxrv"><div><b>間違えた問題だけ復習</b><span class="num">${wr.length}<small>問</small></span></div>
+      <p>${wr.length?'最後の解答が不正解だった問題です。正解すると、この一覧から外れます。':done?'間違えたままの問題はありません。':'解いて間違えた問題が、ここにたまります。'}</p>
+      <button class="btn block" id="oxrev" ${wr.length?'':'disabled'}>復習を始める</button></div>`;
     view.querySelectorAll('#oxs .chip').forEach(b=>b.onclick=()=>{UI.oxs=b.dataset.s;saveUI();renderOX()});
     view.querySelectorAll('#oxo .chip').forEach(b=>b.onclick=()=>{UI.oxo=b.dataset.o;saveUI();renderOX()});
     view.querySelectorAll('#oxv .chip').forEach(b=>b.onclick=()=>{UI.oxv=b.dataset.v;saveUI();renderOX()});
@@ -1088,13 +1104,13 @@ function renderOX(){
       try{const n=await voImport(f); toast(`音声を${n}個取り込みました（合計${VO.n}個）`); if(route==='ox'&&!OXS)renderOX()}
       catch(err){vm.textContent='取り込めませんでした。'+(err&&err.message||''); $('#voPick').disabled=false; vf.value=''}};
     const vd=$('#voDel'); if(vd)vd.onclick=async()=>{vd.disabled=true; try{await voClear(); toast('録音音声を削除しました')}catch(_){} if(route==='ox'&&!OXS)renderOX()};
-    const start=n=>{let p=pool.slice();if(UI.oxo==='rand')p=shuffle(p);else if(UI.oxo==='weak'){const sc=o=>{const r=P.ox[o.i];return !r?0:(r.l===0?1:2)};p=shuffle(p).sort((a,b)=>sc(a)-sc(b))}
-      OXS={items:p.slice(0,n||p.length).map(o=>o.i),i:0,pick:null,c:0,rev:false,sk:'',auto:voiceOK()&&UI.oxv==='auto',voice:voiceOK()&&!!UI.oxv};if(UI.oxv)voUnlock();renderOX()};
+    const start=n=>{let p=pool.slice();if(UI.oxo==='rand')p=shuffle(p);else if(UI.oxo==='weak')p=oxWeak(p);oxBegin(p.slice(0,n||p.length))};
+    $('#oxrev').onclick=()=>oxReview(UI.oxs);
     $('#oxgo').onclick=()=>start(20);$('#oxall').onclick=()=>start(0);
     return;
   }
   const o=OX[OXS.items[OXS.i]], auto=OXS.auto, answered=auto?OXS.rev:OXS.pick!==null, ok=auto||(answered&&OXS.pick===o.a);
-  setTop('○×一問一答',{back:()=>{ttsStop();OXS=null;renderOX()},right:`<span class="num lead">${OXS.i+1} / ${OXS.items.length}</span>`});
+  setTop(OXS.review?'間違えた問題の復習':'○×一問一答',{back:()=>{ttsStop();OXS=null;renderOX()},right:`<span class="num lead">${OXS.i+1} / ${OXS.items.length}</span>`});
   view.innerHTML=`<div class="ox-card"><div class="split"><div class="split-l">
     <div class="qmeta" style="margin:0"><span class="tag">${esc(o.s)}</span><span>${esc(o.u||'')}</span></div>
     <p class="ox-q">${o.k?'<span class="kbadge">禁忌</span>':''}${esc(o.q)}</p>
