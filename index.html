@@ -272,6 +272,96 @@ mark{background:var(--green-soft);color:inherit;border-bottom:1.5px solid var(--
 .na-play.busy{opacity:.6}
 .na-play:focus-visible,.na-b:focus-visible,.na-rate:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 #reader.has-na .reader-body{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
+/* moving figures (.mv): built at render time from FIGS; only div/span/button/svg, so read-aloud numbering is untouched */
+.mv{margin:16px 0 24px;border:1px solid var(--line);border-radius:16px;background:var(--wash);font-family:var(--f-ui);overflow:hidden}
+.mv *{box-sizing:border-box}
+.mv-h{display:flex;align-items:center;gap:8px;padding:12px 14px 0;font-size:14.5px;font-weight:700;color:var(--navy);line-height:1.4}
+.mv-h::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--green)}
+.mv-b{padding:12px 14px}
+.mv-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px 0}
+.mv-tabs button{flex:none;min-height:36px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-size:12.5px;font-weight:700;cursor:pointer}
+.mv-tabs button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--on-accent)}
+.mv-c{display:flex;gap:8px;align-items:center;padding:0 14px 12px}
+.mv-c button{min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-size:13px;font-weight:700;cursor:pointer;padding:0 14px}
+.mv-c .go{flex:1;color:var(--green)}
+.mv-c span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:3.2em;text-align:center}
+.mv-src{padding:0 14px 12px;font-size:11px;color:var(--muted);line-height:1.5}
+.mv button:focus-visible,.mv input:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.mv strong{font-weight:700}
+/* flow */
+.fl-r{position:relative;display:flex;justify-content:space-between;margin:2px 0 12px}
+.fl-r::before,.fl-r i{content:"";position:absolute;left:13px;right:13px;top:12px;height:4px;border-radius:4px;background:var(--line)}
+.fl-r i{right:auto;width:0;background:var(--green);transition:width .55s ease}
+.fl-r button{position:relative;z-index:1;width:28px;height:28px;padding:0;border-radius:50%;border:2px solid var(--line);background:var(--paper);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;transition:background .3s,color .3s,transform .3s,border-color .3s}
+.fl-r button::after{content:"";position:absolute;inset:-9px -2px}
+.fl-r button.dn{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.fl-r button.on{background:var(--green);border-color:var(--green);color:var(--on-accent);transform:scale(1.28)}
+.fl-s,.cp{display:grid}
+.fl-s>div,.cp>div{grid-area:1/1;opacity:0;visibility:hidden;transform:translateX(14px);transition:opacity .35s,transform .35s,visibility 0s .35s}
+.fl-s>div.on,.cp>div.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .35s}
+.fl-k{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:100%}
+.fl-k b{display:block;font-size:18px;line-height:1.35;margin-bottom:4px}
+.fl-k em{font-style:normal;display:inline-block;font-size:11.5px;font-weight:700;color:var(--navy);background:var(--navy-soft);border-radius:999px;padding:2px 9px;margin-bottom:6px}
+.fl-k span{display:block;font-size:13.5px;line-height:1.65}
+.fl-k .dc{margin-top:8px;font-size:12px;font-weight:700;color:var(--green)}
+.cp>div{font-size:13.5px;line-height:1.6;padding:10px 12px;background:var(--paper);border-radius:10px;border:1px solid var(--line)}
+/* parties */
+.pt svg{display:block;width:100%;height:auto;overflow:visible}
+.pt text{font-family:var(--f-ui);fill:var(--ink);font-size:12.5px;font-weight:700;text-anchor:middle}
+.pt .ac rect{fill:var(--paper);stroke:var(--muted);stroke-width:1.5}
+.pt .ac.mid rect{stroke:var(--green);stroke-width:2.5;fill:var(--green-soft)}.pt .ac.buy rect{stroke:var(--navy);stroke-width:2.5;fill:var(--navy-soft)}.pt .ac.new rect{stroke-dasharray:5 4;stroke:var(--navy)}
+.pt .ac.gone{opacity:0}.pt .ac,.pt .lk{transition:opacity .5s}
+.pt .lk{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:3 4;fill:none}
+.pt .lt{font-size:11px;font-weight:500;fill:var(--muted);transition:opacity .5s;paint-order:stroke;stroke:var(--wash);stroke-width:4px}
+.pt .ar{fill:none;stroke-width:2.5;stroke-linecap:round}
+.pt .m .ar{stroke:var(--green)}.pt .s .ar{stroke:var(--navy)}.pt .d .ar{stroke:#c79a00}
+.pt .tk rect{stroke-width:0}.pt .m .tk rect{fill:var(--green)}.pt .s .tk rect{fill:var(--navy)}.pt .d .tk rect{fill:var(--mark)}
+.pt .m .tk text,.pt .s .tk text{fill:var(--on-accent)}.pt .tk text{font-size:11.5px}
+.pt .st{opacity:0;transition:opacity .3s}.pt .st.on{opacity:1}.pt .st.old{opacity:.5}
+/* waterfall + bars */
+.wf-r{display:grid;grid-template-columns:7.6em 1fr 3.4em;gap:8px;align-items:center;font-size:12.5px;padding:3px 0;transition:opacity .35s}
+.wf-r>span{line-height:1.3}.wf-r>b{text-align:right;font-variant-numeric:tabular-nums;font-size:13.5px}
+.wf-t{position:relative;height:22px;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/25% 100%}
+.wf-t i{position:absolute;top:2px;bottom:2px;border-radius:4px;background:var(--navy);transition:width .6s ease,left .6s ease}
+.wf-r.up i{background:var(--green)}.wf-r.dn i{background:#c4574b}.wf-r.sum i{background:var(--navy)}
+.wf-r.up>b{color:var(--green)}.wf-r.dn>b{color:#c4574b}.wf-r.sum>b{font-size:16px}
+.wf-r.off{opacity:.18}.wf-r.off i{width:0!important}
+.br-r{margin:0 0 10px}.br-l{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:3px}.br-l b{font-variant-numeric:tabular-nums}
+.br-t{position:relative;height:16px;border-radius:5px;background:var(--line)}
+.br-t i{display:block;height:100%;border-radius:5px;background:var(--green);width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.br-r.hi i{background:var(--navy)}.br-r.hi b{color:var(--navy)}
+.br-n{font-size:12.5px;line-height:1.6;margin-top:8px}
+/* bins, pyramid */
+.bn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bn>div{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:10px}
+.bn>div.a{border-color:var(--green)}.bn>div.b{border-style:dashed;border-color:var(--muted)}
+.bn b{display:block;font-size:13.5px;text-align:center;margin-bottom:8px}
+.bn span{display:block;font-size:12.5px;line-height:1.4;font-weight:600;padding:7px 8px;border-radius:8px;margin-top:6px;transition:opacity .35s,transform .45s cubic-bezier(.2,1.3,.4,1)}
+.bn .a span{background:var(--green-soft)}.bn .b span{background:var(--wash)}
+.bn span.off{opacity:0;transform:translateY(-26px) scale(.9)}
+.py{display:grid;gap:6px;justify-items:center}
+.py div{border-radius:10px;text-align:center;padding:10px;font-size:12px;line-height:1.5;transition:opacity .4s,transform .5s}
+.py b{display:block;font-size:15px}.py .off{opacity:0;transform:translateY(16px)}
+.py div:nth-child(1){width:46%;background:var(--navy);color:var(--on-accent)}.py div:nth-child(2){width:74%;background:var(--green);color:var(--on-accent)}.py div:nth-child(3){width:100%;background:var(--green-soft)}
+/* calculators */
+.ca-i{display:grid;gap:10px;margin-bottom:12px}
+.ca-i>div>div{display:flex;justify-content:space-between;font-size:13px}.ca-i b{font-size:15px;font-variant-numeric:tabular-nums}
+.ca-i input{width:100%;accent-color:var(--green);height:30px;margin:0}
+.ca-g{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.ca-g button{flex:1;min-height:38px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font-size:12.5px;font-weight:700;cursor:pointer;padding:0 6px}
+.ca-g button[aria-pressed="true"]{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+.ca-b{display:flex;height:44px;border-radius:9px;overflow:hidden;background:var(--line)}
+.ca-b i{display:grid;place-items:center;font-style:normal;font-size:11.5px;font-weight:700;color:var(--on-accent);overflow:hidden;white-space:nowrap;transition:flex-grow .35s;min-width:0;flex-basis:0}
+.ca-o{margin-top:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;line-height:1.7}
+.ca-o strong{font-size:21px;display:block;width:fit-content;font-variant-numeric:tabular-nums}
+/* where am I in the deal */
+.hr{margin:10px 0 4px;font-family:var(--f-ui)}
+.hr>div{display:flex;gap:3px}
+.hr i{flex:1;height:8px;border-radius:3px;background:var(--line);transform-origin:left}
+.hr i.on{background:var(--green)}
+.hr span{display:block;font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}.hr span b{color:var(--green)}
+@media (prefers-reduced-motion: reduce){.mv *,.mv{transition:none!important}}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;border:1px solid var(--muted);vertical-align:-1px;margin-right:3px}
 .doc .speaking{background:var(--green-soft);box-shadow:0 0 0 4px var(--green-soft);border-radius:2px}
 .reader.has-np .reader-body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .np{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--paper);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
@@ -1089,6 +1179,227 @@ function vEnum(el){ // ①…②…③…: each on its own line
     for(const ch of nd.data){if(ch===T[want]){flush();box=document.createElement('span');box.className='en';out.push(box);want++} cur+=ch} flush() });
   if(want>=3)el.replaceChildren(...out); else el.replaceChildren(...out.flatMap(x=>x.className==='en'?[...x.childNodes]:[x]));
 }
+/* ---------- Moving figures ----------
+   FIGS: section id -> figure(s). Inserted when a note opens, after the section's lead sentence. All facts come from the notes themselves. */
+const MV_CALM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MV_ST=['事前準備','意思決定','仲介者・FAの選定','バリュエーション','マッチング','交渉','基本合意','DD','最終契約','クロージング','PMI・引継ぎ'];
+const MV_HERE={'n1-19':[3,3],'n2-9':[1,3],'n2-19':[5,7],'n2-27':[8,8],'n2-34':[9,10],'n2-40':[11,11],'n3-1':[4,4],'n3-9':[3,3],'n3-17':[8,8],'n4-1':[8,8],'n4-6':[3,3],'n4-15':[5,7],'n4-18':[9,10],'n4-26':[9,10]};
+const FL=(n,d,o)=>({n,d,...o});
+const FIGS={
+'n0-5':{k:'flow',t:'学習計画の流れ',now:['2026-10-01','2026-10-15','2026-11-16','2026-12-07','2026-12-21','2027-01-01'],s:[
+  FL('倫理・行動規範','48条、利益相反の禁止行為、重要事項説明17項目、専任・直接交渉・テールの期間。',{e:'10/01〜10/14'}),
+  FL('M&A実務','プロセスの順番と各工程の成果物、手法の比較。',{e:'10/15〜11/15'}),
+  FL('財務・税務','純資産法・マルチプル法・DCF、FCF計算、レーマン方式、財務・税務DD。',{e:'11/16〜12/06'}),
+  FL('法務・契約','契約書の条文と注、表明保証・補償・クロージング条件、法務DD、経営者保証。',{e:'12/07〜12/20'}),
+  FL('市場・政策','登録制度の数字、補助金の枠と補助率、センターの役割、Q&A40問。',{e:'12/21〜12/31'}),
+  FL('○×問題集','3周する。間違えた問題は出典ページに戻って確認。',{e:'1月〜試験日'})]},
+'n1-3':{k:'pyr',t:'三概念の階層',s:[['使命','上位概念'],['倫理・行動規範','中位概念'],['知識・スキル','下位概念']],src:'SM p.4'},
+'n1-4':{k:'party',t:'誰と契約し、誰から手数料をもらうか',src:'SM p.9',tabs:[
+  {n:'仲介者',vo:92,a:[['s',170,24,'譲り渡し側','',220],['m',170,118,'仲介者','mid',220],['b',170,212,'譲り受け側','buy',220]],s:[
+    ['s','m','契約','d','譲り渡し側と契約する。'],['b','m','契約','d','譲り受け側とも契約する。<strong>双方と契約</strong>するのが仲介者。'],
+    ['s','m','手数料','m','手数料は譲り渡し側から。'],['b','m','手数料','m','譲り受け側からも。<strong>双方から受け取るのが通常</strong>なので、一方の利益だけを優先できない。']]},
+  {n:'FA',vo:66,a:[['s',82,24,'譲り渡し側','',150],['m',82,132,'FA','mid',150],['b',288,132,'相手方','buy']],s:[
+    ['s','m','契約','d','<strong>一方とだけ契約</strong>する（図は譲り渡し側のFA）。'],['s','m','手数料','m','手数料もその一方からだけ受け取る。'],
+    ['m','b','交渉','s','依頼者に<strong>有利な条件での成立</strong>を目指して、相手方と交渉する。']]}]},
+'n1-6':{k:'bars',t:'48条の配分：どこが厚いか',src:'SM p.10〜13の条番号から条数を数えたもの',rows:[['基本原則（#1）',1,'1条'],['善管注意義務・職業倫理（#2〜21）',20,'20条',1],['広告・営業（#22〜25）',4,'4条'],['品位（#26〜31）',6,'6条'],['法令等の遵守（#32〜36）',5,'5条'],['反社等との関係（#37〜39）',3,'3条'],['情報管理（#40〜46）',7,'7条'],['不適切行為（#47）',1,'1条'],['その他禁止行為（#48）',1,'1条']],note:'<strong>善管注意義務・職業倫理だけで20条</strong>。顧客利益の優先（#5〜13）と利益相反の防止（#14〜18）がここに入る。'},
+'n1-24':{k:'flow',t:'譲り受け側の調査：いつ、何をするか',src:'GL p.100〜102',s:[
+  FL('契約の前に説明','譲り渡し側へ、調査の概要を<strong>契約締結前に説明</strong>しなければならない。',{e:'仲介・FA契約の締結前'}),
+  FL('調査する','財務状況、コンプライアンス、事業実態、最終契約の実行可能性などを確認する。',{e:'譲り受け側との契約の締結前'}),
+  FL('途中でも続ける','進捗の過程でも調査し、<strong>最終契約の締結までに</strong>十分確認する。',{e:'マッチング〜DD'}),
+  FL('報告して協議','リスクを検出したら、開示可能な範囲で報告し、<strong>取引実行の可否や条項の内容を協議</strong>する。',{e:'遅くとも最終契約の締結前'})]},
+'n2-1':{k:'flow',t:'M&Aの11工程を順にたどる',ms:3600,src:'GL p.32〜57',s:[
+  FL('事前準備','身近な支援機関に相談。後継者不在の確認、株式・事業用資産の整理。',{x:'直近3年分の税務申告書・決算書'}),
+  FL('意思決定','支援機関に相談しつつ、<strong>最後は自ら明確に決める</strong>。'),
+  FL('仲介者・FAの選定','複数を比較して選ぶ。選定せず自ら行う場合もある。',{x:'仲介契約書／FA契約書・重要事項説明書'}),
+  FL('バリュエーション','企業や事業を評価する。結果は<strong>譲渡額の目安の一つ</strong>。'),
+  FL('マッチング','相手を探す。<strong>数か月〜1年程度</strong>かかる。',{x:'ノンネーム・シート → 秘密保持契約 → 企業概要書'}),
+  FL('交渉','トップ面談などで条件をすり合わせる。',{x:'意向表明書'}),
+  FL('基本合意','主要な条件を確認する。譲渡額は暫定で、<strong>多くは法的拘束力なし</strong>。',{x:'基本合意書'}),
+  FL('DD','主に<strong>譲り受け側</strong>が、財務・法務・ビジネス・税務などを調べる。'),
+  FL('最終契約','DDの結果をふまえて再交渉し、<strong>法的拘束力のある契約</strong>を結ぶ。',{x:'株式譲渡契約書／事業譲渡契約書'}),
+  FL('クロージング','株式などを渡し、<strong>譲渡対価は通常ここで支払われる</strong>。'),
+  FL('PMI・引継ぎ','引継ぎには<strong>3か月〜1年程度</strong>かかることが多い。')]},
+'n2-20':{k:'party',t:'マッチング：書類はこの順に動く',src:'GL p.44',q:1,a:[['s',50,24,'譲り渡し側'],['m',170,24,'仲介者・FA','mid'],['b',290,24,'候補先','buy']],s:[
+  ['s','m','希望を伝える','d','希望する候補先と、<strong>避けたい先</strong>を事前に伝える。'],
+  ['m','b','ノンネーム','d','数十社程度の<strong>ロングリスト</strong>の企業へ、会社を特定できない<strong>ノンネーム・シート</strong>を送る。'],
+  ['b','m','関心あり','s','関心を示した先から、数社程度の<strong>ショートリスト</strong>に絞る。'],
+  ['b','m','秘密保持契約','d','名前を明かす前に<strong>秘密保持契約</strong>を結ぶ。'],
+  ['m','b','企業概要書','d','契約のあとに<strong>企業概要書（IM）</strong>を渡す。順番は「ノンネーム → 秘密保持 → 企業概要書」。']]},
+'n2-26':{k:'flow',t:'意向表明から基本合意まで',src:'SM p.68〜77',s:[
+  FL('意向表明書','<strong>譲り受け側が作成</strong>して送る。法的拘束力がないことと、変更の可能性を明記する。',{e:'紹介から概ね2か月前後が目安'}),
+  FL('比較検討','譲り渡し側が、希望譲渡額・スキーム・処遇・資金調達などを項目ごとに比べる。'),
+  FL('論点の整理','譲渡額、従業員の処遇、経営者保証、株式の状況、COC条項などを洗い出す。'),
+  FL('交渉・調整','オファーとカウンターオファーは<strong>すべて依頼者に開示</strong>する。'),
+  FL('基本合意書の作成','<strong>拘束力を持つ条項と持たない条項</strong>を明確に分ける。'),
+  FL('説明・確認','譲渡額は<strong>暫定的で変動する</strong>と説明する。'),
+  FL('締結','適切な代表権と組織的決裁を確認し、実印で押印するのが望ましい。')]},
+'n2-36':{k:'flow',t:'最終契約の7つのトラブルリスク',ms:3400,src:'GL p.50〜56',s:[
+  FL('経営者保証の扱い','解除・移行を<strong>譲り受け側の義務</strong>として契約に位置付けることを検討する。'),
+  FL('DDの非実施','ヒアリングだけでは限界。譲り渡し側の<strong>表明保証・補償の負担が増える</strong>。'),
+  FL('表明保証の内容','<strong>無期限・無制限</strong>の定型条項は慎重に検討する。'),
+  FL('クロージング後の支払','分割払い、退職慰労金の後払い、段階的取得は<strong>不履行のリスク</strong>。'),
+  FL('支払額の変動','アーンアウト（<strong>3年以内が多い</strong>）、株価調整、返還条項は条件を明確にする。'),
+  FL('経営者の資産・負債','個人名義の土地や自家用車などは、できるだけ<strong>最終契約前に整理</strong>する。'),
+  FL('契約から実行までの期間','特段の事情なく<strong>2か月以上</strong>空けると、契約の修正や不履行のリスク。')]},
+'n2-39':{k:'flow',t:'株式譲渡：調印から登記まで',src:'SM p.156',s:[
+  FL('最終契約書の調印','',{e:'当日より前'}),FL('株主から譲渡承認を請求','株式譲渡制限会社の場合。',{e:'当日より前'}),FL('譲渡の承認','取締役会。<strong>非設置なら株主総会</strong>。',{e:'当日より前'}),
+  FL('株券の引渡しと代金の決済','株券発行会社は<strong>株券の交付が必要</strong>。',{e:'クロージング当日'}),FL('株主名簿の書換え','株券不発行会社は<strong>名義書換えで完了</strong>。',{e:'クロージング当日'}),
+  FL('重要物の授受','実印、銀行印、金庫鍵、印鑑登録カードなど。',{e:'クロージング当日'}),FL('臨時株主総会','役員の交代、退職慰労金を決議する。',{e:'クロージング当日'}),
+  FL('取締役会','新しい代表取締役を選任する。',{e:'クロージング当日'}),FL('役員変更登記','登記実務は司法書士に早めに手配する。',{e:'クロージング当日'})]},
+'n2-40':{k:'flow',t:'PMIの進め方',src:'資料1 p.19〜20',s:[
+  FL('現状把握','相手の経営・業務の状態をつかむ。'),FL('方針検討','経営統合（方向性・体制・仕組み）と業務統合（事業機能・管理機能）の方針を考える。'),
+  FL('計画策定','販売チャネル拡大、共同調達、システム共通化などのシナジーを計画に落とす。'),FL('実行','<strong>成立前から早期に検討を始めた企業ほど</strong>、満足度が期待以上となった割合が高い。')]},
+'n2-43s':{k:'party',t:'5つのスキーム：株・事業・お金の動き',src:'中小企業庁資料ほか（下の表と同じ出典）',tabs:[
+  {n:'①株式譲渡',a:[['o',60,30,'オーナー'],['a',60,140,'A社'],['b',282,30,'買い手','buy']],l:[['o','a','保有',0,1],['b','a','子会社',1,9]],s:[
+    ['o','b','A社株式','s','オーナーが<strong>A社の株式</strong>を買い手に渡す。'],['b','o','対価','m','対価は<strong>オーナー個人</strong>に入る。A社はそのまま買い手の子会社になる。簿外債務も一緒に引き継ぐ。']]},
+  {n:'②事業譲渡',a:[['o',60,30,'オーナー'],['a',60,140,'A社'],['b',282,140,'買い手B','buy']],l:[['o','a','保有のまま',0,9]],s:[
+    ['a','b','選んだ事業','s','A社が、<strong>選んだ資産や契約だけ</strong>を個別に移す。'],['b','a','対価','m','対価は<strong>A社</strong>に入る。オーナーとA社の関係は変わらない。簿外債務は原則遮断できる。']]},
+  {n:'③吸収分割',a:[['o',60,30,'オーナー'],['a',60,140,'A社'],['b',282,140,'既存のB社','buy']],l:[['o','a','保有のまま',0,9]],s:[
+    ['a','b','事業（包括）','s','事業を既存の会社へ<strong>包括承継</strong>で移す。'],['b','a','株式か現金','m','対価は<strong>A社</strong>に入る。特別決議と債権者保護手続（1か月以上）が必要。']]},
+  {n:'④分社型＋譲渡',vo:66,a:[['o',76,24,'オーナー','',136],['a',76,108,'A社','',136],['c',76,212,'新設C社','new',136],['b',290,108,'買い手','buy']],l:[['o','a','保有のまま',0,9],['b','c','子会社',3,9]],s:[
+    ['a','c','事業','s','A社の事業を<strong>新しいC社</strong>へ移す。'],['c','a','C社株式','s','C社の株式は<strong>A社</strong>が持つ。'],['a','b','C社株式','s','A社がC社株式を買い手に売る。'],['b','a','対価','m','対価は<strong>A社</strong>に入る。']]},
+  {n:'⑤分割型＋譲渡',a:[['o',60,28,'オーナー'],['a',60,150,'A社'],['c',282,150,'新設C社','new'],['b',282,28,'買い手','buy']],l:[['b','c','子会社',3,9]],s:[
+    ['a','c','事業','s','A社の事業を<strong>新しいC社</strong>へ移す。'],['a','o','C社株式','s','C社の株式を<strong>オーナーへ交付</strong>する。ここが④との違い。'],['o','b','C社株式','s','オーナーがC社株式を買い手に売る。'],['b','o','対価','m','対価は<strong>オーナー個人</strong>に入り、A社は手元に残る。']]}]},
+'n3-5':{k:'flow',t:'DCF法の5ステップ',src:'SM p.47〜48',s:[
+  FL('FCFを予測','予測期間（一般に<strong>3〜5年程度</strong>）の事業計画を作り、FCFを出す。'),FL('WACCを決める','割引率として<strong>加重平均資本コスト</strong>を算定する。'),
+  FL('継続価値を出す','予測期間より後の価値（<strong>ターミナルバリュー</strong>）を算定する。'),FL('割り引く','FCFと継続価値をWACCで割り引く。',{x:'＝ 事業価値'}),
+  FL('株主価値へ','事業価値 ＋ 非事業用資産 ＝ 企業価値。そこから<strong>有利子負債を引く</strong>。',{x:'＝ 株主価値'})]},
+'n3-6':[{k:'fall',t:'純資産が時価でどう変わるか',src:'参考資料2 p.2〜3',max:640,tabs:[
+  {n:'時価純資産法 314',r:[['資産（簿価）',600],['負債（簿価）',-200],['土地の含み損',-100],['保険の解約返戻金',20],['役員退職金',-50],['繰延税金資産',44],['株式価値',null]],c:'簿価純資産は400。含み損や退職金を反映すると<strong>314</strong>になる。'},
+  {n:'純資産＋利益3年 345',r:[['資産（簿価）',600],['負債（簿価）',-200],['土地の含み損',-100],['保険の解約返戻金',20],['役員退職金',-50],['修正利益25×3年',75],['譲渡額',null]],c:'税効果を見ない時価純資産270に、利益3年分の75を足して<strong>345</strong>。'}]},
+  {k:'calc',c:'ev',t:'触って覚える：EV/EBITDA倍率法',src:'算式は参考資料2 p.4。金額と倍率は練習用の例'}],
+'n3-7':{k:'fall',t:'FCF 25百万円ができるまで',src:'資料2 p.14（単位：百万円）',max:110,r:[['営業利益',100],['税金 40%',-40],['減価償却費',10],['売上債権の増加',-15],['棚卸資産の増加',-8],['仕入債務の減少',-2],['設備投資',-20],['FCF',null]],c:'償却費は<strong>足し戻す</strong>。売上債権・棚卸資産の増加と、仕入債務の減少は<strong>お金が出ていく側</strong>。'},
+'n3-12':{k:'calc',c:'leh',t:'触って覚える：レーマン方式',src:'料率はGL p.65の例（税抜）。階層と割合は業者によって異なる'},
+'n3-13':{k:'bars',t:'譲渡額に対して手数料は何％か',src:'GL p.66〜68の税込総額を譲渡額で割って計算',max:25,rows:[['事例1　譲渡額1億円・手数料660万円',6.6,'6.6%'],['事例2　5億円・4,950万円',9.9,'9.9%'],['事例3　3,000万円・429万円',14.3,'14.3%'],['事例4　5,000万円・1,100万円',22,'22.0%',1]],note:'小さい案件は<strong>最低手数料</strong>が効いて割合が高くなる（事例3・4）。事例2は負債を含む<strong>移動総資産額</strong>が基準。'},
+'n3-32':{k:'party',t:'税金はどこでかかるか',src:'GL p.117〜118、SM p.31〜33',tabs:[
+  {n:'株式譲渡',a:[['b',60,40,'譲り受け側','buy'],['o',276,40,'経営者個人'],['t',276,140,'税金','mid']],s:[['b','o','対価','m','対価は<strong>株主である経営者個人</strong>に入る。'],['o','t','20.315%','s','譲渡益に<strong>分離課税20.315%</strong>。これで課税関係が終わる。']]},
+  {n:'事業譲渡',a:[['b',60,40,'譲り受け側','buy'],['a',276,40,'会社'],['t',60,150,'税金','mid'],['o',276,150,'経営者個人']],s:[['b','a','対価','m','対価は<strong>会社</strong>に入る。'],['a','t','法人税等','s','まず会社の益金に<strong>法人税等</strong>がかかる。'],['a','o','配当・報酬','m','会社から個人へ、配当や役員報酬で渡す。'],['o','t','総合課税','s','個人でも<strong>総合課税15.105%〜55.945%</strong>。分離課税となる役員退職慰労金の活用も検討する。']]}]},
+'n3-33':{k:'calc',c:'ret',t:'触って覚える：役員退職金の限度額',src:'算式はSM p.112, 143。数値は練習用の例で、認められる倍率は個別に確認'},
+'n4-3':{k:'flow',t:'法務DDの9項目：ここを見る',ms:3200,src:'SM p.115〜125',s:[
+  FL('株主','株主名簿・異動履歴・<strong>株券発行の有無</strong>。'),FL('組織','適法に設立・存続し、定款どおり運営されているか。'),FL('契約','<strong>COC条項</strong>。成立後に取引先が契約を破棄できるため重要。'),
+  FL('資産・負債','事業用資産を使い続けられるか。担保権、財務制限条項。'),FL('人事・労務','<strong>未払残業代</strong>、36協定、偽装請負、キーマン。'),FL('許認可','種類と更新状況。把握は<strong>マッチング前が理想</strong>。'),
+  FL('コンプライアンス','重大な違反が治癒不能なら、スキーム変更や中止も早期に協議。'),FL('環境','工場や跡地があれば、土壌汚染などを調査。'),FL('訴訟・紛争','見通しの見解表明は<strong>非弁行為の可能性が高い</strong>。弁護士へ。')]},
+'n4-17':{k:'bins',t:'基本合意書：拘束力がある条項・ない条項',src:'参考資料7 p.12〜15',b:[['拘束力なし','b',['第1条 目的','第2条 承継対象財産・個人保証解除','第3条 譲渡価額']],['拘束力あり','a',['第4条 DD','第5条 独占的交渉権','第6条 善管注意義務','第7条 秘密保持','第9条 有効期間','第10条 準拠法・管轄','第11条 誠実協議']]],note:'第8条が拘束力を外しているのは<strong>第1〜3条だけ</strong>。保証解除の努力義務にも拘束力はないので、最終契約で義務にする。'},
+'n4-18':{k:'flow',t:'株式譲渡契約：締結のあとに起きること',src:'参考資料7のサンプル',s:[
+  FL('契約締結','価額、表明保証、補償、解除などを定める。'),FL('前提条件の確認','表明保証が真実かつ正確であることなど。',{e:'クロージングまで'}),
+  FL('クロージング','株式の譲渡と代金の支払い。経営者保証の解除は<strong>譲り受け側の義務</strong>。'),FL('保証が解除されないとき','クロージング日から<strong>1年以内は解除・買戻し</strong>ができる。',{e:'第15条の2'}),
+  FL('違反が見つかったとき','定めた期間と上限の中で<strong>補償</strong>を請求する。',{e:'第16条'})]},
+'n5-3':{k:'bars',t:'最低手数料はいくらが多いか',src:'資料1 p.8（主な区分のみ）',max:35,tabs:[
+  {n:'仲介',rows:[['100万円',8,'8%'],['200万円',11,'11%'],['300万円',10,'10%'],['500万円',16,'16%',1],['1,000万円',15,'15%',1],['2,000万円',8,'8%'],['2,500万円',8,'8%']]},
+  {n:'FA',rows:[['100万円',12,'12%'],['200万円',13,'13%'],['300万円',13,'13%'],['500万円',15,'15%',1],['1,000万円',14,'14%',1],['2,000万円',7,'7%'],['2,500万円',5,'5%']]},
+  {n:'金融機関',rows:[['100万円',6,'6%'],['200万円',5,'5%'],['300万円',7,'7%'],['500万円',33,'33%',1],['1,000万円',29,'29%',1],['2,000万円',11,'11%'],['2,500万円',0,'0%']]}],note:'どの業態でも<strong>500万円と1,000万円</strong>が山になる。'},
+'n5-5':{k:'bars',t:'数字で見る買手支援',src:'資料1 p.16〜19',tabs:[
+  {n:'PMIの開始時期と満足度',max:100,rows:[['基本合意前に検討を開始',74.8,'74.8%',1],['基本合意〜クロージング後',61.8,'61.8%'],['検討していない',48.4,'48.4%']],note:'満足度が「期待以上」だった割合。<strong>早く始めるほど高い</strong>。'},
+  {n:'公庫の第三者承継融資',max:450,rows:[['2020年度',241,'241億円'],['2021年度',352,'352億円'],['2022年度',371,'371億円'],['2023年度',414,'414億円',1]],note:'2024年2月に融資上限枠を<strong>7.2億円から14.4億円</strong>へ拡充。'},
+  {n:'グループ化税制の積立率',max:100,rows:[['当初制度（据置5年）',70,'70%まで'],['2回目のM&A（据置10年）',90,'90%'],['3回目以降（据置10年）',100,'100%',1]],note:'積立時は損金算入、取崩し時に益金算入。拡充枠には<strong>過去5年以内のM&A実績</strong>が必要。'}]},
+'n5-11':{k:'flow',t:'センターの支援の流れ',src:'資料2 p.29',s:[
+  FL('掘り起こし','自治体・金融機関・商工団体・士業などが<strong>事業承継診断</strong>を行い、必要ならセンターへつなぐ。'),FL('相談','窓口や個別相談会で対応。進行中の案件の<strong>セカンドオピニオン</strong>にも使える。'),
+  FL('支援','親族内は承継計画の策定。第三者・従業員承継は登録機関への紹介、センター内マッチング、<strong>後継者人材バンク</strong>。',{e:'全国47都道府県'})]}
+};
+const mvEl=(c,h='')=>{const e=document.createElement('div');e.className=c;e.innerHTML=h;return e};
+const mvCaps=a=>`<div class="cp">${a.map(x=>`<div>${x}</div>`).join('')}</div>`;
+const mvOn=(box,i)=>[...box.children].forEach((e,j)=>e.classList.toggle('on',j===i));
+const MVK={ // each returns {n: number of steps, ms, go(i,animate)}
+  flow(b,f,ui){
+    b.innerHTML=`<div class="fl-r"><i></i>${f.s.map((s,i)=>`<button type="button" aria-label="${i+1} ${esc(s.n)}">${i+1}</button>`).join('')}</div><div class="fl-s">${f.s.map((s,i)=>`<div><div class="fl-k">${s.e?`<em>${s.e}</em>`:''}<b>${i+1}. ${esc(s.n)}</b>${s.d?`<span>${s.d}</span>`:''}${s.x?`<span class="dc">${s.x}</span>`:''}</div></div>`).join('')}</div>`;
+    const bt=[...b.querySelectorAll('button')], fill=b.querySelector('i'), cards=b.querySelector('.fl-s'); bt.forEach((x,i)=>x.onclick=()=>ui.jump(i));
+    let start=0; if(f.now){const d=new Date(),t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');f.now.forEach((x,i)=>{if(t>=x)start=i})}
+    return {n:f.s.length,ms:f.ms||3200,start,still:!!f.now,go(i){bt.forEach((x,j)=>{x.className=j===i?'on':j<i?'dn':''});fill.style.width=`calc((100% - 26px)*${bt.length>1?i/(bt.length-1):0})`;mvOn(cards,i)}} },
+  party(b,f){
+    const W=340,A={}, H=f.q?76+f.s.length*36:Math.max(...f.a.map(a=>a[2]))+26, bh=40; f.a.forEach(a=>A[a[0]]={x:a[1],y:a[2],w:a[5]||88});
+    const edge=(p,q)=>{const dx=q.x-p.x,dy=q.y-p.y,k=Math.min(dx?(p.w/2+5)/Math.abs(dx):9,dy?(bh/2+5)/Math.abs(dy):9);return [p.x+dx*k,p.y+dy*k]};
+    const cnt={}, tot={}; f.s.forEach(s=>{const k=[s[0],s[1]].sort().join();tot[k]=(tot[k]||0)+1});
+    const geo=f.s.map((s,j)=>{ if(f.q){const y=74+j*36,x=A[s[0]].x,z=A[s[1]].x,g=Math.sign(z-x)*4;return {a:[x+g,y],z:[z-g,y],m:[(x+z)/2,y]}} // sequence layout: time runs downwards
+     const key=[s[0],s[1]].sort(),k=key.join(),i=cnt[k]=(cnt[k]??-1)+1,n=tot[k];
+      const p=A[key[0]],q=A[key[1]],d=Math.hypot(q.x-p.x,q.y-p.y),nx=-(q.y-p.y)/d,ny=(q.x-p.x)/d,flat=Math.abs(q.y-p.y)<30,off=(i-(n-1)/2)*(flat?26:f.vo||40);
+      const e0=edge(p,q),e1=edge(q,p),sh=([x,y])=>[x+nx*off,y+ny*off]; let a=sh(e0),z=sh(e1); if(key[0]!==s[0])[a,z]=[z,a];
+      const fx=.5; return {a,z,m:[a[0]+(z[0]-a[0])*fx,a[1]+(z[1]-a[1])*fx]}});
+    const col={m:'var(--green)',s:'var(--navy)',d:'#c79a00'}, u='m'+Math.random().toString(36).slice(2,7);
+    const line=(l,i)=>{const p=A[l[0]],q=A[l[1]],a=edge(p,q),z=edge(q,p);return `<path class="lk" data-l="${i}" d="M${a}L${z}"/><text class="lt" data-l="${i}" x="${(a[0]+z[0])/2}" y="${(a[1]+z[1])/2+4}">${l[2]}</text>`};
+    b.innerHTML=`<div class="pt"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(f.s.map(s=>s[2]).join('、'))}"><defs>${Object.entries(col).map(([k,c])=>`<marker id="${u}${k}" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L8 4L0 8z" fill="${c}"/></marker>`).join('')}</defs>
+      ${f.q?f.a.map(a=>`<path class="lk" d="M${a[1]} 44V${H-4}"/>`).join(''):''}${(f.l||[]).map(line).join('')}
+      ${f.a.map(a=>`<g class="ac ${a[4]||''}"><rect x="${a[1]-(a[5]||88)/2}" y="${a[2]-bh/2}" width="${a[5]||88}" height="${bh}" rx="10"/><text x="${a[1]}" y="${a[2]+4.5}">${a[3]}</text></g>`).join('')}
+      ${f.s.map((s,i)=>{const g=geo[i],w=Math.max(34,[...s[2]].reduce((t,c)=>t+(/[ -~]/.test(c)?7:11.8),14));return `<g class="st ${s[3]}"><path class="ar" d="M${g.a}L${g.z}" marker-end="url(#${u}${s[3]})"/><g class="tk" style="transform:translate(${g.m[0]}px,${g.m[1]}px)"><rect x="${-w/2}" y="-10" width="${w}" height="20" rx="10"/><text y="4">${s[2]}</text></g></g>`}).join('')}
+      </svg></div>${mvCaps(f.s.map((s,i)=>`<b>${i+1}.</b> ${s[4]}`))}`;
+    const st=[...b.querySelectorAll('.st')], cp=b.querySelector('.cp');
+    return {n:f.s.length,ms:3000,go(i,an){
+      st.forEach((g,j)=>{g.classList.toggle('on',j<=i);g.classList.toggle('old',j<i&&i<st.length-1)}); mvOn(cp,i);
+      b.querySelectorAll('[data-l]').forEach(e=>{const l=f.l[e.dataset.l];e.style.opacity=i>=l[3]&&i<l[4]?1:0});
+      if(an&&!MV_CALM()){const g=geo[i],t=p=>`translate(${p[0]}px,${p[1]}px)`,k=st[i].querySelector('.tk');k.animate([{transform:t(g.a)},{transform:t(g.z),offset:.72},{transform:t(g.m)}],{duration:1500,easing:'ease-in-out'});
+        const pa=st[i].querySelector('.ar'),L=pa.getTotalLength();pa.animate([{strokeDasharray:`${L} ${L}`,strokeDashoffset:L},{strokeDasharray:`${L} ${L}`,strokeDashoffset:0}],{duration:1000,easing:'ease-in-out'})} }} },
+  fall(b,f,ui,top){
+    let t=0; const mx=top.max||f.max, rows=f.r.map(([l,v])=>{const s=v==null, lo=s?0:Math.min(t,t+v), w=s?t:Math.abs(v), first=t===0&&!s; if(!s)t+=v; return {l,c:s||first?'sum':v>0?'up':'dn',lo,w,v:s?t:(first?'':v>0?'＋':'−')+Math.abs(v)}});
+    b.innerHTML=rows.map(r=>`<div class="wf-r ${r.c}"><span>${r.l}</span><div class="wf-t"><i style="left:${r.lo/mx*100}%;width:${r.w/mx*100}%"></i></div><b>${r.v}</b></div>`).join('')+`<div class="br-n">${f.c}</div>`;
+    const rs=[...b.querySelectorAll('.wf-r')]; return {n:rows.length,ms:1100,rest:rows.length-1,go(i){rs.forEach((r,j)=>r.classList.toggle('off',j>i))}} },
+  bars(b,f,ui,top){
+    const mx=f.max||top.max||Math.max(...f.rows.map(r=>r[1]));
+    b.innerHTML=f.rows.map(r=>`<div class="br-r${r[3]?' hi':''}"><div class="br-l"><span>${r[0]}</span><b>${r[2]}</b></div><div class="br-t"><i></i></div></div>`).join('')+(f.note||top.note?`<div class="br-n">${f.note||top.note}</div>`:'');
+    const is=[...b.querySelectorAll('i')]; return {n:1,go(i,an){if(an){is.forEach(e=>{e.style.transition='none';e.style.width=0});void b.offsetWidth}is.forEach((e,j)=>{e.style.transition='';e.style.transitionDelay=an?j*90+'ms':'0ms';e.style.width=f.rows[j][1]/mx*100+'%'})}} },
+  bins(b,f){
+    b.innerHTML=`<div class="bn">${f.b.map(x=>`<div class="${x[1]}"><b>${x[0]}</b>${x[2].map(y=>`<span>${y}</span>`).join('')}</div>`).join('')}</div><div class="br-n">${f.note}</div>`;
+    const it=[...b.querySelectorAll('.bn span')]; return {n:it.length,ms:650,rest:it.length-1,go(i){it.forEach((e,j)=>e.classList.toggle('off',j>i))}} },
+  pyr(b,f){
+    b.innerHTML=`<div class="py">${f.s.map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('')}</div>`; const it=[...b.querySelector('.py').children];
+    return {n:3,ms:900,rest:2,go(i){it.forEach((e,j)=>e.classList.toggle('off',2-j>i))}} },
+  calc(b,f){ MVC[f.c](b); return {n:0} }
+};
+const mvYen=v=>{v=Math.round(v);const o=Math.floor(v/10000),m=v%10000;return (o?o+'億':'')+(m?m.toLocaleString()+'万':(o?'':'0'))+'円'}; // v in 万円
+function mvIn(b,inputs,groups,draw){ // sliders and choice buttons
+  const S={}; b.innerHTML=`<div class="ca-i">${inputs.map(x=>`<div><div><span>${x.l}</span><b></b></div><input type="range" aria-label="${x.l}" min="0" max="${x.v.length-1}" value="${x.d}"></div>`).join('')}${groups.map((g,i)=>`<div><div><span>${g.l}</span></div><div class="ca-g" data-g="${i}">${g.v.map((v,j)=>`<button type="button" data-v="${j}">${v[0]}</button>`).join('')}</div></div>`).join('')}</div><div class="out"></div>`;
+  const out=b.querySelector('.out'), up=()=>draw(S,out); const rg=[...b.querySelectorAll('input')];
+  rg.forEach((e,i)=>{const x=inputs[i],set=()=>{S[x.k]=x.v[+e.value];e.closest('div').querySelector('b').textContent=x.f(S[x.k]);e.setAttribute('aria-valuetext',x.f(S[x.k]))};set();e.oninput=()=>{set();up()}});
+  groups.forEach((g,i)=>{const bs=[...b.querySelectorAll(`[data-g="${i}"] button`)],set=j=>{S[g.k]=g.v[j][1];bs.forEach((x,k)=>x.setAttribute('aria-pressed',k===j))};set(g.d);bs.forEach((x,j)=>x.onclick=()=>{set(j);up()})});
+  up();
+}
+const mvSeq=(a,z,s)=>Array.from({length:Math.round((z-a)/s)+1},(_,i)=>+(a+i*s).toFixed(2));
+const MVC={
+  leh(b){ const T=[[50000,5],[50000,4],[400000,3],[500000,2],[Infinity,1]], C=['#1f6b47','#1f3864','#8a6d00','#7a3f6b','#555d58'], N=['5億円以下','5〜10億円','10〜50億円','50〜100億円','100億円超'];
+    mvIn(b,[{k:'p',l:'譲渡額',v:[3000,5000,10000,20000,30000,50000,80000,100000,150000,200000,300000,500000,800000,1000000,1500000],d:6,f:mvYen},{k:'q',l:'負債額',v:[0,5000,10000,20000,30000,50000,100000,200000],d:0,f:mvYen}],
+      [{k:'g',l:'基準となる価額',d:0,v:[['譲渡額','p'],['移動総資産額','a']]},{k:'m',l:'最低手数料',d:1,v:[['なし',0],['500万円',500],['1,000万円',1000],['2,000万円',2000]]}],
+      (S,o)=>{ const base=S.p+(S.g==='a'?S.q:0); let r=base; const part=T.map(([w,k])=>{const x=Math.min(r,w);r-=x;return x*k/100}), fee=part.reduce((a,c)=>a+c,0), pay=Math.max(fee,S.m);
+        if(!o.firstChild)o.innerHTML=`<div class="ca-b">${T.map((_,i)=>`<i style="background:${C[i]};color:#fff"></i>`).join('')}</div><div class="ca-o"></div>`;
+        [...o.firstChild.children].forEach((e,i)=>{e.style.flexGrow=part[i];e.textContent=part[i]/fee>.16?T[i][1]+'%':''});
+        o.lastChild.innerHTML=`基準額 ${mvYen(base)}<br>${part.map((x,i)=>x?`<i class="sw" style="background:${C[i]}"></i> ${N[i]}の部分 × ${T[i][1]}% ＝ ${mvYen(x)}<br>`:'').join('')}<strong>${mvYen(pay)}</strong>${S.m>fee?`計算では${mvYen(fee)}だが、下回るので<b>最低手数料</b>を適用`:'階層ごとに掛けて合計する'}。譲渡額の${(pay/S.p*100).toFixed(1)}%`; }) },
+  ev(b){ mvIn(b,[{k:'o',l:'営業利益',v:mvSeq(1000,10000,500),d:6,f:mvYen},{k:'d',l:'減価償却費',v:mvSeq(0,3000,250),d:4,f:mvYen},{k:'x',l:'倍率（類似上場会社）',v:mvSeq(2,10,.5),d:6,f:v=>v+'倍'},{k:'n',l:'純有利子負債（有利子負債−現預金）',v:mvSeq(0,20000,1000),d:5,f:mvYen}],[],
+      (S,o)=>{const e=S.o+S.d,v=e*S.x,q=v-S.n; if(!o.firstChild)o.innerHTML='<div class="ca-b"><i style="background:#c4574b;color:#fff">負債</i><i style="background:#1f6b47;color:#fff">株式価値</i></div><div class="ca-o"></div>';
+        const i=o.querySelectorAll('i'); i[0].style.flexGrow=Math.min(S.n,v);i[1].style.flexGrow=Math.max(q,0);
+        o.lastChild.innerHTML=`EBITDA ＝ ${mvYen(S.o)} ＋ ${mvYen(S.d)} ＝ ${mvYen(e)}<br>企業価値 ＝ ${mvYen(e)} × ${S.x} ＝ ${mvYen(v)}<br>${q>0?`<strong>株式価値 ${mvYen(q)}</strong>企業価値から純有利子負債 ${mvYen(S.n)} を引く`:'<strong>株式価値は0以下</strong>負債が企業価値を上回っている'}`}) },
+  ret(b){ mvIn(b,[{k:'m',l:'最終月額報酬',v:mvSeq(30,300,10),d:7,f:mvYen},{k:'y',l:'役員勤続年数',v:mvSeq(1,40,1),d:19,f:v=>v+'年'},{k:'r',l:'功績倍率',v:mvSeq(1,3,.1),d:10,f:v=>v.toFixed(1)}],[],
+      (S,o)=>{o.innerHTML=`<div class="ca-o">${mvYen(S.m)} × ${S.y}年 × ${S.r.toFixed(1)}<strong>${mvYen(S.m*S.y*S.r)}</strong>これを超えて不相当に高額な部分は、損金に算入されない</div>`}) }
+};
+let MV_NOW=null, MV_IO=null;
+function mvMake(f){
+  const w=mvEl('mv',`<div class="mv-h">${f.t}</div>${f.tabs?`<div class="mv-tabs">${f.tabs.map((t,i)=>`<button type="button" data-i="${i}">${t.n}</button>`).join('')}</div>`:''}<div class="mv-b"></div><div class="mv-c"></div>${f.src?`<div class="mv-src">出典：${f.src}</div>`:''}`);
+  const body=w.querySelector('.mv-b'), ctl=w.querySelector('.mv-c'); let R,i=0,tm=0;
+  const label=()=>{const g=ctl.querySelector('.go');if(g)g.textContent=tm?'❚❚ 止める':i>=R.n-1?'↻ もう一度':'▶ 動かす';const c=ctl.querySelector('span');if(c)c.textContent=(i+1)+' / '+R.n;const p=ctl.querySelectorAll('.pv');if(p.length){p[0].disabled=i<=0;p[1].disabled=i>=R.n-1;p.forEach(x=>x.style.opacity=x.disabled?.35:1)}};
+  const stop=()=>{clearTimeout(tm);tm=0;if(MV_NOW===ui)MV_NOW=null;label()};
+  const next=()=>{ if(!w.isConnected)return; if(i>=R.n-1){stop();return} i++;R.go(i,true);tm=setTimeout(next,R.ms);label() };
+  const ui={stop,jump(k){stop();i=k;R.go(i,true);label()},play(){ if(!R.n)return; if(MV_NOW&&MV_NOW!==ui)MV_NOW.stop(); if(R.n===1){R.go(0,true);return} i=0;R.go(0,true);MV_NOW=ui;clearTimeout(tm);tm=setTimeout(next,R.ms);label() }};
+  const build=k=>{ if(tm)stop(); body.innerHTML=''; R=MVK[f.k](body,f.tabs?f.tabs[k]:f,ui,f); i=R.start??R.rest??0; if(R.n)R.go(i,false);
+    const steps=R.n>1&&(f.k==='flow'||f.k==='party');
+    ctl.innerHTML=R.n>1?(steps?'<button type="button" class="pv" aria-label="前へ">◀</button>':'')+'<button type="button" class="go"></button>'+(steps?'<button type="button" class="pv" aria-label="次へ">▶</button><span></span>':''):''; ctl.hidden=R.n<2;
+    if(R.n>1){ctl.querySelector('.go').onclick=()=>{tm?stop():i>0&&i<R.n-1?(MV_NOW&&MV_NOW.stop(),MV_NOW=ui,next()):ui.play()};const p=ctl.querySelectorAll('.pv');if(steps){p[0].onclick=()=>ui.jump(i-1);p[1].onclick=()=>ui.jump(i+1)}label()}
+    w.querySelectorAll('.mv-tabs button').forEach((x,j)=>x.setAttribute('aria-pressed',j===k)) };
+  w.querySelectorAll('.mv-tabs button').forEach((x,j)=>x.onclick=()=>{build(j);if(!MV_CALM())ui.play()});
+  build(0); w._seen=()=>{if(!MV_CALM()&&!R.still)ui.play()}; return w;
+}
+function mvStatic(v){ // the existing still figures: parts appear in order, bars grow
+  if(MV_CALM()||!v.animate)return; const o=(d,x)=>({duration:x||420,delay:d,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
+  v.querySelectorAll('.vz-step,.vz-card,.vz-tli,.vz-row,.vz-tier,.vz-g,.vz-seg,.vz-pts span,.vz-base>div,.vz-calc').forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],o(Math.min(i*110,1600))));
+  v.querySelectorAll('.vz-bs span').forEach((e,i)=>{e.style.transformOrigin='bottom';e.animate([{transform:'scaleY(0)'},{transform:'none'}],o(200+i*90,800))});
+  v.querySelectorAll('.vz-gb span,.vz-tier .b,.vz-span').forEach((e,i)=>{e.style.transformOrigin='left';e.animate([{transform:'scaleX(0)'},{transform:'none'}],o(250+i*130,800))});
+}
+function mvMount(doc){
+  if(MV_NOW)MV_NOW.stop(); if(MV_IO)MV_IO.disconnect();
+  MV_IO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;if(t._seen&&e.intersectionRatio<.55&&e.intersectionRect.height<innerHeight*.45)return;MV_IO.unobserve(t);t._seen?t._seen():mvStatic(t)}),{root:reader,threshold:[.08,.3,.55,.8]}):null;
+  const see=e=>MV_IO&&MV_IO.observe(e);
+  doc.querySelectorAll('h2[id],h3[id]').forEach(h=>{
+    let at=h; const r=MV_HERE[h.id];
+    if(r){const b=mvEl('hr',`<div>${MV_ST.map((_,i)=>`<i class="${i+1>=r[0]&&i+1<=r[1]?'on':''}"></i>`).join('')}</div><span>M&Aの11工程のうち <b>${r[0]===r[1]?r[0]+' '+MV_ST[r[0]-1]:r[0]+'〜'+r[1]+'　'+MV_ST.slice(r[0]-1,r[1]).join('・')}</b></span>`);h.after(b);at=b}
+    let f=FIGS[h.id]; if(!f)return; if(at.nextElementSibling&&at.nextElementSibling.matches('p'))at=at.nextElementSibling;
+    [].concat(f).forEach(x=>{const m=mvMake(x);at.after(m);at=m;see(m)}) });
+  doc.querySelectorAll('.viz').forEach(see);
+}
 function vPrepare(){
   const doc=reader.querySelector('.doc'); vCites(doc);
   doc.querySelectorAll(':scope>p,:scope>ul>li,:scope>ol>li').forEach(el=>{
@@ -1096,6 +1407,7 @@ function vPrepare(){
     sp.forEach((x,i)=>{ if(!x.textContent.replace(vCITE,'').trim()&&i){sp[i-1].append(...x.childNodes);x.remove();return} // a source goes with its sentence
       x.classList.add('sn'); if(any&&!vKey(x))x.classList.add('sup'); vEnum(x) }) });
   doc.querySelectorAll('.tbl td').forEach(vEnum);
+  mvMount(doc);
 }
 function jump(id){const el=reader.querySelector('#'+CSS.escape(id));if(!el)return;reader.scrollTop=el.offsetTop-60;el.classList.remove('hl');void el.offsetWidth;el.classList.add('hl')}
 /* Read-aloud for notes: device voice, paragraph by paragraph from where you are reading. Tap a paragraph while playing to jump there. */
@@ -1246,7 +1558,7 @@ function naMedia(name){ if(!('mediaSession' in navigator))return; try{
   h('seekbackward',null); h('seekforward',null); // so iOS shows previous/next instead
   h('seekto',e=>{if(NA.audio&&e.seekTime!=null)NA.audio.currentTime=e.seekTime});
 }catch(_){} }
-function closeReader(){NP.on=false;ttsStop();naStop();NA.armed=false;reader.classList.remove('has-na');reader.classList.remove('has-np');reader.hidden=true;reader.innerHTML='';document.body.style.overflow=''}
+function closeReader(){if(MV_NOW)MV_NOW.stop();NP.on=false;ttsStop();naStop();NA.armed=false;reader.classList.remove('has-na');reader.classList.remove('has-np');reader.hidden=true;reader.innerHTML='';document.body.style.overflow=''}
 
 /* ---------- STATS ---------- */
 function renderStats(){
