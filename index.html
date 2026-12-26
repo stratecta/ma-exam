@@ -105,6 +105,33 @@ h2.sec{font-size:13px;letter-spacing:.08em;color:var(--muted);font-weight:500;ma
 .act.main span{color:inherit;opacity:.85}
 .sync{font-size:11px;color:var(--muted);margin-top:18px}
 
+/* home: widget tiles */
+body.hm{background:var(--wash)}body.hm .top{background:var(--wash);border-bottom-color:transparent}
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:6px}
+.wt{background:var(--paper);border:0;border-radius:22px;padding:16px;text-align:left;box-shadow:0 1px 3px rgba(21,25,28,.07),0 6px 18px rgba(21,25,28,.05);min-width:0;display:flex;flex-direction:column}
+.w2{grid-column:1/-1}button.wt{cursor:pointer;transition:transform .15s}button.wt:active{transform:scale(.97)}button.wt[disabled]{opacity:.5;cursor:default}
+.wk{display:block;font-size:12.5px;font-weight:700;color:var(--muted)}.ws{font-size:12px;color:var(--muted);line-height:1.5}
+.wx{flex-direction:row;gap:16px;background:#1f3864;color:#fff}.wx .wk,.wx .ws{color:#c9d4ea}.wx>div{flex:1;min-width:0}
+.wn{font-size:36px;font-weight:700;line-height:1.25;white-space:nowrap}.wn small{font-size:16px;margin-left:2px}
+.wp{display:flex;flex-direction:column;border-left:1px solid rgba(255,255,255,.25);padding-left:16px}.wp b{font-size:18px;line-height:1.4;margin-top:4px}
+.wd{display:flex;gap:4px;margin-top:auto;padding-top:8px}.wd i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.25)}.wd i.on{background:#7fd0a6}
+.wc{align-items:center;text-align:center}.wc>b{font-size:19px;line-height:1.3}.wc>b small{font-size:12.5px;color:var(--muted);font-weight:500}
+.wr{position:relative;width:min(116px,100%);margin:8px 0 6px}.wr svg{display:block;transform:rotate(-90deg)}.wr circle{fill:none;stroke:var(--line);stroke-width:10}.wr .v{stroke-linecap:round;animation:wring .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes wring{from{stroke-dashoffset:var(--L)}}
+.wr b{position:absolute;inset:0;display:grid;place-content:center;grid-auto-flow:column;align-items:baseline;font-size:29px}.wr b small{font-size:14px}
+.wh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.wb{display:grid;gap:10px;margin:12px 0 14px}.wb>div>div{display:flex;justify-content:space-between;font-size:13px}.wb div .num{color:var(--muted)}
+.wb i{display:block;height:9px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:3px}.wb u{display:block;height:100%;border-radius:5px;background:var(--green)}
+.wm{margin-top:8px;text-align:center}
+.wi{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--green-soft);color:var(--green)}.wi.r{background:#fbe9e6;color:#c4574b}
+.wa{flex-direction:row;align-items:center;gap:12px}.wa>span:nth-child(2){flex:1;min-width:0}.wa>span>b{display:block;font-size:15px}.wa .wi{background:var(--navy-soft);color:var(--navy)}
+.wv{text-align:center;flex:none}.wv>b{font-size:20px!important}
+.ws1 b{font-size:15px;margin-top:10px}.ws1 em{font-style:normal;font-size:17px;font-weight:700;color:var(--ink);margin-right:2px}
+.resume p{margin:4px 0 10px}.wg .bars{margin-top:12px}.wg .facts{margin-top:10px}.wg .sync{margin:2px 4px 0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .wi.r{background:#3a201c;color:#ef9a8f}:root:not([data-theme="light"]) .wt{box-shadow:none;background:#1c2420}:root:not([data-theme="light"]) .wx{background:#22345c}:root:not([data-theme="light"]) body.hm,:root:not([data-theme="light"]) body.hm .top{background:var(--paper)}}
+:root[data-theme="dark"] .wi.r{background:#3a201c;color:#ef9a8f}:root[data-theme="dark"] .wt{box-shadow:none;background:#1c2420}:root[data-theme="dark"] .wx{background:#22345c}:root[data-theme="dark"] body.hm,:root[data-theme="dark"] body.hm .top{background:var(--paper)}
+@media (min-width:760px){#view>.wg{max-width:none;grid-template-columns:repeat(4,minmax(0,1fr))}.wg .w2{grid-column:span 2}.wg .sync{grid-column:1/-1}.wg .resume{grid-column:1/-1}.wtall{grid-row:span 3}.wtall .wb{flex:1;align-content:space-evenly}.wx{align-items:center}.wx>div{align-self:center}.wd{margin-top:14px}.wn{font-size:48px}}
+@media (prefers-reduced-motion: reduce){.wr .v{animation:none}}
 /* chips & forms */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;min-height:40px}
@@ -595,6 +622,7 @@ function setTop(title,{back=null,right=''}={}){
 function setNav(show,cur){nav.hidden=!show;qbar.hidden=show;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-current',t.dataset.go===cur?'page':'false'))}
 function go(r){if(typeof ttsStop==='function')ttsStop();if(r!=='ox'&&typeof OXS!=='undefined'&&OXS&&OXS.auto)OXS=null;route=r;window.scrollTo(0,0);rerender()}
 function rerender(){
+  document.body.classList.toggle('hm',route==='home');
   stopTimer();
   if(route==='home')return renderHome();
   if(route==='practice')return renderPracticeSetup();
@@ -618,40 +646,42 @@ function subjStats(){
 function lastWrong(){return BANK.filter(q=>P.q[q.id]&&P.q[q.id].l===0)}
 
 /* ---------- HOME ---------- */
+const wIco=d=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const WI={exam:wIco('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'),weak:wIco('<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>'),wrong:wIco('<path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/>'),pick:wIco('<path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="14" cy="18" r="2"/>'),bm:wIco('<path d="M6 3h12v18l-6-4-6 4z"/>')};
 function renderHome(){
   setTop('中小企業M&A実務能力・倫理検定試験 対策',{right:'<button class="iconbtn" id="toStats">記録</button>'});
   setNav(true,'home');
   const st=subjStats(); let tried=0,c=0,n=0; SUBJ.forEach(s=>{tried+=st[s].tried;c+=st[s].c;n+=st[s].n});
   const cur=lsGet(EKEY); const resumable=cur && cur.deadline>Date.now();
   const wrong=lastWrong().length, bm=Object.keys(P.bm).length;
-  view.innerHTML=`<div class="split home"><div class="split-l">
-  <section class="hero">
-    <div class="kicker">学習の現在地</div>
-    <div class="big num">${tried}<small>/ ${BANK.length}問 解答済み</small></div>
-    <div class="stats">
-      <div class="stat"><b class="num">${n?pct(c,n)+'%':'—'}</b><span>4択の正答率</span></div>
-      <div class="stat"><b class="num">${wrong}</b><span>直近で間違えた問題</span></div>
-      <div class="stat"><b class="num">${P.ex.length}</b><span>模擬試験の受験回数</span></div>
-    </div>
-  </section>
-  ${resumable?`<div class="card resume" style="margin-top:16px"><div class="kicker">模擬試験を中断中</div><p style="margin:4px 0 10px">${Object.keys(cur.ans).length} / ${cur.ids.length}問 解答済み・残り ${fmtTime(cur.deadline-Date.now())}</p><button class="btn navy block" id="resume">続きから再開する</button></div>`:''}
-  <h2 class="sec">すぐに始める</h2>
-  <div class="actions">
-    <button class="act main" data-a="exam"><b>模擬試験（60問・120分）</b><span>本番の科目配分で出題し、合格基準で判定します</span></button>
-    <button class="act" data-a="weak"><b>苦手を解く</b><span>未解答と間違えた問題から20問</span></button>
-    <button class="act" data-a="wrong" ${wrong?'':'disabled'}><b>間違えた問題</b><span>${wrong}問をもう一度</span></button>
-    <button class="act" data-a="practice"><b>科目を選んで演習</b><span>科目・中項目・問題数を選ぶ</span></button>
-    <button class="act" data-a="bm" ${bm?'':'disabled'}><b>ブックマーク</b><span>${bm}問</span></button>
-  </div>
-  </div><div class="split-r">
-  <h2 class="sec">科目別の正答率</h2>
+  const OXA=OX.filter(o=>!o.x), oxr=o=>P.ox[o.i], oxDone=OXA.filter(oxr).length, oxC=OXA.reduce((a,o)=>a+(oxr(o)?oxr(o).c:0),0), oxN=OXA.reduce((a,o)=>a+(oxr(o)?oxr(o).n:0),0), oxW=OXA.filter(o=>oxr(o)&&oxr(o).l===0).length;
+  const oxS=[...new Set(OXA.map(o=>o.s))].map(x=>{const a=OXA.filter(o=>o.s===x);return {s:x,t:a.length,d:a.filter(oxr).length}});
+  const now=new Date(), days=Math.round((new Date(2027,0,29)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+  const plan=FIGS['n0-5'], ymd=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0'); let pi=0; plan.now.forEach((x,k)=>{if(ymd>=x)pi=k});
+  const pace=(left)=>left<=0?'1周しました':days>0?`1日${Math.ceil(left/days)}問で試験日までに1周`:`残り${left}問`;
+  const ring=(d,t,col)=>{const r=42,L=2*Math.PI*r,v=t?d/t:0,q=d===t&&t?100:d?Math.min(99,Math.max(1,Math.round(v*100))):0;return `<div class="wr"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${r}"/>${d?`<circle class="v" cx="50" cy="50" r="${r}" style="stroke:var(--${col});stroke-dasharray:${L};stroke-dashoffset:${L*(1-v)};--L:${L}"/>`:''}</svg><b class="num">${q}<small>%</small></b></div>`};
+  const last=P.ex[0];
+  view.innerHTML=`<div class="wg">
+  <div class="wt w2 wx"><div><span class="wk">試験日まで</span><div class="wn num">${days>0?`あと${days}<small>日</small>`:days===0?'今日':'終了'}</div><span class="ws">1月29日（金）</span></div>
+    <div class="wp"><span class="wk">いまの学習計画</span><b>${plan.s[pi].n}</b><span class="ws">${plan.s[pi].e}</span><div class="wd">${plan.s.map((_,k)=>`<i class="${k<=pi?'on':''}"></i>`).join('')}</div></div></div>
+  ${resumable?`<div class="wt w2 resume"><span class="wk">模擬試験を中断中</span><p>${Object.keys(cur.ans).length} / ${cur.ids.length}問 解答済み・残り ${fmtTime(cur.deadline-Date.now())}</p><button class="btn navy block" id="resume">続きから再開する</button></div>`:''}
+  <button class="wt wc" data-a="ox" aria-label="○×の進捗率 ${oxDone}/${OXA.length}問"><span class="wk">○×の進捗率</span>${ring(oxDone,OXA.length,'green')}<b class="num">${oxDone}<small> / ${OXA.length}問</small></b><span class="ws">正答率 ${oxN?pct(oxC,oxN)+'%':'—'}</span></button>
+  <button class="wt wc" data-a="practice" aria-label="4択の進捗率 ${tried}/${BANK.length}問"><span class="wk">4択の進捗率</span>${ring(tried,BANK.length,'navy')}<b class="num">${tried}<small> / ${BANK.length}問</small></b><span class="ws">正答率 ${n?pct(c,n)+'%':'—'}</span></button>
+  <div class="wt w2 wtall"><div class="wh"><span class="wk">○×の科目別進捗</span><span class="ws num">直近で間違えた問題 ${oxW}</span></div>
+    <div class="wb">${oxS.map(x=>`<div><div><span>${esc(x.s)}</span><span class="num">${x.d}/${x.t}問</span></div><i><u style="width:${x.d/x.t*100}%"></u></i></div>`).join('')}</div>
+    <button class="btn primary block" data-a="oxgo">○×を20問解く</button><span class="ws wm">未解答と間違えた問題を優先。${pace(OXA.length-oxDone)}</span></div>
+  <button class="wt w2 wa" data-a="exam"><span class="wi">${WI.exam}</span><span><b>模擬試験（60問・120分）</b><span class="ws">本番の科目配分で出題し、合格基準で判定します</span></span><span class="wv"><b class="num">${last?last.total+'%':P.ex.length+'回'}</b><span class="ws">${last?`前回・受験${P.ex.length}回`:'受験回数'}</span></span></button>
+  <button class="wt ws1" data-a="weak"><span class="wi">${WI.weak}</span><b>苦手を解く</b><span class="ws">未解答と間違えた問題から20問</span></button>
+  <button class="wt ws1" data-a="wrong" ${wrong?'':'disabled'}><span class="wi r">${WI.wrong}</span><b>間違えた問題</b><span class="ws"><em class="num">${wrong}</em>問をもう一度</span></button>
+  <button class="wt ws1" data-a="practice"><span class="wi">${WI.pick}</span><b>科目を選んで演習</b><span class="ws">科目・中項目・問題数を選ぶ</span></button>
+  <button class="wt ws1" data-a="bm" ${bm?'':'disabled'}><span class="wi">${WI.bm}</span><b>ブックマーク</b><span class="ws"><em class="num">${bm}</em>問</span></button>
+  <div class="wt w2"><span class="wk">4択の科目別の正答率</span>
   <div class="bars">${SUBJ.map(s=>{const x=st[s];const p=x.n?pct(x.c,x.n):0;return `
     <div><div class="bar-h"><span>${esc(s)}</span><span class="num">${x.n?p+'%':'未着手'} ・ ${x.tried}/${x.total}問</span></div>
     <div class="bar" role="img" aria-label="${esc(s)} 正答率${p}%"><i style="width:${p}%"></i><span class="tick" style="left:50%"></span><span class="tick t70" style="left:70%"></span></div></div>`}).join('')}
   </div>
-  <div class="legend"><span><i></i>科目別の最低基準 50%</span><span><i class="t70"></i>総得点の基準・倫理の最低基準 70%</span></div>
-  <h2 class="sec">試験の概要（受検案内・2026年11月公表）</h2>
-  <div class="card"><dl class="facts">
+  <div class="legend"><span><i></i>科目別の最低基準 50%</span><span><i class="t70"></i>総得点の基準・倫理の最低基準 70%</span></div></div>
+  <div class="wt w2"><span class="wk">試験の概要（受検案内・2026年11月公表）</span><dl class="facts">
     <dt>試験日</dt><dd>2027年1月28日・29日・30日のうち任意の1日</dd>
     <dt>申込期間</dt><dd>2026年11月30日 10:00〜12月25日 23:59（先着順・1人1回限り）</dd>
     <dt>受検料</dt><dd>7,920円（税込）</dd>
@@ -662,11 +692,13 @@ function renderHome(){
     <dt>基準日</dt><dd>法令等は令和8年3月末日時点</dd>
     <dt>合格発表</dt><dd>2027年3月中旬めど</dd>
   </dl></div>
-  <p class="sync" id="syncline">進捗：${esc(syncState)}</p></div></div>`;
+  <p class="sync w2" id="syncline">進捗：${esc(syncState)}</p></div>`;
   $('#toStats').onclick=()=>go('stats');
   if(resumable) $('#resume').onclick=()=>resumeExam(cur);
-  view.querySelectorAll('.act').forEach(b=>b.onclick=()=>{
+  view.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
     const a=b.dataset.a;
+    if(a==='ox')return go('ox');
+    if(a==='oxgo'){const k=[UI.oxs,UI.oxo];UI.oxs='';UI.oxo='weak';go('ox');if(OXS){OXS=null;renderOX()}$('#oxgo').click();[UI.oxs,UI.oxo]=k;saveUI();return}
     if(a==='exam')return go('exam');
     if(a==='practice')return go('practice');
     if(a==='weak')return startPractice(pickWeak(BANK,20),'苦手を解く');
