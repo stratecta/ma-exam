@@ -401,6 +401,61 @@ mark{background:var(--green-soft);color:inherit;border-bottom:1.5px solid var(--
 .ca-b i{display:grid;place-items:center;font-style:normal;font-size:11.5px;font-weight:700;color:var(--on-accent);overflow:hidden;white-space:nowrap;transition:flex-grow .35s;min-width:0;flex-basis:0}
 .ca-o{margin-top:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;line-height:1.7}
 .ca-o strong{font-size:21px;display:block;width:fit-content;font-variant-numeric:tabular-nums}
+/* timeline spans */
+.sp{position:relative;padding-top:30px}
+.sp-v{position:absolute;inset:0;pointer-events:none}
+.sp-v i{position:absolute;top:18px;bottom:0;border-left:1.5px dashed var(--muted);opacity:.55}
+.sp-v b{position:absolute;top:0;font-size:11px;line-height:1.4;color:var(--muted);white-space:nowrap;transform:translateX(-50%)}
+.sp-v b.l{transform:none}.sp-v b.r{transform:translateX(-100%)}
+.sp-r{position:relative;padding:4px 0 8px;transition:opacity .35s}
+.sp-r>span{display:block;font-size:12.5px;font-weight:700;line-height:1.5;position:relative;width:fit-content;background:var(--wash);padding-right:4px}
+.sp-t{position:relative;height:26px}
+.sp-t i{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--navy);color:var(--on-accent);font-style:normal;font-size:11.5px;font-weight:700;display:grid;place-items:center;white-space:nowrap;overflow:hidden;clip-path:inset(0 0 0 0);transition:clip-path .8s ease}
+.sp-t i.g{background:var(--green)}.sp-t i.r{background:#c4574b;color:#fff}.sp-t i.y{background:var(--mark);color:var(--ink)}.sp-t i.o{background:var(--paper);color:var(--ink);border:1.5px dashed var(--muted)}
+.sp-r.off{opacity:.25}.sp-r.off i{clip-path:inset(0 100% 0 0)}
+.sp-o{position:absolute;top:30px;bottom:0;background:var(--mark);opacity:0;transition:opacity .5s;border-radius:6px}
+.sp-o.on{opacity:.4}
+/* stacked blocks */
+.sk{display:flex;gap:12px;align-items:flex-end;margin-bottom:12px}
+.sk>div{flex:1;min-width:0;text-align:center;font-size:12px;font-weight:700;line-height:1.4}
+.sk-c{display:flex;flex-direction:column;gap:3px;height:210px;margin-bottom:6px}
+.sk-c i{display:flex;flex-direction:column;justify-content:center;min-height:0;border-radius:8px;background:var(--navy);color:var(--on-accent);font-style:normal;font-size:12.5px;line-height:1.35;overflow:hidden;transition:opacity .4s,transform .5s}
+.sk-c i.g{background:var(--green)}.sk-c i.r{background:#c4574b;color:#fff}.sk-c i.y{background:var(--mark);color:var(--ink)}.sk-c i.o{background:var(--paper);color:var(--ink);border:1.5px solid var(--muted)}
+.sk-c i.off{opacity:0;transform:translateY(16px)}
+/* two lanes side by side */
+.ln{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-bottom:12px}
+.ln>b{text-align:center;font-size:13.5px}
+.ln>div{position:relative;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);text-align:center;padding:7px 6px;font-size:12.5px;font-weight:700;line-height:1.35;display:grid;place-items:center;min-height:44px;transition:opacity .35s,transform .45s,background .3s,border-color .3s}
+.ln>div.off{opacity:.2;transform:translateY(-8px)}
+.ln>div.on{background:var(--green-soft);border-color:var(--green)}
+.ln>div.key.on,.ln>div.key{border-color:var(--navy)}.ln>div.key.on{background:var(--navy);color:var(--on-accent)}
+/* funnel: fewer candidates, deeper information */
+.fu{margin-bottom:12px}
+.fu-h,.fu-r{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fu-h{font-size:11.5px;color:var(--muted);text-align:center;margin-bottom:4px}
+.fu-r{margin-bottom:5px;transition:opacity .35s}
+.fu-r div{display:flex}.fu-r div:first-child{justify-content:flex-end}
+.fu-r i{display:grid;place-items:center;height:32px;border-radius:7px;font-style:normal;font-size:12px;font-weight:700;white-space:nowrap;background:var(--navy);color:var(--on-accent);overflow:hidden;transition:width .7s ease}
+.fu-r div:last-child i{background:var(--green)}
+.fu-r.off{opacity:.2}.fu-r.off i{width:0!important}
+/* choose and see */
+.ak{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}
+.ak button{min-height:46px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-size:12.5px;font-weight:700;line-height:1.35;padding:6px 8px;cursor:pointer;transition:background .3s,border-color .3s}
+.ak button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--on-accent)}
+.ak-q{font-size:13px;font-weight:700;margin-bottom:8px}
+.ak-a em{font-style:normal;display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.ak-a b{display:block;font-size:17px;line-height:1.4;color:var(--green)}
+/* small drawings used by calculators */
+.mt{position:relative;height:30px;border-radius:8px;background:var(--line);margin:24px 0 10px}
+.mt>i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:var(--green);transition:width .3s}
+.mt>u{position:absolute;top:-4px;bottom:-4px;border-left:2px solid var(--ink)}
+.mt>span{position:absolute;top:-23px;font-size:11px;font-weight:700;transform:translateX(-50%);white-space:nowrap}
+.rt{display:grid;gap:5px}.rt div{border-radius:8px;padding:6px 10px;font-size:12.5px;line-height:1.45;background:var(--paper);border:1px solid var(--line);opacity:.45;transition:opacity .3s,background .3s}
+.rt div.on{opacity:1;background:var(--green-soft);border-color:var(--green);font-weight:700}
+.vb{display:flex;gap:6px;height:130px;align-items:flex-end}
+.vb div{flex:1;text-align:center;font-size:11px;font-weight:700;line-height:1.3;min-width:0}
+.vb i{display:block;border-radius:5px 5px 0 0;background:var(--green);margin-top:2px;transition:height .3s}.vb div:last-child i{background:var(--navy)}
+.vb-x{display:flex;gap:6px;border-top:1.5px solid var(--muted);font-size:11px;color:var(--muted);text-align:center}.vb-x span{flex:1}
 /* where am I in the deal */
 .hr{margin:10px 0 4px;font-family:var(--f-ui)}
 .hr>div{display:flex;gap:3px}
@@ -1444,6 +1499,101 @@ const FIGS={
   FL('掘り起こし','自治体・金融機関・商工団体・士業などが<strong>事業承継診断</strong>を行い、必要ならセンターへつなぐ。'),FL('相談','窓口や個別相談会で対応。進行中の案件の<strong>セカンドオピニオン</strong>にも使える。'),
   FL('支援','親族内は承継計画の策定。第三者・従業員承継は登録機関への紹介、センター内マッチング、<strong>後継者人材バンク</strong>。',{e:'全国47都道府県'})]}
 };
+
+/* added 2026-12-28: figures for topics that read better as a picture. Own drawings and own example numbers. */
+Object.assign(FIGS,{
+'n1-20':{k:'party',t:'仲介者は、逆を向いた2人の間に立つ',src:'GL p.98〜99',h:216,a:[['s',62,24,'譲り渡し側','',100],['b',278,24,'譲り受け側','buy',100],['m',170,190,'仲介者','mid',100]],vo:40,s:[
+  ['s','m','高く売る','s','譲り渡し側は、少しでも<strong>高い方</strong>がよい。'],['b','m','安く買う','s','譲り受け側は、少しでも<strong>安い方</strong>がよい。望みは構造的に反対を向く。'],
+  ['m','s','説明','d','だから契約時に、双方と契約することと、<strong>利益が対立しそうな事項</strong>を説明する。'],['m','b','開示','d','一方にだけ有利・不利な情報も、知ったら適時に<strong>開示</strong>する。価格やDDの結論は、仲介者が決めない。']]},
+'n2-24':{k:'bars',t:'約束の重さは、書類ごとに違う',src:'GL p.47〜49、SM p.68〜77・135。棒の長さは拘束力の強さのイメージ',max:100,rows:[['意向表明書',4,'なし'],['基本合意書',38,'独占交渉・秘密保持など一部だけ'],['最終契約書',100,'全体に生じる',1]],note:'基本合意の<strong>譲渡額はまだ仮の数字</strong>。DDの結果で動く。'},
+'n2-25':{k:'fun',t:'候補は減り、見せる情報は深くなる',src:'GL p.44、SM p.52〜66',h:['◀ 候補の数','見せる情報の深さ ▶'],r:[
+  [100,'数十社',38,'社名なし','<b>ロングリスト</b>。会社を特定できないノンネーム・シートだけを見せる。'],
+  [58,'数社程度',54,'まだ社名なし','<b>ショートリスト</b>。関心を示した先から、合理的な基準で絞る。'],
+  [46,'同意した先',74,'社名・企業概要書','<b>ネームクリア</b>。先ごとに譲り渡し側の同意を取り、秘密保持契約を結んでから社名を明かす。'],
+  [34,'面談先',88,'経営者の考え','<b>トップ面談</b>。初回は金額の交渉をせず、相互理解の場にする。'],
+  [22,'1社',100,'内部資料すべて','<b>基本合意からDDへ</b>。見せた情報は取り消せないので、順番を飛ばさない。']]},
+'n2-38':{k:'flow',t:'DDでリスクが見つかったら：7つの打ち手',src:'SM p.139〜141',ms:3200,s:[
+  FL('受け入れる','軽いものは、内容を理解したうえでそのまま引き受ける。',{x:'例：影響の小さい書類の不備'}),FL('価格を調整する','金額を見積もれるものは<strong>譲渡額に反映</strong>する。',{x:'例：含み損、簿外債務'}),
+  FL('スキームを変える','引き継ぎたくない債務があれば、<strong>株式譲渡から事業譲渡へ</strong>。',{x:'例：全体像がつかめない簿外債務'}),FL('実行までに解消させる','<strong>クロージングの前提条件</strong>にする。',{x:'例：取引先の承諾の取得'}),
+  FL('起きたら負担させる','<strong>表明保証・補償</strong>。代金の一部を第三者に預けるエスクローも使う。',{x:'例：起きるか分からない請求'}),FL('保険を使う','表明保証保険。<strong>クロージング前に知っていた違反</strong>は対象外。'),
+  FL('やめる','許容も治癒もできないなら、買収を断念する。',{x:'例：反社会的勢力との関係'})]},
+'n2-46':[{k:'ask',t:'何を優先するかで、手法が決まる',src:'SM p.31〜33、参考資料1',q:'いちばん優先したいことを選ぶ',a:'まず検討する手法',o:[
+  ['早く、簡単に','株式譲渡','株主が変わるだけ。契約や許認可は原則そのまま。簿外債務も付いてくる。'],['一部だけ譲りたい','事業譲渡','引き継ぐ物を選べる。契約・従業員・許認可は個別の手続が要る。'],
+  ['契約ごと切り出したい','会社分割','包括承継なので契約を1件ずつ移さなくてよい。債権者保護と労働者保護の手続が要る。'],['会社に資金を入れたい','第三者割当の引受け','対価がオーナーではなく<strong>会社に入る</strong>。'],
+  ['1つの会社になりたい','合併','結び付きがいちばん強い。実務は吸収合併が多い。'],['現金を使わず子会社に','株式交換など','自社の株式を対価にできる。']]},
+  {k:'party',t:'同じ「株を持つ」でも、お金の行き先が違う',src:'SM p.31〜32',tabs:[
+  {n:'株式譲渡',a:[['o',60,30,'オーナー'],['a',60,150,'会社'],['b',282,30,'買い手','buy']],l:[['o','a','保有',0,1],['b','a','保有',1,9]],s:[['o','b','今ある株','s','オーナーが<strong>すでにある株</strong>を渡す。'],['b','o','代金','m','代金は<strong>オーナー</strong>へ。会社の現金は増えない。']]},
+  {n:'第三者割当増資',a:[['o',60,30,'オーナー'],['a',60,150,'会社'],['b',282,150,'買い手','buy']],l:[['o','a','持株は残る',0,9]],s:[['b','a','払込金','m','お金は<strong>会社</strong>へ。設備投資や借入れの返済に使える。'],['a','b','新しい株','s','会社が<strong>新しい株</strong>を発行する。オーナーの株は減らないが、<strong>持株比率は下がる</strong>。']]}]}],
+'n3-2':{k:'stack',t:'事業価値・企業価値・株主価値を積み木で',src:'SM p.47〜48の関係を図にしたもの。金額は練習用の例（百万円）',c:[
+  ['会社が持つ価値',[['非事業用資産',90,'y',1],['事業価値',360,'',0]]],['だれの取り分か',[['有利子負債',150,'r',2],['株主価値',300,'g',3]]]],s:[
+  '<b>事業価値</b>：本業が生み出す価値。','<b>企業価値</b>：遊休地や余った預金など、本業に使わない資産を足す。360＋90＝450。','そこから、まず<b>有利子負債</b>を貸し手の取り分として引く。','残りが<b>株主価値</b>。450−150＝300。株式譲渡で売り買いするのはここ。']},
+'n3-4':{k:'span',t:'3つの方法を重ねると、交渉の幅が見える',src:'考え方はSM p.42〜43。金額は練習用の例（万円）',min:6500,max:16500,m:[[8000,'8,000'],[12000,'1.2億'],[16000,'1.6億']],ov:[10000,11200],r:[
+  ['コスト：時価純資産法',7800,11200,'7,800〜1.12億'],['マーケット：マルチプル法',9200,13500,'9,200〜1.35億','g'],['インカム：DCF法',10000,16000,'1億〜1.6億','y']],s:[
+  '今ある資産から見る。将来の稼ぐ力は入らない。','似た会社の倍率から見る。比べる会社の選び方で動く。','将来のお金から見る。前提しだいで<strong>幅がいちばん広い</strong>。','<b>重なる1億〜1億1,200万円</b>が話し合いの出発点。1つの答えではなく、幅で示す。']},
+'n5-27':{k:'party',t:'なぜ情報を共有するのか：被害の起き方',src:'「不適切な譲り受け側に係る情報共有の仕組み」1',a:[['b',62,30,'譲り受け側','buy',100],['a',62,170,'買われた会社','',100],['o',278,30,'前の経営者','',100],['g',278,170,'金融機関','mid',100]],vo:58,l:[['o','g','保証が残ったまま',0,3]],s:[
+  ['b','a','買収','s','会社を買う。前の経営者の<strong>保証は外れていない</strong>。'],['a','b','現預金','m','会社の現預金などを回収する。会社の<strong>資金繰りが悪くなる</strong>。'],
+  ['a','g','返済停止','d','返済が止まり、倒産に至る。'],['g','o','保証の請求','d','会社を手放したはずの<strong>前の経営者</strong>が請求を受ける。だから、保証の解除と相手の調査が欠かせない。']]},
+'n6-5':{k:'calc',c:'sme',t:'触って覚える：中小企業に当たるか',src:'中小企業基本法2条（政令の特例は除く）'},
+'n6-7':[{k:'ask',t:'承継の4つの悩みと、円滑化法の答え',src:'経営承継円滑化法、会社法の特例',q:'会社の悩みを選ぶ',a:'使える支援',o:[
+  ['税金が重い','事業承継税制','知事の認定を受けて、贈与税・相続税の納税を猶予。'],['買い取る資金がない','金融支援','信用保証の別枠と、日本公庫の融資の特例。M&Aの資金にも使える。'],
+  ['株が相続人に散らばる','民法の特例','自社株を遺留分の計算から外す（除外合意）か、価額を固定する（固定合意）。'],['連絡不能の株主がいる','会社法の特例','株式の買取りなどに要る期間を、5年から<strong>1年</strong>に短縮。']]},
+  {k:'flow',t:'民法の特例は、3つの関門を順に通る',s:[FL('全員の合意','後継者と<strong>推定相続人の全員</strong>が書面で合意する。1人でも欠けると進まない。'),FL('経済産業大臣の確認','後継者が申請する。'),FL('家庭裁判所の許可','ここで初めて効力が生じる。')]}],
+'n6-9':{k:'flow',t:'補助金は「決定の前」に動くと対象外',src:'事業承継・M&A補助金の公募要領（16次）',s:[
+  FL('申請','計画と見積りをそろえて申請する。まだ<strong>契約も支払もしない</strong>。'),FL('交付決定','ここが分かれ目。<strong>決定より前の契約・支払は対象外</strong>。'),
+  FL('契約・実施・支払','仲介・FAは<strong>登録支援機関</strong>を選ぶ。費用はいったん自分で立て替える。'),FL('実績報告','契約書や振込の記録など、証拠をそろえて報告する。'),FL('確定・入金','検査のあとに入金される。<strong>後払い</strong>なので、それまでの資金を用意しておく。')]},
+'n6-10':[{k:'ask',t:'どこに相談する？',q:'困りごとを選ぶ',a:'相談先',o:[
+  ['後継ぎがいない','事業承継・引継ぎ支援センター','47都道府県にある無料の窓口。相手探しと後継者人材バンク。'],['売上を伸ばしたい','よろず支援拠点','経営のことなら何でも。課題を整理して、合う機関へつなぐ。'],
+  ['借入れが重い','中小企業活性化協議会','金融機関との調整、収益力の改善、再生型のM&A。'],['今の仲介者の助言が不安','事業承継・引継ぎ支援センター','進んでいる案件の<strong>セカンド・オピニオン</strong>にも使える。']]},
+  {k:'party',t:'第二会社方式：良い事業だけを逃がす',src:'参考資料1 p.2〜3',h:210,a:[['o',62,30,'元の会社','',100],['n',278,30,'第二会社','new',100],['g',62,170,'金融機関','mid',100],['p',278,170,'スポンサー','buy',100]],vo:60,s:[
+  ['g','o','同意','d','最初に<strong>金融機関など債権者の同意</strong>を得る。'],['p','n','出資','m','支援する会社が、新しい会社に資金を入れる。'],['o','n','良い事業','s','事業譲渡や会社分割で、続けられる事業だけを移す。'],['n','o','対価','m','<strong>適正な対価</strong>を払う。安すぎると債権者を害する。'],['o','g','返済','m','対価を返済にあて、残った会社は特別清算などで整理する。']]}],
+'n6-13':{k:'party',t:'秘密を守る義務は、だれが負うか',tabs:[
+  {n:'双方が押印',h:110,a:[['s',60,55,'渡す側'],['b',280,55,'受け取る側','buy']],s:[['b','s','守る約束','d','受け取る側が約束する。'],['s','b','守る約束','d','渡す側も約束する。<strong>義務は両方</strong>。本格的な開示に向く。']]},
+  {n:'差し入れ',h:110,a:[['s',60,55,'渡す側'],['b',280,55,'受け取る側','buy']],s:[['b','s','差入書','d','<strong>受け取る側だけ</strong>が押印して差し入れる。'],['s','b','情報','s','早く開示に進める。候補が多い最初の打診に向く。']]},
+  {n:'破談になったら',h:130,a:[['s',60,65,'渡す側'],['b',280,65,'受け取る側','buy']],s:[['s','b','返還の請求','d','渡した資料の返還・消去を求める。'],['b','s','資料','s','資料を返す。データは消す。'],['b','s','破棄証明書','d','証明書を受け取り、<strong>開示記録と照合</strong>するところまでやる。']]}]},
+'n6-14':{k:'lanes',t:'相対と入札を並べて進める',h:['相対取引','入札方式'],r:[
+  ['意向表明<br>1社ずつ話す','一次入札<br>同じ期日に提出','入札では<b>プロセスレター</b>で日程と書類をそろえる。'],['基本合意<br>独占交渉権','数社に絞る','<b>最初の分かれ道</b>。相対はここで1社に決める。入札は基本合意を結ばないこともある。',0],
+  ['DD<br>1社だけ','DD<br>複数社が並行','入札では、売り手が<b>何社ものDDを同時に</b>受けることになる。'],['条件を詰める','二次入札<br>1社に決定','入札はDDの<b>あと</b>に1社を決める。',1],['最終契約','最終契約','着地は同じ。違うのは「いつ1社に絞るか」。']]},
+'n6-16':{k:'party',t:'当日は、着金を見てから渡す',q:1,a:[['s',42,24,'売り手','',74],['b',128,24,'買い手','buy',74],['l',213,24,'司法書士','mid',74],['h',298,24,'法務局','',74]],s:[
+  ['s','l','書類','d','必要な書類がそろっているか、最初に確認する。'],['s','b','条件','d','前提条件が全部満たされたかを確かめる。欠けていたら進まない。'],['b','s','送金','m','買い手が代金を送る。'],
+  ['s','b','着金','d','<strong>着金を確認</strong>する。ここまでは何も渡さない。'],['s','b','実印等','s','株券・実印・鍵などを渡す。'],['l','h','登記','s','最後に役員変更などの登記を申請する。']]},
+'n6-17':{k:'span',t:'PMIは、成立の前から始まっている',src:'中小PMIガイドライン。横幅はおおよその長さ',min:-5,max:18,m:[[0,'成立日'],[3.3,'100日','l'],[12,'約1年']],r:[
+  ['プレPMI',-5,0,'準備'],['集中実施期',0,12,'最初の1年','g'],['　うち最初の100日',0,3.3,'100日','r'],['ポストPMI',12,18,'続ける','y']],s:[
+  'DDで見えた課題を整理し、統合の方針・体制と、初日の説明を準備する。','経営方針の説明、面談、実態の把握。大事なことはこの1年に集中する。','特に<strong>最初の100日</strong>。小さくても目に見える改善で信頼をつくる。','シナジーの取組を続け、計画を見直す。']},
+'n6-18':{k:'fall',t:'売上が、5つの利益に変わるまで',src:'金額は練習用の例（百万円）',max:900,r:[['売上高',900],['売上原価',-560],['売上総利益',null],['販管費',-250],['営業利益',null],['営業外の損益',-10],['経常利益',null],['特別損失',-30],['税引前利益',null],['法人税等',-16],['当期純利益',null]],c:'M&Aで重く見るのは<strong>営業利益</strong>。減価償却費を足すとEBITDAになる。特別損失のような一度きりの項目は、正常収益力を見るときに外す。'},
+'n6-19':{k:'calc',c:'ccc',t:'触って覚える：資金を立て替える日数（CCC）',src:'最初の数値は下の例と同じ'},
+'n6-21':{k:'stack',t:'のれんは「差額」、PPAで中身を分ける',src:'企業結合に関する会計基準の考え方。金額は練習用の例（百万円）',c:[
+  ['払った対価',[['対価',520,'',0]]],['時価で受け入れ',[['のれん',200,'r',1],['時価純資産',320,'o',1]]],['PPAのあと',[['のれん',85,'r',2],['無形資産',115,'y',2],['時価純資産',320,'o',2]]]],s:[
+  '買い手が520を払った。','受け入れた資産・負債を<strong>時価</strong>で置くと320。差額の200が<b>のれん</b>。','顧客との関係や商標などの<b>無形資産</b>を115と見積もって分ける。のれんは<strong>200から85に縮む</strong>。期限は取得日から1年以内。']},
+'n6-22':[{k:'party',t:'LBO：買う会社の稼ぎで返す',h:236,a:[['k',62,28,'買い手','buy',90],['g',278,28,'銀行','mid',90],['s',170,120,'受け皿会社','new',104],['o',62,212,'売り手','',90],['t',278,212,'対象会社','',90]],vo:32,l:[['s','t','子会社→合併',3,9]],s:[
+  ['k','s','出資','m','買い手は、少ない自己資金で受け皿会社（SPC）をつくる。'],['g','s','融資','m','銀行が貸す。見ているのは<strong>対象会社の資産と将来の資金</strong>。'],['s','o','代金','m','集めたお金で代金を払う。'],['o','s','株式','s','対象会社の株式を受け取り、その後に合併する。'],['t','g','返済','m','<strong>対象会社の稼ぎ</strong>で返していく。業績が落ちると一気に苦しくなる。']]},
+  {k:'calc',c:'lbo',t:'触って覚える：てこの力と怖さ',src:'最初の数値は下の例と同じ（買収額10億円）。税金は考えない'}],
+'n6-23':[{k:'span',t:'値段は、いつ決まるか',tabs:[
+  {n:'価格調整方式',min:0,max:10,m:[[1,'基準日'],[4.5,'契約'],[8,'引渡し']],r:[['仮の値段',4.5,8,'仮の値段','o'],['精算',8,10,'精算','g']],s:['契約では計算の方法と、仮の値段を決める。','<b>引渡しの後</b>に、実際の現預金・負債・運転資本で精算する。実態に合うが、計算でもめやすい。']},
+  {n:'固定価格方式',min:0,max:10,m:[[1,'基準日'],[4.5,'契約'],[8,'引渡し']],r:[['固定した値段',1,8,'基準日の数字で固定'],['見張る期間',1,8,'資金の流出を禁止','r']],s:['<b>過去の基準日</b>の数字で値段を決める。あとの精算はない。','その代わり、引渡しまでに役員賞与や身内への貸付で<strong>お金が抜ける</strong>と困る。禁止し、違反分は返してもらう。']}]},
+  {k:'fall',t:'事業の値段から、株式の対価へ',src:'数値は下の例と同じ',max:600,r:[['事業価値',500],['現預金',70],['借入金',-150],['リース債務',-20],['株式の対価',null]],c:'現預金は足し、有利子負債は引く。<strong>何を負債に数えるか</strong>は契約で決める。'}],
+'n6-25':{k:'bars',t:'大法人の100%子会社になると、こう変わる',src:'法人税法。資本金5億円以上の大法人の完全子会社になった場合',tabs:[
+  {n:'軽減税率',max:25,rows:[['中小法人のまま（所得800万円以下）',15,'15%'],['大法人の100%子会社',23.2,'23.2%',1]],note:'軽減税率が使えず、所得の全部に<strong>23.2%</strong>。'},
+  {n:'欠損金の控除',max:100,rows:[['中小法人のまま',100,'所得の100%まで'],['大法人の100%子会社',50,'所得の50%まで',1]],note:'過去の赤字があっても、所得の<strong>半分には課税</strong>される。'},
+  {n:'下の例の税額',max:250,rows:[['中小法人のまま',0,'0円'],['大法人の100%子会社',232,'232万円',1]],note:'所得2,000万円、繰越欠損金4,000万円の場合。控除は1,000万円まで。残り1,000万円×23.2%。'}]},
+'n6-28':{k:'bars',t:'税務署は、何年さかのぼれるか',src:'国税通則法70条',max:10,rows:[['原則',5,'5年'],['偽りその他不正があるとき',7,'7年'],['欠損金に関するもの',10,'10年',1]],note:'税務の補償の期間は、一般の補償（1〜2年）より長くして、<strong>この年数に合わせる</strong>ことが多い。'},
+'n6-29':[{k:'fall',t:'1億円で売って、手元に残るのはいくらか',src:'数値は下の例と同じ（取得費が不明な場合・百万円）',max:100,r:[['売却額',100],['手数料',-5],['税金',-18.3],['手取り',null]],c:'税金 ＝（1億 − 概算取得費500万 − 手数料500万）× 20.315%。<strong>概算取得費は税金の計算だけに使い</strong>、手取りからは引かない。'},
+  {k:'calc',c:'tai',t:'触って覚える：退職金の税が軽い理由',src:'所得税法30条（退職所得）'}],
+'n6-33':{k:'calc',c:'kab',t:'触って覚える：持株比率でできること',src:'会社法309条、179条'},
+'n6-36':[{k:'party',t:'5つの再編：だれが残り、だれの子になるか',src:'会社法2条',tabs:[
+  {n:'吸収合併',h:180,a:[['a',70,30,'A社（存続）','buy',110],['b',270,30,'B社（消滅）','',110],['k',270,150,'B社の株主','',110]],l:[['k','b','保有',0,1]],s:[['b','a','丸ごと','s','B社の権利義務がすべてA社へ移り、<strong>B社は消える</strong>。'],['a','k','対価','m','B社の株主は、A社の株式や金銭を受け取る。']]},
+  {n:'新設合併',h:180,a:[['a',70,30,'A社（消滅）','',110],['b',270,30,'B社（消滅）','',110],['c',170,150,'新しいC社','new',110]],s:[['a','c','丸ごと','s','A社もB社も消える。'],['b','c','丸ごと','s','両方を<strong>新しいC社</strong>が引き継ぐ。許認可の取り直しなどが重く、実務では少ない。']]},
+  {n:'株式交換',h:180,a:[['k',66,30,'B社の株主','',100],['a',274,30,'今あるA社','buy',100],['b',274,150,'B社','',100]],l:[['a','b','100%',1,9]],s:[['k','a','B社の株','s','B社の株主が、<strong>全部の株</strong>をA社へ渡す。'],['a','k','対価','m','A社の株式などを渡す。金銭だけでもよい。<strong>今ある会社</strong>が100%親会社になる。']]},
+  {n:'株式移転',h:180,a:[['k',66,30,'A社の株主','',100],['h',274,30,'新しい親会社','new',100],['a',274,150,'A社','',100]],l:[['h','a','100%',1,9]],s:[['k','h','A社の株','s','A社の株主が、全部の株を<strong>新しい会社</strong>へ渡す。'],['h','k','株式','s','新会社の株式などを受け取る。金銭は不可。持株会社をつくるときに使う。']]},
+  {n:'株式交付',h:180,a:[['k',66,30,'B社の株主','',100],['a',274,30,'今あるA社','buy',100],['b',274,150,'B社','',100]],l:[['a','b','50%超',1,9]],s:[['k','a','B社の株','s','応じる株主だけが渡す。<strong>全部でなくてよい</strong>。'],['a','k','株式','s','対価には<strong>A社の株式を必ず含む</strong>。金銭を足してもよい。']]}]},
+  {k:'span',t:'効力発生日から逆算する（吸収型）',src:'会社法の吸収合併などの手続。横幅はおおよその長さ',min:-42,max:18,m:[[-20,'20日前'],[0,'効力発生日']],r:[
+  ['債権者の異議',-38,-2,'1か月以上','r'],['株主への通知・公告',-42,-20,'20日前までに','y'],['反対株主の買取請求',-20,-1,'前日まで'],['登記',0,14,'2週間以内','g']],s:[
+  '官報公告と個別の催告。<strong>1か月以上</strong>必要なので、いちばん先に動く。','反対株主が判断できるように、<strong>20日前まで</strong>に知らせる。','反対した株主は、20日前から前日までに買取りを請求できる。','効力が生じたら<strong>2週間以内</strong>に登記する。']}],
+'n6-37':{k:'calc',c:'rod',t:'触って覚える：分割で移る人、残る人',src:'労働契約承継法'},
+'n6-38':{k:'party',t:'第三者が関わる2つの場面',tabs:[
+  {n:'保証は金融機関との契約',h:200,a:[['g',170,28,'金融機関','mid',100],['s',62,170,'前の経営者','',100],['b',278,170,'買い手','buy',100]],vo:58,s:[['s','g','保証契約','d','保証契約の相手は、会社でも買い手でもなく<strong>金融機関</strong>。'],['b','s','引き受ける','s','買い手が「外す」と約束しても、<strong>2人の合意だけでは外れない</strong>。'],['b','g','相談','d','だから金融機関に、早めに相談する。'],['g','s','解除に同意','m','<strong>金融機関が同意</strong>して、初めて保証が外れる。']]},
+  {n:'安すぎる譲渡は取り消される',h:200,a:[['c',62,28,'債権者','mid',100],['d',62,170,'債務超過の会社','',112],['r',285,170,'譲受先','buy']],l:[['c','d','貸付金',0,9]],s:[['d','r','事業','s','返しきれない借金のある会社が、良い事業を渡す。'],['r','d','安すぎる代金','m','代金が不当に安いと、債権者へ返す元手が減る。'],['c','r','取消しの請求','d','債権者は、<strong>裁判所に取消しを請求</strong>できる（詐害行為取消し）。適正な対価と説明が大切。']]}]}
+});
+FIGS['n3-5']=[FIGS['n3-5'],{k:'calc',c:'dcf',t:'触って覚える：将来のお金を今の価値に',src:'計算の考え方はSM p.47〜48。金額は練習用の例'}];
 const mvEl=(c,h='')=>{const e=document.createElement('div');e.className=c;e.innerHTML=h;return e};
 const mvCaps=a=>`<div class="cp">${a.map(x=>`<div>${x}</div>`).join('')}</div>`;
 const mvOn=(box,i)=>[...box.children].forEach((e,j)=>e.classList.toggle('on',j===i));
@@ -1454,7 +1604,7 @@ const MVK={ // each returns {n: number of steps, ms, go(i,animate)}
     let start=0; if(f.now){const d=new Date(),t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');f.now.forEach((x,i)=>{if(t>=x)start=i})}
     return {n:f.s.length,ms:f.ms||3200,start,still:!!f.now,go(i){bt.forEach((x,j)=>{x.className=j===i?'on':j<i?'dn':''});fill.style.width=`calc((100% - 26px)*${bt.length>1?i/(bt.length-1):0})`;mvOn(cards,i)}} },
   party(b,f){
-    const W=340,A={}, H=f.q?76+f.s.length*36:Math.max(...f.a.map(a=>a[2]))+26, bh=40; f.a.forEach(a=>A[a[0]]={x:a[1],y:a[2],w:a[5]||88});
+    const W=340,A={}, H=f.h?f.h:f.q?76+f.s.length*36:Math.max(...f.a.map(a=>a[2]))+26, bh=40; f.a.forEach(a=>A[a[0]]={x:a[1],y:a[2],w:a[5]||88});
     const edge=(p,q)=>{const dx=q.x-p.x,dy=q.y-p.y,k=Math.min(dx?(p.w/2+5)/Math.abs(dx):9,dy?(bh/2+5)/Math.abs(dy):9);return [p.x+dx*k,p.y+dy*k]};
     const cnt={}, tot={}; f.s.forEach(s=>{const k=[s[0],s[1]].sort().join();tot[k]=(tot[k]||0)+1});
     const geo=f.s.map((s,j)=>{ if(f.q){const y=74+j*36,x=A[s[0]].x,z=A[s[1]].x,g=Math.sign(z-x)*4;return {a:[x+g,y],z:[z-g,y],m:[(x+z)/2,y]}} // sequence layout: time runs downwards
@@ -1489,6 +1639,28 @@ const MVK={ // each returns {n: number of steps, ms, go(i,animate)}
   pyr(b,f){
     b.innerHTML=`<div class="py">${f.s.map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('')}</div>`; const it=[...b.querySelector('.py').children];
     return {n:3,ms:900,rest:2,go(i){it.forEach((e,j)=>e.classList.toggle('off',2-j>i))}} },
+  span(b,f){ // bars on a time (or price) axis, one after another
+    const X=v=>(v-f.min)/(f.max-f.min)*100;
+    b.innerHTML=`<div class="sp"><div class="sp-v">${(f.m||[]).map(([v,l,c])=>`<i style="left:${X(v)}%"></i><b class="${c||''}" style="left:${X(v)}%">${l}</b>`).join('')}</div>${f.ov?`<div class="sp-o" style="left:${X(f.ov[0])}%;width:${X(f.ov[1])-X(f.ov[0])}%"></div>`:''}${f.r.map(r=>`<div class="sp-r"><span>${r[0]}</span><div class="sp-t"><i class="${r[4]||''}" style="left:${X(r[1])}%;width:${X(r[2])-X(r[1])}%">${r[3]}</i></div></div>`).join('')}</div>${mvCaps(f.s)}`;
+    const rs=[...b.querySelectorAll('.sp-r')], cp=b.querySelector('.cp'), ov=b.querySelector('.sp-o');
+    return {n:f.s.length,ms:2800,go(i){rs.forEach((r,j)=>r.classList.toggle('off',j>i));if(ov)ov.classList.toggle('on',i>=rs.length);mvOn(cp,i)}} },
+  stack(b,f){ // columns of blocks; heights follow the amounts
+    const mx=Math.max(...f.c.map(c=>c[1].reduce((t,x)=>t+x[1],0)));
+    b.innerHTML=`<div class="sk">${f.c.map(c=>`<div><div class="sk-c" style="justify-content:flex-end">${c[1].map(x=>`<i class="${x[2]||''}" data-s="${x[3]}" style="flex:0 1 ${x[1]/mx*100}%"><span>${x[0]}</span><b>${x[1]}</b></i>`).join('')}</div>${c[0]}</div>`).join('')}</div>${mvCaps(f.s)}`;
+    const it=[...b.querySelectorAll('.sk-c i')], cp=b.querySelector('.cp');
+    return {n:f.s.length,ms:3000,go(i){it.forEach(e=>e.classList.toggle('off',+e.dataset.s>i));mvOn(cp,i)}} },
+  lanes(b,f){
+    b.innerHTML=`<div class="ln">${f.h.map(x=>`<b>${x}</b>`).join('')}${f.r.map(r=>r.slice(0,2).map((x,j)=>`<div class="${r[3]===j?'key':''}">${x}</div>`).join('')).join('')}</div>${mvCaps(f.r.map(r=>r[2]))}`;
+    const it=[...b.querySelectorAll('.ln>div')], cp=b.querySelector('.cp');
+    return {n:f.r.length,ms:3000,go(i){it.forEach((e,j)=>{const k=j>>1;e.classList.toggle('off',k>i);e.classList.toggle('on',k===i)});mvOn(cp,i)}} },
+  fun(b,f){
+    b.innerHTML=`<div class="fu"><div class="fu-h"><span>${f.h[0]}</span><span>${f.h[1]}</span></div>${f.r.map(r=>`<div class="fu-r"><div><i style="width:${r[0]}%">${r[1]}</i></div><div><i style="width:${r[2]}%">${r[3]}</i></div></div>`).join('')}</div>${mvCaps(f.r.map(r=>r[4]))}`;
+    const rs=[...b.querySelectorAll('.fu-r')], cp=b.querySelector('.cp');
+    return {n:rs.length,ms:3000,go(i){rs.forEach((r,j)=>r.classList.toggle('off',j>i));mvOn(cp,i)}} },
+  ask(b,f,ui){ // pick a situation, see the answer; playing walks through all of them
+    b.innerHTML=`<div class="ak-q">${f.q}</div><div class="ak">${f.o.map(o=>`<button type="button">${o[0]}</button>`).join('')}</div>${mvCaps(f.o.map(o=>`<div class="ak-a"><em>${f.a}</em><b>${o[1]}</b>${o[2]}</div>`))}`;
+    const bt=[...b.querySelectorAll('.ak button')], cp=b.querySelector('.cp'); bt.forEach((x,i)=>x.onclick=()=>ui.jump(i));
+    return {n:f.o.length,ms:3000,go(i){bt.forEach((x,j)=>x.setAttribute('aria-pressed',j===i));mvOn(cp,i)}} },
   calc(b,f){ MVC[f.c](b); return {n:0} }
 };
 const mvYen=v=>{v=Math.round(v);const o=Math.floor(v/10000),m=v%10000;return (o?o+'億':'')+(m?m.toLocaleString()+'万':(o?'':'0'))+'円'}; // v in 万円
@@ -1501,6 +1673,28 @@ function mvIn(b,inputs,groups,draw){ // sliders and choice buttons
 }
 const mvSeq=(a,z,s)=>Array.from({length:Math.round((z-a)/s)+1},(_,i)=>+(a+i*s).toFixed(2));
 const MVC={
+  ccc(b){ mvIn(b,[{k:'s',l:'在庫として持つ日数',v:mvSeq(0,90,5),d:6,f:v=>v+'日'},{k:'r',l:'売ってから回収するまで',v:mvSeq(0,90,5),d:9,f:v=>v+'日'},{k:'p',l:'仕入れてから支払うまで',v:mvSeq(0,90,5),d:7,f:v=>v+'日'}],[],
+      (S,o)=>{ const t=S.s+S.r,c=t-S.p,m=Math.max(t,S.p,1),bar=(a,w,cl,x)=>`<i class="${cl}" style="left:${a/m*100}%;width:${w/m*100}%">${w/m>.2?x:''}</i>`;
+        o.innerHTML=`<div class="sp-r"><span>仕入れ → 販売 → 回収</span><div class="sp-t">${bar(0,S.s,'','在庫 '+S.s)}${bar(S.s,S.r,'g','売掛 '+S.r)}</div></div><div class="sp-r"><span>${c>=0?'支払いを待ってもらう日数と、立て替える日数':'支払いを待ってもらう日数'}</span><div class="sp-t">${bar(0,S.p,'o','買掛 '+S.p)}${c>0?bar(S.p,c,'r','立替 '+c):''}</div></div><div class="ca-o">${S.s} ＋ ${S.r} − ${S.p}<strong>CCC ${c}日</strong>${c>0?'この日数分は、自分の資金で立て替える。在庫と回収を短く、支払いを長くするほど縮む':c?'支払いより先に回収できる。立替えの資金がいらない':'回収と支払いが同じ日。立替えはない'}</div>`}) },
+  lbo(b){ mvIn(b,[{k:'d',l:'10億円のうち借入れ',v:mvSeq(0,80000,5000),d:15,f:mvYen},{k:'p',l:'1年の利益（利息を払う前）',v:mvSeq(0,20000,1000),d:10,f:mvYen},{k:'r',l:'借入れの金利',v:mvSeq(0,6,.5),d:0,f:v=>v+'%'}],[],
+      (S,o)=>{ const e=100000-S.d,i=S.d*S.r/100,x=(S.p-i)/e*100,y=S.p/1000,w=v=>Math.min(Math.abs(v),100);
+        o.innerHTML=`<div class="ca-b"><i style="flex-grow:${e};background:#1f6b47;color:#fff">自己資金</i><i style="flex-grow:${S.d};background:#c4574b;color:#fff">${S.d>14000?'借入れ':''}</i></div><div class="br-r" style="margin-top:12px"><div class="br-l"><span>全額を自己資金で買う</span><b>${y.toFixed(1)}%</b></div><div class="br-t"><i style="width:${w(y)}%"></i></div></div><div class="br-r hi"><div class="br-l"><span>借入れを使う</span><b>${x.toFixed(1)}%</b></div><div class="br-t"><i style="width:${w(x)}%${x<0?';background:#c4574b':''}"></i></div></div><div class="ca-o">（利益 ${mvYen(S.p)} − 利息 ${mvYen(i)}）÷ 自己資金 ${mvYen(e)}<strong>利回り ${x.toFixed(1)}%</strong>${x<0?'利益で利息をまかなえず、自己資金が減っていく':x>y+.05?'てこが効いて、自己資金だけの場合より高い':x<y-.05?'利息が重く、自己資金だけの場合より低い':'自己資金だけの場合と同じ'}</div>`}) },
+  dcf(b){ mvIn(b,[{k:'r',l:'割引率',v:mvSeq(4,15,.5),d:8,f:v=>v+'%'},{k:'g',l:'6年目からの成長率',v:mvSeq(0,2,.5),d:0,f:v=>v+'%'}],[],
+      (S,o)=>{ const c=2000,r=S.r/100,g=S.g/100,pv=[1,2,3,4,5].map(n=>c/(1+r)**n),tv=c*(1+g)/(r-g)/(1+r)**5,su=pv.reduce((a,x)=>a+x,0),t=su+tv;
+        o.innerHTML=`<div class="vb">${pv.map(x=>`<div>${Math.round(x).toLocaleString()}<i style="height:${x/c*90}px"></i></div>`).join('')}</div><div class="vb-x">${[1,2,3,4,5].map(n=>`<span>${n}年後</span>`).join('')}</div><div class="ca-b" style="margin-top:12px"><i style="flex-grow:${su};background:#1f6b47;color:#fff">5年分</i><i style="flex-grow:${tv};background:#1f3864;color:#fff">継続価値 ${Math.round(tv/t*100)}%</i></div><div class="ca-o">毎年2,000万円のお金も、遠い年ほど今の価値は小さい。<br>5年分 ${mvYen(su)} ＋ 継続価値 ${mvYen(tv)}<strong>事業価値 ${mvYen(t)}</strong>割引率を1%動かすだけで大きく変わる。前提の確認が大切</div>`}) },
+  kab(b){ mvIn(b,[{k:'v',l:'持っている議決権',v:mvSeq(1,100,1),d:50,f:v=>v+'%'}],[],
+      (S,o)=>{ const v=S.v,T=[[v*3>100,'3分の1超','特別決議を単独で止められる'],[v>50,'過半数','普通決議を単独で通せる（取締役の選任・解任など）'],[v*3>=200,'3分の2以上','特別決議を単独で通せる（定款変更、事業譲渡、組織再編など）'],[v>=90,'90%以上','ほかの株主に株式の売渡しを請求できる']];
+        o.innerHTML=`<div class="mt"><i style="width:${v}%"></i>${[[33.33,'1/3'],[50,'1/2'],[66.67,'2/3'],[90,'90%']].map(([x,l])=>`<u style="left:${x}%"></u><span style="left:${x}%">${l}</span>`).join('')}</div><div class="rt">${T.map(t=>`<div class="${t[0]?'on':''}">${t[0]?'✓ ':''}${t[1]}：${t[2]}</div>`).join('')}</div>`}) },
+  sme(b){ const K=[[30000,300,20],[10000,100,5],[5000,100,5],[5000,50,5]];
+    mvIn(b,[{k:'c',l:'資本金',v:[300,1000,3000,5000,6000,10000,12000,20000,30000,35000,50000],d:4,f:mvYen},{k:'n',l:'常時使用する従業員',v:[3,5,6,10,20,21,30,50,51,80,100,101,200,300,301,500],d:9,f:v=>v+'人'}],[{k:'g',l:'業種',d:3,v:[['製造など',0],['卸売',1],['サービス',2],['小売',3]]}],
+      (S,o)=>{ const [c,n,s]=K[S.g],a=S.c<=c,z=S.n<=n,ok=a||z,sm=S.n<=s; // the small-enterprise test looks at headcount only
+        o.innerHTML=`<div class="rt"><div class="${a?'on':''}">${a?'✓':'×'} 資本金 ${mvYen(c)}以下</div><div class="${z?'on':''}">${z?'✓':'×'} 従業員 ${n}人以下</div></div><div class="ca-o"><strong>${ok?'中小企業に当たる':'中小企業に当たらない'}</strong>${ok?(a&&z?'両方とも満たしている':'片方だけでも満たせばよい（「または」）'):'どちらも超えている'}<br>小規模企業者（従業員${s}人以下）：<b>${sm?'当たる':'当たらない'}</b></div>`}) },
+  tai(b){ mvIn(b,[{k:'a',l:'役員退職金',v:mvSeq(500,10000,500),d:9,f:mvYen},{k:'y',l:'勤続年数',v:mvSeq(6,45,1),d:24,f:v=>v+'年'}],[],
+      (S,o)=>{ const k=S.y<=20?40*S.y:800+70*(S.y-20),x=Math.max(0,S.a-k),h=x/2;
+        o.innerHTML=`<div class="ca-b"><i style="flex-grow:${Math.min(k,S.a)};background:#1f6b47;color:#fff">控除</i><i style="flex-grow:${h};background:#1f6b47;color:#fff;opacity:.75">${h?'2分の1':''}</i><i style="flex-grow:${h};background:#c4574b;color:#fff">${h?'課税':''}</i></div><div class="ca-o">控除 ＝ ${S.y<=20?`40万円 × ${S.y}年`:`800万円 ＋ 70万円 × ${S.y-20}年`} ＝ ${mvYen(k)}<br>（${mvYen(S.a)} − ${mvYen(k)}）× 1/2<strong>課税対象 ${mvYen(h)}</strong>${h?'緑の部分には税がかからない。':'控除の範囲内なので課税されない。'}ほかの所得とは分けて計算する。役員の勤続が5年以下のときは、2分の1にできない</div>`}) },
+  rod(b){ mvIn(b,[],[{k:'m',l:'承継される事業に主に従事しているか',d:0,v:[['主に従事',1],['主ではない',0]]},{k:'i',l:'承継の対象に入っているか',d:1,v:[['入っている',1],['入っていない',0]]}],
+      (S,o)=>{ const [t,d]=S.m?(S.i?['新しい会社へ移る','異議は述べられない。分割で労働契約がそのまま移る']:['異議を述べれば、新しい会社へ移れる','自分の仕事だけが移り、本人が残される場合の保護']):(S.i?['異議を述べれば、元の会社に残れる','自分の仕事は残るのに、本人が移される場合の保護']:['元の会社に残る','仕事も本人も動かないので、異議の手続の対象外']);
+        o.innerHTML=`<div class="ln" style="margin:4px 0 10px"><b>元の会社</b><b>新しい会社</b><div class="${S.i?'':'on'}">${S.i?'　':'👤 本人'}</div><div class="${S.i?'on':''}">${S.i?'👤 本人':'　'}</div><div class="${S.m?'':'key'}">${S.m?'　':'主な仕事'}</div><div class="${S.m?'key':''}">${S.m?'主な仕事':'　'}</div></div><div class="ca-o"><strong>${t}</strong>${d}</div>`}) },
   leh(b){ const T=[[50000,5],[50000,4],[400000,3],[500000,2],[Infinity,1]], C=['#1f6b47','#1f3864','#8a6d00','#7a3f6b','#555d58'], N=['5億円以下','5〜10億円','10〜50億円','50〜100億円','100億円超'];
     mvIn(b,[{k:'p',l:'譲渡額',v:[3000,5000,10000,20000,30000,50000,80000,100000,150000,200000,300000,500000,800000,1000000,1500000],d:6,f:mvYen},{k:'q',l:'負債額',v:[0,5000,10000,20000,30000,50000,100000,200000],d:0,f:mvYen}],
       [{k:'g',l:'基準となる価額',d:0,v:[['譲渡額','p'],['移動総資産額','a']]},{k:'m',l:'最低手数料',d:1,v:[['なし',0],['500万円',500],['1,000万円',1000],['2,000万円',2000]]}],
@@ -1524,7 +1718,7 @@ function mvMake(f){
   const next=()=>{ if(!w.isConnected)return; if(i>=R.n-1){stop();return} i++;R.go(i,true);tm=setTimeout(next,R.ms);label() };
   const ui={stop,jump(k){stop();i=k;R.go(i,true);label()},play(){ if(!R.n)return; if(MV_NOW&&MV_NOW!==ui)MV_NOW.stop(); if(R.n===1){R.go(0,true);return} i=0;R.go(0,true);MV_NOW=ui;clearTimeout(tm);tm=setTimeout(next,R.ms);label() }};
   const build=k=>{ if(tm)stop(); body.innerHTML=''; R=MVK[f.k](body,f.tabs?f.tabs[k]:f,ui,f); i=R.start??R.rest??0; if(R.n)R.go(i,false);
-    const steps=R.n>1&&(f.k==='flow'||f.k==='party');
+    const steps=R.n>1&&['flow','party','span','stack','lanes','fun'].includes(f.k);
     ctl.innerHTML=R.n>1?(steps?'<button type="button" class="pv" aria-label="前へ">◀</button>':'')+'<button type="button" class="go"></button>'+(steps?'<button type="button" class="pv" aria-label="次へ">▶</button><span></span>':''):''; ctl.hidden=R.n<2;
     if(R.n>1){ctl.querySelector('.go').onclick=()=>{tm?stop():i>0&&i<R.n-1?(MV_NOW&&MV_NOW.stop(),MV_NOW=ui,next()):ui.play()};const p=ctl.querySelectorAll('.pv');if(steps){p[0].onclick=()=>ui.jump(i-1);p[1].onclick=()=>ui.jump(i+1)}label()}
     w.querySelectorAll('.mv-tabs button').forEach((x,j)=>x.setAttribute('aria-pressed',j===k)) };
