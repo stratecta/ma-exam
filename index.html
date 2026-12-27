@@ -470,7 +470,12 @@ mark{background:var(--green-soft);color:inherit;border-bottom:1.5px solid var(--
 .np-in{max-width:640px;margin:0 auto;display:flex;gap:8px;align-items:center}
 .np .btn{min-height:44px;padding:0 12px}
 .np .np-main{flex:1}
+.np.gl #naPrevCh,.np.gl #naNextCh{display:none}
+.gi{cursor:pointer}
+.reader .gi dt{margin-top:6px}.gi.speaking dt{border-top-color:transparent}
 .np-pos{font-size:12px;color:var(--muted);min-width:4.5em;text-align:right}
+.fol{position:fixed;right:12px;bottom:84px;z-index:62;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--ink);color:var(--paper);font:700 14px var(--f-ui);box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.fol[hidden]{display:none}
 @keyframes hl{0%{background:var(--green-soft)}100%{background:transparent}}
 @media (prefers-reduced-motion: reduce){.doc .hl{animation:none}}
 
@@ -497,6 +502,7 @@ table.topics td.r,table.topics th.r{text-align:right;white-space:nowrap}
   .split.home .split-r>.sec:first-child{margin-top:18px}
   .ox-card{padding:22px 24px}
   .reader .reader-body{max-width:1080px;padding-inline:24px;display:grid;grid-template-columns:280px minmax(0,1fr);gap:32px;align-items:start}
+  .reader .reader-body.one{display:block;max-width:760px}
   .reader .toc{position:sticky;top:64px;max-height:calc(100vh - 84px);overflow:auto}
   .reader .toc summary{pointer-events:none}
 }
@@ -789,7 +795,6 @@ function rerender(){
   if(route==='quiz')return renderQuiz();
   if(route==='result')return renderResult();
   if(route==='ox')return renderOX();
-  if(route==='gloss')return renderGloss();
   if(route==='notes')return renderNotes();
   if(route==='stats')return renderStats();
 }
@@ -1102,22 +1107,25 @@ function glossBind(root){ root.querySelectorAll('.gloss').forEach(box=>{ const d
     if(on){def.hidden=true;return}
     const g=GLOSS[+b.dataset.g]; b.setAttribute('aria-pressed','true'); def.hidden=false; def.innerHTML=`<b>${esc(g.t)}</b>　${esc(g.d)}`;
     if(typeof OXS!=='undefined'&&OXS&&OXS.voice&&!OXS.auto)ttsSay([{c:'g'+b.dataset.g,t:g.t+'。'+g.d}]) }) }) }
-function renderGloss(){
-  setTop('用語集',{back:()=>{ttsStop();go('notes')}});setNav(true,'notes');
-  const can=voiceOK(); let cur=[], playing=-1;
-  view.innerHTML=`<div class="field" style="margin-top:14px"><label for="gq">用語を探す</label><input type="search" id="gq" placeholder="例：テール、DD、表明保証" autocomplete="off"></div>
-  <div class="row" style="align-items:center;gap:10px;margin-top:8px"><p class="count num" id="gcount" style="margin:0"></p>${can?'<button class="btn small" id="gall">順に聞く</button><button class="linkbtn" id="gstop" hidden>止める</button>':''}</div>
-  ${can?'<p class="lead" style="margin-top:6px">用語をタップすると、その用語と説明を読み上げます。「順に聞く」は表示中の用語を上から続けて読みます。</p>':''}
-  <dl class="glist" id="glist"></dl>`;
-  const mark=k=>{playing=k; view.querySelectorAll('#glist dt').forEach(d=>{const on=+d.dataset.g===k; d.style.background=on?'var(--accent-weak,rgba(31,107,71,.12))':''; if(on)d.scrollIntoView({block:'nearest',behavior:'smooth'})}); const st=$('#gstop'); if(st)st.hidden=k<0};
-  const say=(k,chain)=>{const g=GLOSS[k]; mark(k);
-    ttsSay([{c:'g'+k,t:g.t+'。'+g.d},chain?700:0],()=>{ if(!chain){mark(-1);return} const p=cur.indexOf(k); if(p>=0&&p+1<cur.length)say(cur[p+1],true); else mark(-1) })};
-  const draw=w=>{const r=GLOSS.map((g,k)=>({g,k})).filter(({g})=>!w||g.t.includes(w)||g.a.some(a=>a.includes(w))||g.d.includes(w));
-    cur=r.map(x=>x.k); $('#gcount').textContent=r.length+'語';
-    $('#glist').innerHTML=r.map(({g,k})=>`<dt data-g="${k}" ${can?'role="button" tabindex="0" style="cursor:pointer"':''}>${can?'<span aria-hidden="true" style="opacity:.55;margin-right:6px">▶</span>':''}${esc(g.t)}${g.a.length?`<small>${esc(g.a.join('、'))}</small>`:''}</dt><dd>${esc(g.d)}</dd>`).join('')||'<p class="empty">見つかりませんでした。</p>';
-    if(can)view.querySelectorAll('#glist dt').forEach(d=>{const go1=()=>{const k=+d.dataset.g; if(playing===k){ttsStop();mark(-1)}else say(k,false)}; d.onclick=go1; d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go1()}}})};
-  draw(''); const inp=$('#gq'); inp.oninput=()=>{ttsStop();mark(-1);draw(inp.value.trim())};
-  if(can){$('#gall').onclick=()=>{if(cur.length)say(cur[0],true)}; $('#gstop').onclick=()=>{ttsStop();mark(-1)}}
+function openGloss(){
+  reader.innerHTML=`<header class="top"><button class="iconbtn" id="rclose"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>戻る</button><h1>用語集</h1></header>
+  <div class="reader-body one">
+    <div class="field" style="margin-top:14px"><label for="gq">用語を探す</label><input type="search" id="gq" placeholder="例：テール、DD、表明保証" autocomplete="off"></div>
+    <p class="count num" id="gcount" style="margin:8px 0 0"></p>
+    ${voiceOK()?'<p class="lead" style="margin-top:6px">下の再生ボタンで、表示中の用語を上から続けて読みます。用語をタップすると、そこから読みます。</p>':''}
+    <div class="doc"><dl class="glist" id="glist"></dl></div></div>${voiceOK()?'<div class="np" id="np"></div>':''}`;
+  NP.tab='g'; NA.title='専門用語の説明'; reader.classList.toggle('has-np',voiceOK());
+  const draw=w=>{
+    if(NP.on)npHalt(); naStop();
+    const r=GLOSS.map((g,k)=>({g,k})).filter(({g})=>!w||g.t.includes(w)||g.a.some(a=>a.includes(w))||g.d.includes(w));
+    $('#gcount').textContent=r.length+'語';
+    $('#glist').innerHTML=r.map(({g,k})=>`<div class="gi" data-g="${k}"><dt>${esc(g.t)}${g.a.length?`<small>${esc(g.a.join('、'))}</small>`:''}</dt><dd>${esc(g.d)}</dd></div>`).join('')||'<p class="empty">見つかりませんでした。</p>';
+    NP.blocks=[...reader.querySelectorAll('.gi')]; NP.i=0 };
+  draw('');
+  if(voiceOK()){if(NP.blocks.some((_,i)=>VO.keys.has(npClip(i))))naSetup();else npSetup()}
+  reader.hidden=false; document.body.style.overflow='hidden'; reader.scrollTop=0;
+  $('#rclose').onclick=closeReader;
+  const inp=$('#gq'); inp.oninput=()=>{draw(inp.value.trim());if(NA.armed)naIdle()};
 }
 
 /* Wide screens (an unfolded phone, a tablet): two columns side by side. */
@@ -1152,7 +1160,7 @@ function sfx(ok){try{
   sfxBuild(SFXC,ok,SFXC.currentTime+0.01,1);
 }catch(_){}}
 const TTS={ok:'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window,tok:0,cur:null};
-function ttsText(t){return String(t).replace(/利益相反/g,'利益ソウハン').replace(/（[^（）]*p\.\s*\d[^（）]*）/g,'').replace(/M&A/g,'エムアンドエー').replace(/○/g,'マル').replace(/×/g,'バツ').replace(/\bFA\b/g,'エフエー').replace(/\bDD\b/g,'デューデリジェンス').replace(/\bGL\b/g,'ガイドライン').replace(/\bSM\b/g,'スキルマップ').replace(/\bPMI\b/g,'ピーエムアイ').replace(/\bNDA\b/g,'エヌディーエー').replace(/\bIM\b/g,'アイエム').replace(/\bDCF\b/g,'ディーシーエフ').replace(/\bEBITDA\b/g,'イービットダー').replace(/\bEV\b/g,'イーブイ').replace(/\bPL\b/g,'ピーエル').replace(/\bBS\b/g,'ビーエス').replace(/[〜～]/g,'から').replace(/→/g,'、')}
+function ttsText(t){return String(t).replace(/利益相反/g,'利益ソウハン').replace(/競業/g,'キョウギョウ').replace(/年[買倍]法/g,'ネンバイホウ').replace(/名義人/g,'メイギニン').replace(/負ののれん/g,'フののれん').replace(/側か(?!ら)/g,'ガワか').replace(/て行った/g,'ておこなった').replace(/(\d)分の(?=\d)/g,(m,d)=>({2:'ニ',3:'サン',4:'ヨン',5:'ゴ'}[d]||d)+'ブンの').replace(/Mergers/g,'マージャーズ').replace(/Acquisitions/g,'アクイジションズ').replace(/甲(?![斐府種子])/g,'コウ').replace(/\bWACC\b/g,'ワック').replace(/ ?÷ ?/g,'、ワル、').replace(/([^\s（、。]) ?− ?/g,'$1、引く、').replace(/（[^（）]*p\.\s*\d[^（）]*）/g,'').replace(/M&A/g,'エムアンドエー').replace(/○/g,'マル').replace(/×/g,'バツ').replace(/\bFA\b/g,'エフエー').replace(/\bDD\b/g,'デューデリジェンス').replace(/\bGL\b/g,'ガイドライン').replace(/\bSM\b/g,'スキルマップ').replace(/\bPMI\b/g,'ピーエムアイ').replace(/\bNDA\b/g,'エヌディーエー').replace(/\bIM\b/g,'アイエム').replace(/\bDCF\b/g,'ディーシーエフ').replace(/\bEBITDA\b/g,'イービットダー').replace(/\bEV\b/g,'イーブイ').replace(/\bPL\b/g,'ピーエル').replace(/\bBS\b/g,'ビーエス').replace(/[〜～]/g,'から').replace(/→/g,'、')}
 /* Recorded voice (optional): the user imports a zip of clips, which is kept only on this device (IndexedDB) and never uploaded.
    Clip names: q<n>/a<n> = ○× question/answer, g<n> = glossary term, ok/ng = verdict. A missing clip falls back to the device voice. */
 const VO={n:0,keys:new Set(),credit:'',db:null,audio:null,url:null,unlocked:false};
@@ -1322,7 +1330,7 @@ function renderNotes(){
   <h2 class="sec">用語集</h2>
   <ul class="nlist"><li><button id="toGloss"><span>専門用語の説明</span><span class="num">${GLOSS.length}語</span></button></li></ul>
   <p class="lead" style="margin-top:14px">○×問題集は「○×」タブで解けます。</p>`;
-  $('#toGloss').onclick=()=>go('gloss');
+  $('#toGloss').onclick=openGloss;
   view.querySelectorAll('.nlist button[data-t]').forEach(b=>b.onclick=()=>openReader(null,+b.dataset.t));
   const inp=$('#nq');let t;
   inp.oninput=()=>{clearTimeout(t);t=setTimeout(()=>search(inp.value.trim()),180)};
@@ -1756,6 +1764,7 @@ function jump(id){const el=reader.querySelector('#'+CSS.escape(id));if(!el)retur
 const NP_RATES=[['1','標準'],['1.25','やや速い'],['1.5','速い']];
 const NP={blocks:[],i:0,on:false,tab:0};
 function npText(el){
+  if(el.dataset.g)return GLOSS[el.dataset.g].t+'。'+GLOSS[el.dataset.g].d;
   if(el.tagName==='TR')return [...el.cells].map(c=>c.textContent.trim()).filter(Boolean).join('、');
   if(el.tagName==='LI'){const c=el.cloneNode(true);c.querySelectorAll('ul,ol').forEach(x=>x.remove());return c.textContent.trim()}
   return el.textContent.trim();
@@ -1768,7 +1777,7 @@ function npCollect(){
     return ttsText(npText(el)).trim().length>0});
 }
 function npSplit(t){t=t.replace(/\s+/g,' ');const out=[];t.split(/(?<=[。！？])/).forEach(x=>{x=x.trim();if(!x)return;while(x.length>180){out.push(x.slice(0,180));x=x.slice(180)}if(x)out.push(x)});return out}
-function npMark(){reader.querySelectorAll('.speaking').forEach(e=>e.classList.remove('speaking'));const el=NP.blocks[NP.i];if(el&&NP.on){el.classList.add('speaking');const r=el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-110)el.scrollIntoView({block:'center',behavior:'smooth'})}}
+function npMark(){reader.querySelectorAll('.speaking').forEach(e=>e.classList.remove('speaking'));const el=NP.blocks[NP.i];if(el&&NP.on){el.classList.add('speaking');FOL.t0=performance.now();FOL.ms=npText(el).length/6.5/(+UI.oxr||1)*1000}}
 function npUI(){const b=$('#npPlay');if(b)b.textContent=NP.on?'■ 停止':'▶ 読み上げ'}
 function npSpeak(){
   if(!NP.on)return; const el=NP.blocks[NP.i]; if(!el){npHalt();toast('最後まで読み終えました');return}
@@ -1776,17 +1785,64 @@ function npSpeak(){
   if(VO.keys.has(clip))ttsSay([{c:clip,t:npText(el)},gap],after);
   else ttsSay([...npSplit(npText(el)).filter(x=>ttsText(x).trim()),gap],after);
 }
-function npClip(i){return 'n'+NP.tab+String(i).padStart(4,'0')} // recorded clip for block i of the open note
-function npHalt(){NP.on=false;ttsStop();npMark();npUI()}
+function npClip(i){if(NP.tab==='g')return 'g'+NP.blocks[i]?.dataset.g; return 'n'+NP.tab+String(i).padStart(4,'0')} // recorded clip for block i of the open note
+function npHalt(){NP.on=false;ttsStop();npMark();npUI();folUI()}
 function npStartIndex(){const top=(reader.querySelector('.top')?.getBoundingClientRect().bottom||56)+4;const k=NP.blocks.findIndex(el=>el.getBoundingClientRect().bottom>top);return k<0?0:k}
 function npSetup(){
   $('#np').innerHTML=`<div class="np-in"><button class="btn" id="npPrev" aria-label="前の段落">◀</button><button class="btn primary np-main" id="npPlay">▶ 読み上げ</button><button class="btn" id="npNext" aria-label="次の段落">▶▶</button><button class="btn" id="npRate">${NP_RATES.find(r=>r[0]===String(UI.oxr||'1'))?.[1]||'標準'}</button></div>`;
   NP.on=false; NP.i=0;
-  $('#npPlay').onclick=()=>{if(NP.on){npHalt();return}NP.i=npStartIndex();NP.on=true;npUI();npSpeak()};
-  const step=d=>{NP.i=Math.max(0,Math.min(NP.blocks.length-1,(NP.on?NP.i:npStartIndex())+d));if(NP.on){ttsStop();npSpeak()}else{const el=NP.blocks[NP.i];if(el)el.scrollIntoView({block:'center',behavior:'smooth'})}};
+  $('#npPlay').onclick=()=>{if(NP.on){npHalt();return}NP.i=npStartIndex();NP.on=true;npUI();npSpeak();folOn()};
+  const step=d=>{NP.i=Math.max(0,Math.min(NP.blocks.length-1,(NP.on?NP.i:npStartIndex())+d));if(NP.on){ttsStop();npSpeak();folOn()}else{const el=NP.blocks[NP.i];if(el)el.scrollIntoView({block:'center',behavior:'smooth'})}};
   $('#npPrev').onclick=()=>step(-1); $('#npNext').onclick=()=>step(1);
   $('#npRate').onclick=e=>{const k=NP_RATES.findIndex(r=>r[0]===String(UI.oxr||'1'));const n=NP_RATES[(k+1)%NP_RATES.length];UI.oxr=n[0];saveUI();e.currentTarget.textContent=n[1];if(NP.on){ttsStop();npSpeak()}};
-  reader.querySelector('.doc').addEventListener('click',e=>{if(!NP.on||e.target.closest('a,summary,button'))return;const k=NP.blocks.findIndex(el=>el.contains(e.target));if(k>=0){NP.i=k;ttsStop();npSpeak()}});
+  reader.querySelector('.doc').addEventListener('click',e=>{if((!NP.on&&NP.tab!=='g')||e.target.closest('a,summary,button'))return;const k=NP.blocks.findIndex(el=>el.contains(e.target));if(k>=0){NP.i=k;ttsStop();NP.on=true;npUI();npSpeak();folOn()}});
+  folSetup();
+}
+/* ---------- The page follows the voice ----------
+   While a note is read aloud, the line being read is kept about a third of the way down. Inside a paragraph the position is
+   estimated from the time elapsed. Moving the page by hand stops the following (the voice goes on) until the button is pressed,
+   or a paragraph, the seek bar or a player button is used. */
+const FOL={on:true,raf:0,y:0,last:0,touch:false,t0:0,ms:1};
+const folPlaying=()=>!reader.hidden&&(NP.on||!!(NA.audio&&!NA.audio.paused&&NA.cur>=0));
+function folUI(){const b=$('#fol');if(!b)return;b.hidden=FOL.on||!folPlaying();if(!b.hidden)b.style.bottom=$('#np').offsetHeight+12+'px'}
+function folOff(){if(FOL.on&&folPlaying()){FOL.on=false;folUI()}}
+function folOn(){FOL.on=true;folUI();if(!FOL.raf&&folPlaying()){FOL.y=reader.scrollTop;FOL.last=0;FOL.raf=requestAnimationFrame(folStep)}}
+function folPoint(){ // screen y of the line being read
+  let el,f;
+  if(NP.on){el=NP.blocks[NP.i];f=(performance.now()-FOL.t0)/FOL.ms}
+  else{const k=NA.cur,t=NA.times[k];el=NP.blocks[NA.idx[k]];f=(NA.audio.currentTime-t)/((NA.times[k+1]??NA.total)-t)}
+  if(!el)return null; const r=el.getBoundingClientRect(); if(!r.height)return null;
+  const sub=el.tagName==='LI'&&el.querySelector('ul,ol'), end=sub?sub.getBoundingClientRect().top:r.bottom; // nested items are read as their own blocks
+  return r.top+Math.max(0,end-r.top-24)*Math.max(0,Math.min(1,f||0));
+}
+function folStep(now){
+  FOL.raf=0; if(!FOL.on||!folPlaying())return;
+  const dt=FOL.last?Math.min(100,now-FOL.last):16; FOL.last=now;
+  if(FOL.touch)FOL.y=reader.scrollTop;
+  else if(Math.abs(reader.scrollTop-FOL.y)>40){folOff();return} // moved by something else: contents link, scroll bar, keys
+  else{
+    const p=folPoint(), top=(reader.querySelector('.top')?.getBoundingClientRect().bottom||56)+24, bottom=$('#np').getBoundingClientRect().top;
+    if(p!=null){
+      const d=p-(top+(bottom-top)*.3); // > 0: the page has to move on
+      if(d>0||p<top){
+        const still=matchMedia('(prefers-reduced-motion: reduce)').matches, max=reader.scrollHeight-reader.clientHeight;
+        let mv=d*(1-Math.exp(-dt/350));
+        if(Math.abs(d)>innerHeight*1.5)mv=d; else if(still)mv=p<top||p>bottom-60?d:0;
+        FOL.y=Math.max(0,Math.min(max,FOL.y+mv)); if(Math.abs(FOL.y-reader.scrollTop)>=.5)reader.scrollTop=FOL.y;
+      }
+    }
+  }
+  FOL.raf=requestAnimationFrame(folStep);
+}
+function folSetup(){
+  FOL.on=true; FOL.touch=false; $('#fol')?.remove();
+  const b=document.createElement('button'); b.id='fol'; b.className='fol'; b.hidden=true; b.textContent='読んでいる所へ戻る'; b.onclick=folOn; reader.append(b);
+  const body=reader.querySelector('.reader-body'), o={passive:true}; let y0=0,x0=0;
+  body.addEventListener('touchstart',e=>{FOL.touch=true;y0=e.touches[0].clientY;x0=e.touches[0].clientX;if(e.target.closest('.mv'))folOff()},o); // using a figure: hold the page still
+  body.addEventListener('touchmove',e=>{if(Math.hypot(e.touches[0].clientY-y0,e.touches[0].clientX-x0)>8)folOff()},o);
+  ['touchend','touchcancel'].forEach(k=>body.addEventListener(k,e=>{if(!e.touches.length)FOL.touch=false},o));
+  body.addEventListener('wheel',folOff,o);
+  body.addEventListener('mousedown',e=>{if(e.target.closest('.mv'))folOff()});
 }
 /* ---------- Note player (recorded voice) ----------
    The clips of the open note are joined into ONE mp3 in memory and played by one <audio> element, so it reads straight through
@@ -1814,7 +1870,8 @@ const NA_ICON={ down:'<path d="M5 9l7 7 7-7"/>',
   play:'<path d="M8 5l11 7-11 7V5z" fill="currentColor" stroke="none"/>', pause:'<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" stroke="none"/>'};
 const naSvg=k=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NA_ICON[k]}</svg>`;
 function naSetup(){
-  $('#np').classList.add('na');
+  const gl=NP.tab==='g', unit=gl?'用語':'段落';
+  $('#np').classList.add('na'); $('#np').classList.toggle('gl',gl);
   $('#np').innerHTML=`<div class="na-ln" aria-hidden="true"></div><div class="na-in">
     <div class="na-head"><div class="na-now" id="naNow"><span class="na-kicker">青山龍星の読み上げ</span><b id="naChap">${esc(NA.title)}</b><span class="na-mt" id="naMt">読み上げ</span></div>
       <button class="na-rate" id="naRate" aria-label="再生速度">${NP_RATES.find(r=>r[0]===String(UI.oxr||'1'))?.[1]||'標準'}</button><button class="na-tg" id="naTg">${naSvg('down')}</button></div>
@@ -1822,13 +1879,13 @@ function naSetup(){
       <div class="na-time"><span>現在<b id="naCur">0:00</b></span><span>全体 <span id="naDur">--:--</span></span><span>残り<b id="naLeft">--:--</b></span></div></div>
     <div class="na-ctl">
       <button class="na-b" id="naPrevCh" aria-label="前の章へ">${naSvg('prevCh')}<small>前の章</small></button>
-      <button class="na-b" id="naBack" aria-label="前の段落へ">${naSvg('back')}<small>前の段落</small></button>
+      <button class="na-b" id="naBack" aria-label="前の${unit}へ">${naSvg('back')}<small>前の${unit}</small></button>
       <button class="na-play" id="naPlay" aria-label="再生">${naSvg('play')}</button>
-      <button class="na-b" id="naFwd" aria-label="次の段落へ">${naSvg('fwd')}<small>次の段落</small></button>
+      <button class="na-b" id="naFwd" aria-label="次の${unit}へ">${naSvg('fwd')}<small>次の${unit}</small></button>
       <button class="na-b" id="naNextCh" aria-label="次の章へ">${naSvg('nextCh')}<small>次の章</small></button>
     </div></div>`;
   reader.classList.add('has-na');
-  const fold=m=>{UI.naMax=!m;saveUI();$('#np').classList.toggle('min',m);reader.classList.toggle('na-min',m);const b=$('#naTg');b.setAttribute('aria-expanded',!m);b.setAttribute('aria-label',m?'操作パネルを開く':'操作パネルを小さくする')};
+  const fold=m=>{UI.naMax=!m;saveUI();$('#np').classList.toggle('min',m);reader.classList.toggle('na-min',m);folUI();const b=$('#naTg');b.setAttribute('aria-expanded',!m);b.setAttribute('aria-label',m?'操作パネルを開く':'操作パネルを小さくする')};
   fold(UI.naMax!==true); // small bar unless the person left it open
   $('#naTg').onclick=()=>fold(!$('#np').classList.contains('min')); $('#naNow').onclick=()=>{if($('#np').classList.contains('min'))fold(false)};
   let ty=null; $('#np').addEventListener('touchstart',e=>{ty=e.target.id==='naSeek'?null:e.touches[0].clientY},{passive:true});
@@ -1839,13 +1896,13 @@ function naSetup(){
   $('#naRate').onclick=e=>{const k=NP_RATES.findIndex(r=>r[0]===String(UI.oxr||'1'));const n=NP_RATES[(k+1)%NP_RATES.length];UI.oxr=n[0];saveUI();e.currentTarget.textContent=n[1];if(NA.audio)NA.audio.playbackRate=+n[0]};
   const sk=$('#naSeek');
   sk.oninput=()=>{NA.drag=true;sk.style.setProperty('--p',sk.value/10+'%');naTime(sk.value/1000*NA.total)};
-  sk.onchange=()=>{NA.drag=false;if(NA.audio)NA.audio.currentTime=sk.value/1000*NA.total};
+  sk.onchange=()=>{NA.drag=false;if(NA.audio){NA.audio.currentTime=sk.value/1000*NA.total;folOn()}};
   reader.querySelector('.doc').addEventListener('click',e=>{ if(e.target.closest('a,summary,button'))return; const b=NP.blocks.findIndex(el=>el.contains(e.target)); if(b<0)return;
-    if(!NA.audio){if(NA.armed&&NA.used)naStart(0,b);return} const k=NA.idx.findIndex(i=>i>=b); if(k>=0)naSeekTo(k) });
-  NA.armed=true;
+    if(!NA.audio){if(NA.armed&&(NA.used||gl))naStart(0,b);return} const k=NA.idx.findIndex(i=>i>=b); if(k>=0)naSeekTo(k) });
+  NA.armed=true; folSetup();
 }
 async function naBuild(){ // join this note's clips into one mp3 blob
-  const lo='n'+NP.tab, db=await voDB(), st=db.transaction('clips').objectStore('clips'), range=IDBKeyRange.bound(lo+'0000',lo+'9999');
+  const lo='n'+NP.tab, db=await voDB(), st=db.transaction('clips').objectStore('clips'), range=NP.tab==='g'?IDBKeyRange.bound('g0','g:'):IDBKeyRange.bound(lo+'0000',lo+'9999');
   const [keys,vals]=await Promise.all([idbReq(st.getAllKeys(range)),idbReq(st.getAll(range))]);
   const map=new Map(keys.map((k,j)=>[k,vals[j]]));
   const parts=[],times=[],idx=[],chaps=[]; let t=0;
@@ -1858,7 +1915,7 @@ async function naBuild(){ // join this note's clips into one mp3 blob
   return URL.createObjectURL(new Blob(parts,{type:'audio/mpeg'}));
 }
 async function naStart(k,blk){ // blk: block index to start from (after the list is rebuilt)
-  NA.used=true; const pb=$('#naPlay'); pb.disabled=true; pb.classList.add('busy');
+  if(!NP.blocks.length)return; NA.used=true; const pb=$('#naPlay'); pb.disabled=true; pb.classList.add('busy');
   try{
     ttsStop();
     const a=NA.audio=NA.starting=new Audio(); a.preload='auto'; // created inside the tap so iOS lets it play
@@ -1868,19 +1925,22 @@ async function naStart(k,blk){ // blk: block index to start from (after the list
     if(blk!=null){k=NA.idx.findIndex(i=>i>=blk); if(k<0)k=0}
     try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){} // keep playing with the screen locked / silent switch on
     a.src=NA.url; a.playbackRate=+UI.oxr||1; a.defaultPlaybackRate=+UI.oxr||1;
-    a.ontimeupdate=naTick; a.onplay=a.onpause=naState; a.onended=()=>{naState();toast('最後まで読み終えました')};
+    a.ontimeupdate=naTick; a.onplay=()=>{naState();folOn()}; a.onpause=naState; a.onended=()=>{naState();toast('最後まで読み終えました')};
     a.onloadedmetadata=()=>{ if(isFinite(a.duration)&&a.duration>0)NA.total=a.duration; $('#naDur').textContent=naFmt(NA.total) };
     $('#naDur').textContent=naFmt(NA.total); $('#naSeek').disabled=false;
     if(a.readyState<1)await new Promise((ok,ng)=>{a.addEventListener('loadedmetadata',ok,{once:true});a.addEventListener('error',ng,{once:true});setTimeout(ok,4000)});
     if(NA.audio!==a)return; // closed or switched while loading
-    a.currentTime=NA.times[k]||0; await a.play(); naMedia(); naTick();
+    a.currentTime=NA.times[k]||0; await a.play(); naMedia(); naTick(); folOn();
   }catch(e){ if(NA.audio!==NA.starting)return; naStop(); toast('録音音声を再生できませんでした') }
   finally{ pb.disabled=false; pb.classList.remove('busy') }
 }
 function naStop(){ if(NA.audio){try{NA.audio.pause()}catch(_){} NA.audio.removeAttribute('src');NA.audio=null} if(NA.url){URL.revokeObjectURL(NA.url);NA.url=null}
   NA.cur=-1;NA.chap=-1; reader.querySelectorAll('.speaking').forEach(e=>e.classList.remove('speaking')); naState(); try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch(_){} try{if('mediaSession' in navigator){navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}}catch(_){} }
+function naIdle(){ // the list changed: the bar goes back to its first state
+  const sk=$('#naSeek'); sk.value=0; sk.disabled=true; sk.style.setProperty('--p','0%'); $('#np').style.setProperty('--p','0%');
+  $('#naChap').textContent=NA.title; $('#naMt').textContent='読み上げ'; $('#naCur').textContent='0:00'; $('#naDur').textContent=$('#naLeft').textContent='--:--'; folUI() }
 function naAt(t){let lo=0,hi=NA.times.length-1,r=0;while(lo<=hi){const m=(lo+hi)>>1;if(NA.times[m]<=t+0.05){r=m;lo=m+1}else hi=m-1}return r}
-function naSeekTo(k){k=Math.max(0,Math.min(NA.idx.length-1,k)); if(!NA.audio)return; NA.audio.currentTime=NA.times[k]; if(NA.audio.paused)NA.audio.play().catch(()=>{}); naTick()}
+function naSeekTo(k){k=Math.max(0,Math.min(NA.idx.length-1,k)); if(!NA.audio)return; NA.audio.currentTime=NA.times[k]; if(NA.audio.paused)NA.audio.play().catch(()=>{}); naTick(); folOn()}
 function naStep(d){ if(!NA.audio){naStart(0,npStartIndex());return} const k=naAt(NA.audio.currentTime);
   if(d<0&&NA.audio.currentTime-NA.times[k]>2)naSeekTo(k); else naSeekTo(k+d) }
 function naChap(d){ if(!NA.audio){const b=npStartIndex();const h=NP.blocks.map((e,i)=>e.tagName==='H2'?i:-1).filter(i=>i>=0);naStart(0,d>0?(h.find(i=>i>b)??b):(h.filter(i=>i<=b).pop()??0));return}
@@ -1890,11 +1950,11 @@ function naTick(){
   const a=NA.audio; if(!a)return; const t=a.currentTime, k=naAt(t);
   if(!NA.drag){const sk=$('#naSeek'); sk.value=NA.total?Math.round(t/NA.total*1000):0; sk.style.setProperty('--p',sk.value/10+'%'); naTime(t)}
   if(k!==NA.cur){ NA.cur=k; reader.querySelectorAll('.speaking').forEach(e=>e.classList.remove('speaking'));
-    const el=NP.blocks[NA.idx[k]]; if(el){el.classList.add('speaking'); const r=el.getBoundingClientRect(); if(r.top<70||r.bottom>innerHeight-$('#np').offsetHeight-16)el.scrollIntoView({block:'center',behavior:'smooth'})}
-    let c=0; NA.chaps.forEach((x,j)=>{if(x<=k)c=j}); if(c!==NA.chap){NA.chap=c; const h=NP.blocks[NA.idx[NA.chaps[c]]]; const name=h&&h.tagName==='H2'?h.textContent.trim():NA.title; $('#naChap').textContent=name; naMedia(name)} }
+    const el=NP.blocks[NA.idx[k]]; if(el){el.classList.add('speaking'); if(NP.tab==='g'){const name=GLOSS[el.dataset.g].t; $('#naChap').textContent=name; naMedia(name)}}
+    let c=0; NA.chaps.forEach((x,j)=>{if(x<=k)c=j}); if(c!==NA.chap&&NP.tab!=='g'){NA.chap=c; const h=NP.blocks[NA.idx[NA.chaps[c]]]; const name=h&&h.tagName==='H2'?h.textContent.trim():NA.title; $('#naChap').textContent=name; naMedia(name)} }
   try{ if('mediaSession' in navigator&&navigator.mediaSession.setPositionState&&NA.total)navigator.mediaSession.setPositionState({duration:NA.total,position:Math.min(t,NA.total),playbackRate:a.playbackRate||1}) }catch(_){}
 }
-function naState(){ const a=NA.audio, on=a&&!a.paused; const b=$('#naPlay'); if(b){b.innerHTML=naSvg(on?'pause':'play'); b.setAttribute('aria-label',on?'一時停止':'再生')}
+function naState(){ const a=NA.audio, on=a&&!a.paused; const b=$('#naPlay'); if(b){b.innerHTML=naSvg(on?'pause':'play'); b.setAttribute('aria-label',on?'一時停止':'再生')} folUI();
   try{if('mediaSession' in navigator)navigator.mediaSession.playbackState=on?'playing':'paused'}catch(_){} }
 function naTime(t){$('#naMt').textContent='残り '+naFmt(Math.max(0,Math.floor(NA.total)-Math.floor(t)));$('#np').style.setProperty('--p',(NA.total?t/NA.total*100:0)+'%');$('#naCur').textContent=naFmt(t);$('#naLeft').textContent=naFmt(Math.max(0,Math.floor(NA.total)-Math.floor(t)))}
 function naMedia(name){ if(!('mediaSession' in navigator))return; try{
