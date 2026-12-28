@@ -132,6 +132,13 @@ body.hm{background:var(--wash)}body.hm .top{background:var(--wash);border-bottom
 .ghs li>span{display:block;font-size:13px;color:var(--muted);margin:2px 0 8px}.ghs li>span b{color:var(--ink)}.ghs a.btn{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
 .ghs input{display:block;width:100%;height:46px;margin:8px 0;padding:0 12px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
 .wm{margin-top:8px;text-align:center}
+.gt{display:grid;grid-template-columns:repeat(4,auto);gap:3px;margin:10px 0 8px;padding:3px;border-radius:12px;background:var(--line)}.gt button{border:0;background:none;border-radius:9px;min-height:38px;padding:0 4px;font-size:13px;color:var(--ink);cursor:pointer;white-space:nowrap}
+.gt button[aria-pressed="true"]{background:var(--navy);color:var(--on-accent);font-weight:700}
+.gn{display:flex;align-items:center;gap:2px;margin:0 -8px}.gn button{flex:none;width:44px;height:44px;border:0;background:none;color:var(--navy);display:grid;place-items:center;cursor:pointer}.gn button:disabled{opacity:.25;cursor:default}
+.gn select{flex:1;min-width:0;font-weight:700;font-size:16px;text-overflow:ellipsis}.gt button:focus-visible,.gn button:focus-visible,.gl a:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
+.gl{list-style:none;counter-reset:g;margin:10px 0 8px;padding:0;display:grid;gap:10px}.gl li{counter-increment:g;position:relative;padding-left:30px;font-size:15px;line-height:1.95}
+.gl li::before{content:counter(g);position:absolute;left:0;top:4px;width:21px;height:21px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-size:12px;font-weight:700;line-height:1}
+.gl a{color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;padding:5px 0}
 .wi{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--green-soft);color:var(--green)}.wi.r{background:#fbe9e6;color:#c4574b}
 .wa{flex-direction:row;align-items:center;gap:12px}.wa>span:nth-child(2){flex:1;min-width:0}.wa>span>b{display:block;font-size:15px}.wa .wi{background:var(--navy-soft);color:var(--navy)}
 .wv{text-align:center;flex:none}.wv>b{font-size:20px!important}
@@ -139,7 +146,7 @@ body.hm{background:var(--wash)}body.hm .top{background:var(--wash);border-bottom
 .resume p{margin:4px 0 10px}.wg .bars{margin-top:12px}.wg .facts{margin-top:10px}.wg .sync{margin:2px 4px 0}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .wi.r{background:#3a201c;color:#ef9a8f}:root:not([data-theme="light"]) .wt{box-shadow:none;background:#1c2420}:root:not([data-theme="light"]) .wx{background:#22345c}:root:not([data-theme="light"]) body.hm,:root:not([data-theme="light"]) body.hm .top{background:var(--paper)}}
 :root[data-theme="dark"] .wi.r{background:#3a201c;color:#ef9a8f}:root[data-theme="dark"] .wt{box-shadow:none;background:#1c2420}:root[data-theme="dark"] .wx{background:#22345c}:root[data-theme="dark"] body.hm,:root[data-theme="dark"] body.hm .top{background:var(--paper)}
-@media (min-width:760px){#view>.wg{max-width:none;grid-template-columns:repeat(4,minmax(0,1fr))}.wg .w2{grid-column:span 2}.wg .wsy{grid-column:1/-1}.wg .resume{grid-column:1/-1}.wtall{grid-row:span 3}.wtall .wb{flex:1;align-content:space-evenly}.wx{align-items:center}.wx>div{align-self:center}.wd{margin-top:14px}.wn{font-size:48px}}
+@media (min-width:760px){#view>.wg{max-width:none;grid-template-columns:repeat(4,minmax(0,1fr))}.wg .w2{grid-column:span 2}.wg .wsy{grid-column:1/-1}.wg .resume{grid-column:1/-1}.wtall{grid-row:span 3}.wtall .wb{flex:1;align-content:space-evenly}.wx{align-items:center}.wx>div{align-self:center}.wd{margin-top:14px}.wn{font-size:48px}.wg #goals{grid-column:1/-1;order:-1}}
 @media (prefers-reduced-motion: reduce){.wr .v{animation:none}}
 /* chips & forms */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -283,6 +290,7 @@ mark{background:var(--green-soft);color:inherit;border-bottom:1.5px solid var(--
 .doc .star{color:var(--green);font-family:var(--f-ui);font-weight:700}
 .doc .note-tag{font-family:var(--f-ui);font-size:11px;font-weight:700;border:1px solid var(--muted);border-radius:4px;padding:0 5px;margin-right:4px;color:var(--muted)}
 .doc .hl{animation:hl 2.2s ease-out}
+.doc .gf{background:var(--green-soft);box-shadow:0 0 0 4px var(--green-soft);border-radius:2px;color:var(--ink)}
 .np.na{padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:none;box-shadow:0 -6px 24px rgba(21,25,28,.10);border-radius:18px 18px 0 0}
 .na-in{max-width:640px;margin:0 auto;display:grid;gap:6px}
 .na-head{display:flex;align-items:center;gap:10px}
@@ -828,6 +836,7 @@ function renderHome(){
   view.innerHTML=`<div class="wg">
   <div class="wt w2 wx"><div><span class="wk">試験日まで</span><div class="wn num">${days>0?`あと${days}<small>日</small>`:days===0?'今日':'終了'}</div><span class="ws">1月29日（金）</span></div>
     <div class="wp"><span class="wk">いまの学習計画</span><b>${plan.s[pi].n}</b><span class="ws">${plan.s[pi].e}</span><div class="wd">${plan.s.map((_,k)=>`<i class="${k<=pi?'on':''}"></i>`).join('')}</div></div></div>
+  <div class="wt w2" id="goals"></div>
   ${resumable?`<div class="wt w2 resume"><span class="wk">模擬試験を中断中</span><p>${Object.keys(cur.ans).length} / ${cur.ids.length}問 解答済み・残り ${fmtTime(cur.deadline-Date.now())}</p><button class="btn navy block" id="resume">続きから再開する</button></div>`:''}
   <button class="wt wc" data-a="ox" aria-label="○×の進捗率 ${oxDone}/${OXA.length}問"><span class="wk">○×の進捗率</span>${ring(oxDone,OXA.length,'green')}<b class="num">${oxDone}<small> / ${OXA.length}問</small></b><span class="ws">正答率 ${oxN?pct(oxC,oxN)+'%':'—'}</span></button>
   <button class="wt wc" data-a="practice" aria-label="4択の進捗率 ${tried}/${BANK.length}問"><span class="wk">4択の進捗率</span>${ring(tried,BANK.length,'navy')}<b class="num">${tried}<small> / ${BANK.length}問</small></b><span class="ws">正答率 ${n?pct(c,n)+'%':'—'}</span></button>
@@ -857,6 +866,7 @@ function renderHome(){
     <dt>合格発表</dt><dd>2027年3月中旬めど</dd>
   </dl></div>
   <div class="wt w2 wsy"><span class="wi">${WI.sync}</span><span><b>端末間の同期</b><span class="ws" id="syncline">進捗：${esc(syncState)}</span></span><button class="btn small" id="toSync">${G?'確認':'設定する'}</button></div></div>`;
+  goalCard();
   $('#toStats').onclick=()=>go('stats'); $('#toSync').onclick=()=>{go('stats');$('#ghTop').scrollIntoView();window.scrollBy(0,-64)};
   if(resumable) $('#resume').onclick=()=>resumeExam(cur);
   view.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
@@ -1345,7 +1355,7 @@ function search(qs){
   hits.querySelectorAll('button').forEach(b=>b.onclick=()=>openReader(b.dataset.id||null,+b.dataset.t));
 }
 const reader=$('#reader');
-function openReader(hid,tab){
+function openReader(hid,tab,find){
   let n; if(hid){const t=+hid.split('-')[0].slice(1);n=NOTES.find(x=>x.tab===t)} else n=NOTES.find(x=>x.tab===tab);
   if(!n)return;
   reader.innerHTML=`<header class="top"><button class="iconbtn" id="rclose"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>戻る</button><h1>${esc(n.title)}</h1></header>
@@ -1359,7 +1369,79 @@ function openReader(hid,tab){
   reader.querySelectorAll('.toc a').forEach(a=>a.onclick=e=>{e.preventDefault();jump(a.dataset.id)});
   reader.querySelectorAll('.doc a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
   reader.scrollTop=0;
-  if(hid)requestAnimationFrame(()=>jump(hid));
+  if(hid)requestAnimationFrame(()=>find?jumpText(hid,find):jump(hid));
+}
+/* ---------- Learning goals (home) ----------
+   Written in our own words. [word>heading id>text to look for] links a word to the notes; without the third part the word itself is looked for,
+   and an empty third part opens the heading. */
+const GOALS=[
+{s:"M&A実務",i:[
+ ["序章", "中小M&A市場の動き", ["[後継者不在>n6-2]と[黒字廃業>n6-2>黒字のまま]の現状を、最新の数字を挙げて話せる", "[金融機関>n5-15>特色]・[商工団体>n5-16>]・[士業>n5-17>]・[引継ぎ支援センター>n5-20>]・[M&Aプラットフォーム>n5-18>]の得意分野を区別できる", "[不適切な譲り受け側>n1-24>個人口座]による被害の例と、業界の[情報共有の仕組み>n5-29>]を結び付けて話せる"]],
+ ["第1章", "M&A実務の基礎", ["[相談からPMIまでの流れ>n2-5>]を順番どおりに並べ、各工程で何を決めるかを言える", "[仲介者とFA>n2-14>]の立場の違いから、[利益相反>n1-20]が起きる理由と対策を導ける", "[5つのスキーム>n2-43s>]について、何が移り、[対価が誰に入るか>n2-43s]を図で説明できる"]],
+ ["第2章", "事前相談", ["[提携先>n2-18]との連携を含めて相談の入口をつくり、[停止意思>n1-18]を示されたらどう動くかを答えられる", "[スクリーニング>n2-18>譲り受け側のスクリーニング]と[反社の確認>n1-9>反社等との関係]を踏まえ、受任してよい案件かを判断できる", "最初の[ヒアリング>n2-18>ヒアリングシート]で、[名義株>n2-10]や[経営者保証>n4-30>]など早く手を打つべき点を拾える"]],
+ ["第3章", "提案", ["[親族内承継>n2-18]・従業員承継・M&A・[廃業>n5-23>]を比べ、相談者に合う選択肢を示せる", "[スキームの提案>n2-18]では、成約を急がず[依頼者の利益>n1-14]を基準に選んだ理由を話せる", "[初期バリュエーション>n2-18>初期バリュエーション結果]を、確定額ではなく目安として伝える言い方ができる"]],
+ ["第4章", "秘密保持契約（NDA）", ["[双方が押印する形と差し入れる形>n6-13>双方が押印する形]を、場面に応じて使い分けられる", "[秘密情報から除外するもの>n6-13>除外する]と、[例外として開示できる相手>n4-16>第1条2項の例外]を挙げられる", "話が[破談>n6-13]になったときの、資料の返還・消去と確認の手順を言える"]],
+ ["第5章", "仲介契約・FA契約", ["契約前の[重要事項説明>n1-21>契約締結前]を、誰に・いつ・どの方法で行うか答えられる", "[専任条項>n1-26>最長でも6か月]・[直接交渉の制限>n1-27>有効期間]・[テール条項>n1-28>テール期間]の期間の目安と限定の範囲を言える", "[レーマン方式>n3-12]で成功報酬を計算し、[基準となる価額>n3-11>]の違いで金額が変わることを示せる"]],
+ ["第6章", "バリュエーション", ["[事業価値・企業価値・株主価値>n3-1>企業価値と株主価値]の関係を、足し引きの式で書ける", "[時価純資産法>n3-6]と、[純資産に数年分の利益を足す方法>n3-6>数年分の利益]で譲渡額を計算できる", "仲介者が[確定的なバリュエーション>n3-2]をしてはいけない理由を説明できる"]],
+ ["第7章", "マッチング", ["[ノンネーム・シート>n2-20>ノンネーム]、[ネームクリア>n2-25>ネームクリアの実施]、企業概要書の順に情報を開く理由を話せる", "[ロングリスト>n2-25>ロングリストの作成]から[ショートリスト>n2-25>ショートリストの作成]へ絞る観点と、[譲り受け側の調査>n1-24>譲り受け側に対する調査]の中身を言える", "[トップ面談>n2-25>初回トップ面談の事前準備]の役割と、[相対取引と入札>n6-14>]の進め方の違いを比べられる"]],
+ ["第8章", "意向表明・基本合意・交渉", ["[意向表明書>n2-26>意向表明書の確認]に書く項目を挙げ、複数の候補を同じ物差しで比べられる", "[基本合意書>n4-17>]のうち[法的拘束力>n4-17]を持たせる条項と、持たせない条項を仕分けられる", "[独占交渉権>n2-26>独占交渉権の付与・]の意味を踏まえ、[交渉>n2-23>]で残った論点を次の工程へ引き継げる"]],
+ ["第9章", "DDの全体像", ["[DDの位置づけ>n2-28>]を、買い手と売り手それぞれの立場から話せる", "予算が限られるときに[DDの範囲を絞る>n6-15>]方法を提案できる", "[準備から報告までの手順>n2-30>]と、[DD全般の注意点>n2-29>]を順に説明できる"]],
+ ["第10章", "分野別のDD", ["[財務・税務DD>n3-19>]で見る項目と、見つかりやすい問題を対応づけられる", "[法務DD>n4-3>]・[ビジネスDD>n2-32>]・[人事などのDD>n2-33>]で確かめる点を分けて言える", "見つかった問題を、[譲渡額に反映する>n3-28>]か[契約で手当てする>n2-38>リスク対応の7方向]か選べる"]],
+ ["第11章", "最終契約", ["[最終契約の主な条項>n2-35>主要契約事項]を挙げ、それぞれの役割を一言で言える", "[リスク対応の7方向>n2-38]を、具体的な問題に当てはめられる", "[経営者保証>n2-36]の外し方と、[リスク事項の説明>n4-25>]を調印前に済ませる理由を話せる"]],
+ ["第12章", "クロージング", ["[前提条件>n6-16]の確認から着金、[重要物の引渡し>n6-16]までの順序を守る理由を説明できる", "[株式譲渡と事業譲渡で必要な書類>n2-39>株主名簿]の違いを、[株券発行会社>n6-34]の場合も含めて言える", "[支払を後に残す>n2-36>クロージング後の支払]取引で、売り手が負うリスクと備えを挙げられる"]],
+ ["第13章", "クロージング後（PMI）", ["[プレPMI・集中実施期・ポストPMI>n6-17>プレPMI]のそれぞれで、何に取り組むかを言える", "[経営統合・信頼関係構築・業務統合>n2-42>信頼関係]の3領域に、具体策を振り分けられる", "成立後も支援者が[果たす役割>n2-41>]と、[PMI推進枠>n6-9]などの後押し策を紹介できる"]],
+ ["第14章", "中小企業政策", ["[中小企業と小規模企業者>n6-5>業種]の線引きを業種別に言え、[みなし大企業>n6-5]に気づける", "[登録制度>n5-8>]・[補助金>n6-9>]・[円滑化法>n6-7>]・[グループ化税制>n3-37>グループ化税制]の使いどころを区別できる", "[主なガイドライン>n6-11>]の役割と、[公的な相談先>n6-10>]の選び方を答えられる"]]]},
+{s:"財務・税務",i:[
+ ["第1章", "財務の基礎", ["取引が貸借対照表・損益計算書・キャッシュフロー計算書のどこに表れるかを追える", "[自己資本比率・流動比率>n6-19>自己資本比率]・[CCC>n6-19]・[損益分岐点>n3-39]を計算し、意味を言える", "[中小指針と中小会計要領>n6-20>中小会計要領]の違いを言え、税務基準の決算書で疑うべき点を挙げられる"]],
+ ["第2章", "スキームの財務面", ["[取得法（パーチェス法）>n6-21>パーチェス法]の考え方で、株式譲渡と事業譲渡の会計処理を比べられる", "[PPA>n6-21]と[のれん>n6-21]の手順、[連結の範囲>n3-39]の判定を説明できる", "[LBO>n6-22>]の仕組みと、[財務制限条項>n6-22]を破ったときに起きることを話せる"]],
+ ["第3章", "バリュエーション", ["[3つの評価アプローチ>n3-4>]の長所と短所を比べられる", "[マルチプル法>n3-5]・[DCF法>n3-5>DCF]・[純資産に利益を加える方法>n3-6>数年分の利益]の計算を自力で解ける", "[フリー・キャッシュフロー>n3-7>]を、営業利益から順に組み立てられる"]],
+ ["第4章", "財務DD", ["[貸借対照表の検証>n3-24>]で純資産を時価に直し、[簿外債務>n3-24]を見落とさない", "一時的な損益を除いて[正常収益力>n3-22]を求められる", "[運転資本>n3-24]と[ネットデット>n3-24]が、譲渡額にどう響くかを説明できる", "[キャッシュフロー分析>n3-23>]と[内部統制の調査>n3-20>]で確かめる点を言える"]],
+ ["第5章", "最終契約（財務）", ["[価格調整方式と固定価格方式>n6-23>価格調整方式]の長所と弱点を比べられる", "[現預金と有利子負債を加減>n6-23>キャッシュフリー・デットフリー]して、株式の対価を計算できる", "[リーケージ>n6-23]を防ぐ取り決めと、[DD結果の反映方法>n3-28>]を結び付けられる"]],
+ ["第6章", "税務の基礎", ["[取引にかかる税>n6-31>]を、株式譲渡と事業譲渡に分けて挙げられる", "[退職所得>n3-39]の税額の基になる金額と、[役員退職金の適正額>n3-33>]を計算できる", "[源泉徴収>n3-39]が必要になる場面と、[土地の評価水準>n3-39]の目安を言える"]],
+ ["第7章", "スキームの税務面", ["[スキーム別の課税>n3-32>]を、売り手と買い手の両面から比べられる", "[株主の手取り>n6-29>概算取得費]を、取得費と手数料を引いて計算できる", "[みなし配当>n6-30]・[現物分配>n6-30]・[適格と非適格>n6-30>適格]の違いを説明できる", "[グループ通算制度>n3-39]と[グループ法人税制>n3-39]を混同せずに区別できる"]],
+ ["第8章", "税務DD", ["[税務DD>n3-26>]で確かめる書類と論点を挙げられる", "[役員給与>n6-27>]や[私的経費>n6-28>]など、オーナー企業で指摘されやすい点を見抜ける", "[繰越欠損金>n6-25]の控除額を計算し、[使えなくなる条件>n6-26>]を言える"]],
+ ["第9章", "最終契約（税務）", ["過去の税金について、契約で[表明保証>n4-19>税務申告等の適正]を求める理由を話せる", "通常の補償と[税務の補償>n6-28]で、期間や上限の決め方が違う理由を言える", "[税務調査の対象期間>n6-28>更正できる期間]を根拠に、売り手と買い手の落としどころを示せる"]]]},
+{s:"法務",i:[
+ ["第1章", "手続の全体像", ["[M&Aの流れ>n2-5>]のどの場面で、どんな法律の判断が要るかを言える", "[M&Aに関わる主な法律>n4-33>]と、その場面を結び付けられる", "[株式譲渡・事業譲渡・組織再編>n2-45>]の違いを、権利義務の移り方で説明できる"]],
+ ["第2章", "法律の基礎知識", ["[持株比率>n6-33>]ごとにできることと、[少数株主の整理>n6-34>]の方法を言える", "[事業譲渡のルール>n6-35>]と、[組織再編の手続>n6-36>]の期限や決議を区別できる", "[民法の基礎>n6-38>]と[会社分割での労働者の保護>n6-37>]を、事例に当てはめられる", "[弁護士法・税理士法>n1-11>弁護士法]に触れず、専門家へつなぐ線引きができる"]],
+ ["第3章", "事前相談と契約", ["[会社分割>n2-44]なども含め、事情に合う[手法の選び方>n2-46>]を法律面から話せる", "[仲介契約の条文>n4-8>]のうち、[報酬>n4-10>]と[利益相反の禁止>n4-12>]の要点を言える", "[免責条項>n4-14]がどこまで有効かを判断できる"]],
+ ["第4章", "相手方との交渉", ["[秘密保持契約>n4-16>]を結ぶ前に出してよい情報と、出してはいけない情報を分けられる", "[交渉の途中>n2-23>]で決まったことを、どの書面に残すかを言える"]],
+ ["第5章", "基本合意", ["[基本合意書の条項>n4-17>]を挙げ、[拘束力>n4-17>法的拘束力]の有無を理由とともに言える", "[事前同意が必要な行為>n4-17>事前同意]を定める狙いを説明できる"]],
+ ["第6章", "法務DD", ["[法務DDの調査項目>n4-3>]を、株式・契約・労務・許認可・訴訟に分けて挙げられる", "[株券>n4-4]や[COC条項>n4-3>COC]の問題が、取引に与える影響を話せる", "[分析結果のまとめ>n4-5>]から、契約に入れるべき手当てを選べる"]],
+ ["第7章", "最終契約", ["[株式譲渡契約>n4-19>]と[事業譲渡契約>n4-20>]の[共通点と違い>n4-21>]を言える", "[表明保証>n4-19>表明及び保証]・[補償>n4-19>第7章 補償]・[解除>n4-19>第6章 解除]の役割分担を説明できる", "[サンドバッギング>n4-19>アンチ・サンドバッギング]の2つの型と、[追加しておく条項>n6-39>]の狙いを言える"]],
+ ["第8章", "クロージング", ["[クロージング当日の順序>n6-16>]と、契約書の[前提条件>n4-19>第2章 前提条件]を対応させられる", "[譲渡承認>n2-39]・[株主名簿>n2-39]の書換え・株券の引渡しの抜けを見つけられる"]],
+ ["第9章", "クロージング後", ["[成立後に残る義務>n4-19>クロージング後の取扱い]を挙げ、[競業避止>n6-35]の期間を株式譲渡と事業譲渡で比べられる", "[経営者保証>n4-29]の解除が進まないときの対応を、当事者ごとに言える"]]]},
+{s:"倫理・行動規範",i:[
+ ["第1章", "使命と基本姿勢", ["[使命>n1-2>]を、依頼者の利益から[国民経済の発展>n1-2>国民経済]までの流れで話せる", "[支援機関の3つの基本姿勢>n1-14>]と、[M&A専門業者の特色>n1-15>]を結び付けられる", "[仲介者とFA>n1-4>]の違いから、それぞれが取ってはいけない行動を言える"]],
+ ["第2章", "顧客の利益と職業倫理", ["[善管注意義務>n1-7]と[忠実義務>n1-15]を、具体的な行動に置き換えて話せる", "成約より[顧客利益の優先>n1-7]を選ぶべき場面を見分けられる", "仲介者に[禁止される行為>n1-20>禁止される利益相反行為]と、最低限の[対応策>n1-20>最低限講じるべき措置]を挙げられる"]],
+ ["第3章", "適正な業務と法令遵守", ["[虚偽・断定的な説明>n1-8>断定的判断]や、[停止後の営業>n1-18>広告・営業の停止]がなぜ許されないかを言える", "[反社等との関係>n1-9]を断ち、違法な点に気づいたときの動き方を選べる", "[情報の取り扱い>n1-10]を、[インサイダー取引>n1-10]や退職時の持ち出しまで含めて説明できる"]],
+ ["第4章", "組織と品質管理", ["[経営トップ>n1-17>経営トップの意識]が示すべき姿勢と、社内に根付かせる方法を言える", "[知識・能力の向上>n1-17>知識・能力の向上のための取組]と[適正な業務遂行>n1-17>適正な業務遂行のための取組]のための体制を、例を挙げて話せる", "[ほかの専門家との連携>n1-17>他の支援機関]と、業界全体の取組の意味を説明できる"]],
+ ["第5章", "工程ごとの行動", ["[重要事項説明>n1-21>書面等に記載]の17項目を、大まかなまとまりで思い出せる", "[バリュエーション>n1-22]・[ネームクリア>n1-22]・[DD>n1-22>（7）DD]の各場面で、支援者がしてはいけないことを言える", "[最終契約>n1-22]の前に当事者へ伝えるべきリスクを挙げられる"]],
+ ["第6章", "利益相反と不適切な取引", ["[利益相反のリスク>n1-20>]がある前提で、何を開示し、何を避けるかを判断できる", "[譲り受け側の調査>n1-24>譲り受け側に対する調査]で確かめる点と、疑わしい情報を得たときの報告先を言える", "[禁忌肢>n1-32>]になりやすい行為を、選択肢の中から見抜ける"]],
+ ["第7章", "契約条項の注意点", ["[専任条項>n1-26>]を認める理由と、[セカンド・オピニオン>n1-26]を妨げない定め方を言える", "[直接交渉の制限>n1-27>]を、相手・目的・期間の3つで限定できる", "[テール条項>n1-28>]の対象になる相手と、ならない相手を分けられる"]]]}];
+const goalHtml=t=>esc(t).replace(/\[([^\]]+)\]/g,(_,x)=>{const [w,id,f]=x.split('&gt;');return `<a href="#${id}" data-id="${id}" data-f="${f===undefined?w:f}">${w}</a>`});
+function goalCard(){ // one chapter at a time; the subject and chapter last looked at are remembered
+  const el=$('#goals'); if(!el)return; const si=GOALS[UI.gs]?UI.gs:0, L=GOALS[si].i, at=UI.gc||(UI.gc={}), k=L[at[si]]?at[si]:0, [n,t,g]=L[k];
+  const set=(s,c)=>{UI.gs=s;UI.gc[s]=c;saveUI();goalCard()};
+  el.innerHTML=`<div class="wh"><span class="wk">学習目標</span><span class="ws num">${k+1} / ${L.length}</span></div>
+    <div class="gt" role="group" aria-label="科目">${GOALS.map((x,i)=>`<button aria-pressed="${i===si}" data-s="${i}">${esc(x.s.replace('・行動規範',''))}</button>`).join('')}</div>
+    <div class="gn"><button data-d="-1" aria-label="前の章" ${k?'':'disabled'}>${wIco('<path d="M15 18l-6-6 6-6"/>')}</button>
+      <select aria-label="章を選ぶ">${L.map((x,i)=>`<option value="${i}" ${i===k?'selected':''}>${esc(x[0]+'　'+x[1])}</option>`).join('')}</select>
+      <button data-d="1" aria-label="次の章" ${k<L.length-1?'':'disabled'}>${wIco('<path d="M9 18l6-6-6-6"/>')}</button></div>
+    <ol class="gl" aria-live="polite">${g.map(x=>`<li>${goalHtml(x)}</li>`).join('')}</ol>
+    <span class="ws">下線の言葉を押すと、ノートの説明へ移動します。</span>`;
+  el.querySelectorAll('.gt button').forEach(b=>b.onclick=()=>set(+b.dataset.s,at[+b.dataset.s]||0));
+  el.querySelectorAll('.gn button').forEach(b=>b.onclick=()=>{const d=b.dataset.d;set(si,k+ +d);const f=$(`#goals .gn button[data-d="${d}"]`);if(f)f.focus({preventScroll:true})});
+  $('select',el).onchange=e=>set(si,+e.target.value);
+  el.querySelectorAll('.gl a').forEach(a=>a.onclick=e=>{e.preventDefault();openReader(a.dataset.id,null,a.dataset.f)});
+}
+function jumpText(id,f){ // the line under heading id that has the text f; the heading itself when there is none
+  const h=reader.querySelector('#'+CSS.escape(id)), z=t=>t.replace(/\s+/g,''), w=z(f); if(!h)return;
+  const all=[...reader.querySelectorAll('.doc h2[id],.doc h3[id],.doc h4,.doc p,.doc li,.doc tr')].filter(e=>!e.closest('.mv')); let hit=null;
+  for(const e of all.slice(all.indexOf(h)+1)){ if(e.id&&/^H[23]$/.test(e.tagName))break; if(z(e.textContent).includes(w)){hit=e;break} }
+  if(!hit)return jump(id);
+  const s=hit.querySelectorAll('.sn'), x=[...s].find(e=>z(e.textContent).includes(w))||hit;
+  reader.scrollTop+=x.getBoundingClientRect().top-reader.getBoundingClientRect().top-Math.min(140,reader.clientHeight*.2); x.classList.add('gf');
 }
 /* ---------- Notes: easier layout, nothing left out ----------
    One sentence per line, ①②③ lists broken into lines, sources in small type, sentences without a marker a little quieter.
